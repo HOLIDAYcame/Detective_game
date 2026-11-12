@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дело №1103: Исчезновение Байрама</title>
+    <!-- Tailwind CSS for layout and utilities -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Oswald for bold headers, Special Elite for typewriter effect -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Special+Elite&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base styling and gritty background */
+        body {
+            background-color: #171717; /* neutral-900 */
+            background-image: radial-gradient(#262626 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #f5f5f5;
+            overflow-x: hidden;
+            font-family: 'Special Elite', monospace;
+        }
+
+        .font-header { font-family: 'Oswald', sans-serif; }
+        .font-typewriter { font-family: 'Special Elite', monospace; }
+
+        /* Torn Paper Effect for Header */
+        .torn-header {
+            background-color: #dc2626; /* red-600 */
+            /* Complex polygon to simulate jagged torn paper edge */
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 98% 90%, 96% 82%, 93% 92%, 90% 85%, 88% 95%, 85% 82%, 82% 90%, 80% 85%, 77% 95%, 75% 83%, 72% 91%, 70% 86%, 67% 94%, 65% 84%, 62% 92%, 60% 87%, 57% 95%, 55% 83%, 52% 90%, 50% 85%, 47% 94%, 45% 86%, 42% 92%, 40% 84%, 37% 95%, 35% 85%, 32% 90%, 30% 82%, 27% 95%, 25% 85%, 22% 92%, 20% 82%, 17% 90%, 15% 85%, 12% 95%, 10% 83%, 7% 92%, 5% 86%, 2% 95%, 0 85%);
+            padding-bottom: 2rem;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.7);
+        }
+
+        /* Polaroid Styling */
+        .polaroid {
+            background: #fdfbf7;
+            padding: 8px 8px 24px 8px;
+            box-shadow: 3px 4px 10px rgba(0,0,0,0.6);
+            color: #111;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+            width: 100%;
+            max-width: 180px;
+            margin: 0 auto;
+        }
+        .polaroid:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+            box-shadow: 5px 8px 15px rgba(0,0,0,0.8);
+            z-index: 20;
+        }
+        .polaroid img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            filter: grayscale(80%) contrast(1.2) sepia(20%);
+        }
+        
+        /* Suspect Status Stamps */
+        .stamp {
+            position: absolute;
+            font-weight: bold;
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 4px;
+            pointer-events: none;
+            opacity: 0.85;
+            z-index: 5;
+        }
+        .stamp.green { color: #16a34a; border: 3px dashed #16a34a; top: 10px; right: -10px; transform: rotate(15deg); font-size: 1.2rem; }
+        .stamp.yellow { color: #ca8a04; border: 3px solid #ca8a04; top: -10px; left: -5px; transform: rotate(-10deg); font-size: 1.1rem; }
+        
+        /* Red Marker Circle Effect */
+        .stamp.red {
+            color: transparent;
+            border: 4px solid #dc2626;
+            border-radius: 50% 20% / 10% 40%; /* Organic circle look */
+            width: 90%;
+            height: 70%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-5deg);
+        }
+        .red-text {
+            color: #dc2626;
+            font-size: 1.8rem;
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-10deg);
+            white-space: nowrap;
+            text-shadow: 1px 1px 0px rgba(255,255,255,0.5);
+        }
+
+        /* Zip-lock Bag Evidence Styling */
+        .evidence-string-container {
+            position: relative;
+            padding-top: 40px;
+            padding-bottom: 20px;
+        }
+        .string-line {
+            position: absolute;
+            top: 60px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #a3a3a3;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.8);
+            z-index: 0;
+        }
+        .zip-bag {
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.15) 100%);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-top: 14px solid rgba(255,255,255,0.3); /* Zip seal */
+            border-radius: 6px;
+            padding: 15px;
+            position: relative;
+            width: 220px;
+            min-height: 250px;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            transition: transform 0.2s;
+            z-index: 10;
+        }
+        .zip-bag:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* CSS Paperclip drawing */
+        .paperclip {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%) rotate(5deg);
+            width: 14px;
+            height: 40px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+            border-bottom: none;
+            z-index: 20;
+            box-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        .paperclip::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 3px;
+            width: 4px;
+            height: 28px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+            border-top: none;
+        }
+
+        /* Evidence paper inside bag */
+        .evidence-paper {
+            background: #fff;
+            color: #000;
+            padding: 10px;
+            transform: rotate(-2deg);
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            font-size: 0.85rem;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .evidence-paper img {
+            width: 90%;
+            height: 100px;
+            object-fit: cover;
+            filter: contrast(1.2) sepia(30%);
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+        }
+
+        /* Modal Overlay */
+        #modal-overlay {
+            backdrop-filter: blur(8px);
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+        .paper-modal {
+            background: #fdfbf7;
+            color: #111;
+            background-image: url('data:image/svg+xml,%3Csvg width="100" height="20" viewBox="0 0 100 20" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M21.184 20c.357-.13.72-.264 1.088-.402l1.768-.661C33.64 15.347 39.647 14 50 14c10.271 0 15.362 1.222 24.629 4.928.955.383 1.869.74 2.75 1.072h6.225c-2.51-.73-5.139-1.691-8.233-2.928C65.888 13.278 60.562 12 50 12c-10.626 0-16.855 1.397-26.66 5.063l-1.767.662c-2.475.923-4.66 1.674-6.724 2.275h6.335zm0-20C13.258 2.892 8.077 4 0 4V2c5.744 0 9.951-.574 14.85-2h6.334z" fill="%23e5e5e5" fill-opacity="0.4" fill-rule="evenodd"/%3E%3C/svg%3E');
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+        
+        /* Red threads decoration */
+        .red-thread {
+            position: absolute;
+            background: #dc2626;
+            height: 2px;
+            z-index: 1;
+            opacity: 0.7;
+            box-shadow: 0 2px 2px rgba(0,0,0,0.5);
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #171717; }
+        ::-webkit-scrollbar-thumb { background: #525252; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #737373; }
+    </style>
+</head>
+<body class="h-screen flex flex-col">
+
+    <!-- Header / Torn Paper Top -->
+    <header class="torn-header text-white px-6 pt-4 pb-12 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-4">
+            <h1 class="text-4xl md:text-6xl font-header tracking-wider drop-shadow-lg">ДЕЛO №1103</h1>
+            <div class="text-sm font-typewriter opacity-80 mt-2">ИССЛЕДОВАНИЕ:<br>ИСЧЕЗНОВЕНИЕ БАЙРАМА</div>
+        </div>
+        
+        <!-- Controls -->
+        <div class="flex items-center gap-6">
+            <!-- Timer -->
+            <div class="flex items-center gap-2 bg-neutral-900 bg-opacity-50 px-4 py-2 rounded border border-neutral-700">
+                <span id="timer-display" class="font-header text-3xl text-red-500 w-20 text-center tracking-widest">00:00</span>
+                <button id="timer-btn" class="bg-neutral-700 hover:bg-neutral-600 text-white px-3 py-1 text-sm font-bold rounded transition" onclick="toggleTimer()">СТАРТ</button>
+            </div>
+            
+            <!-- Spirit Button -->
+            <button id="spirit-btn" onclick="openSpiritModal()" class="bg-red-700 hover:bg-red-600 text-white font-header text-lg px-6 py-2 rounded shadow-[0_0_15px_rgba(220,38,38,0.6)] transition border border-red-500 relative overflow-hidden group">
+                <span class="relative z-10">СПИРИТИЧЕСКИЙ СЕАНС</span>
+                <span class="block text-xs font-typewriter mt-1 text-red-200">ОСТАЛОСЬ: <span id="spirit-count" class="text-white font-bold text-sm">3</span></span>
+                <div class="absolute inset-0 bg-red-500 opacity-0 group-hover:opacity-20 transition"></div>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 flex flex-col md:flex-row overflow-hidden relative">
+        
+        <!-- Decorative Red Threads (Absolute) -->
+        <div class="red-thread" style="width: 300px; top: 150px; left: 20%; transform: rotate(15deg);"></div>
+        <div class="red-thread" style="width: 500px; top: 350px; left: 10%; transform: rotate(-8deg);"></div>
+        <div class="red-thread" style="width: 250px; bottom: 100px; right: 30%; transform: rotate(45deg);"></div>
+
+        <!-- Left Sidebar: Suspects -->
+        <aside class="w-full md:w-1/4 lg:w-1/5 bg-neutral-800 bg-opacity-60 border-r border-neutral-700 overflow-y-auto p-4 z-10 custom-scrollbar">
+            <h2 class="font-header text-2xl text-red-500 mb-6 border-b border-red-800 pb-2 text-center uppercase tracking-widest">Подозреваемые</h2>
+            <div id="suspects-container" class="flex flex-col gap-8 pb-10">
+                <!-- Suspects rendered by JS -->
+            </div>
+        </aside>
+
+        <!-- Center Board: Evidence -->
+        <section class="w-full md:w-3/4 lg:w-4/5 p-6 overflow-y-auto z-10 relative">
+            <h2 class="font-header text-3xl text-neutral-400 mb-8 opacity-50 uppercase tracking-widest absolute top-4 left-6">Доска улик</h2>
+            
+            <div class="evidence-string-container mt-12 mb-12">
+                <div class="string-line"></div>
+                <div id="evidence-container-1" class="flex flex-wrap justify-center gap-10 px-4">
+                    <!-- Evidence rendered by JS -->
+                </div>
+            </div>
+            
+            <div class="evidence-string-container mt-12 mb-20">
+                <div class="string-line"></div>
+                <div id="evidence-container-2" class="flex flex-wrap justify-center gap-10 px-4">
+                    <!-- Evidence rendered by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Global Modal Overlay -->
+    <div id="modal-overlay" class="fixed inset-0 hidden items-center justify-center z-50 p-4">
+        
+        <!-- Suspect Modal -->
+        <div id="suspect-modal" class="paper-modal hidden w-full max-w-lg p-8 relative transform rotate-1">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-3xl text-neutral-500 hover:text-red-600 font-bold leading-none">&times;</button>
+            <div class="flex gap-6 mb-4">
+                <img id="modal-suspect-img" src="" alt="suspect" class="w-32 h-32 object-cover border-4 border-white shadow-md grayscale">
+                <div>
+                    <h2 id="modal-suspect-name" class="font-header text-4xl mb-1 uppercase text-neutral-800">Имя</h2>
+                    <p class="text-sm font-bold text-red-700">ДОСЬЕ И ПОКАЗАНИЯ</p>
+                </div>
+            </div>
+            
+            <div class="mb-4 bg-yellow-50 p-3 border border-yellow-200 text-sm">
+                <strong>Первичный опрос:</strong> <span id="modal-suspect-role">...</span>
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-sm font-bold mb-2 text-neutral-700 border-b border-neutral-300 pb-1">ЗАМЕТКИ СЛЕДОВАТЕЛЯ МИРЫ:</label>
+                <textarea id="modal-suspect-notes" class="w-full bg-transparent border-b-2 border-neutral-400 focus:border-red-600 outline-none resize-none font-typewriter text-neutral-800 leading-relaxed" rows="4" placeholder="Писать здесь..."></textarea>
+            </div>
+
+            <div class="border-t border-neutral-300 pt-4">
+                <p class="text-xs font-bold text-neutral-500 mb-3 uppercase tracking-wider">Изменить статус подозреваемого:</p>
+                <div class="flex gap-2">
+                    <button onclick="setSuspectStatus('green')" class="flex-1 border-2 border-green-600 text-green-700 py-2 font-header text-lg hover:bg-green-50 transition">ОПРАВДАН</button>
+                    <button onclick="setSuspectStatus('yellow')" class="flex-1 border-2 border-yellow-600 text-yellow-700 py-2 font-header text-lg hover:bg-yellow-50 transition">ПОД ПОДОЗРЕНИЕМ</button>
+                    <button onclick="setSuspectStatus('red')" class="flex-1 bg-red-600 border-2 border-red-600 text-white py-2 font-header text-lg hover:bg-red-700 transition shadow-md">ГЛАВНЫЙ ФИГУРАНТ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Evidence Modal -->
+        <div id="evidence-modal" class="paper-modal hidden w-full max-w-2xl p-10 relative transform -rotate-1">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-3xl text-neutral-500 hover:text-red-600 font-bold leading-none">&times;</button>
+            <div class="absolute top-4 left-4 text-red-600 border-2 border-red-600 font-header px-2 py-1 transform -rotate-6 text-xl opacity-80">СОВЕРШЕННО СЕКРЕТНО</div>
+            
+            <h2 id="modal-evidence-title" class="font-header text-4xl mb-6 mt-6 text-center border-b-2 border-neutral-800 pb-2 uppercase text-neutral-900">Улика</h2>
+            
+            <div class="bg-neutral-100 p-6 shadow-inner border border-neutral-300 font-typewriter text-lg leading-relaxed text-neutral-800">
+                <p id="modal-evidence-desc">Описание улики...</p>
+            </div>
+            <div class="mt-6 flex justify-end">
+                <p class="font-typewriter text-sm text-neutral-500 border-t border-neutral-300 pt-2">Подпись эксперта: <span class="font-bold">_______</span></p>
+            </div>
+        </div>
+
+        <!-- Spirit Session Modal -->
+        <div id="spirit-modal" class="hidden w-full max-w-md bg-neutral-900 border-2 border-red-700 shadow-[0_0_40px_rgba(220,38,38,0.4)] p-8 text-center relative">
+            <h2 class="font-header text-3xl text-red-500 mb-2 tracking-widest drop-shadow-md">ВЫЗОВ ДУХА</h2>
+            <p class="font-typewriter text-neutral-400 text-sm mb-6">Сформулируйте гипотезу вслух. Дух ответит: Холодно, Тепло или Горячо.</p>
+            
+            <div class="text-6xl font-header text-white mb-6" id="spirit-timer">01:00</div>
+            
+            <div class="flex gap-4 justify-center">
+                <button id="start-spirit-btn" onclick="startSpiritCountdown()" class="bg-red-700 hover:bg-red-600 text-white font-header px-6 py-2 rounded">НАЧАТЬ СЕАНС</button>
+                <button onclick="closeModal()" class="border border-neutral-500 text-neutral-300 hover:text-white px-6 py-2 font-header rounded">ОТМЕНА</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // --- Data ---
+        const suspects = [
+            { id: 'atabek', name: 'Атабек', role: 'В 19:30 находился неизвестно где. Ведет себя кринжово.', notes: '', status: null, rot: -4, img: 'https://placehold.co/200x200/222/ddd?text=АТАБЕК' },
+            { id: 'diana', name: 'Диана', role: 'В 19:30 раскладывала таро. Верит в мистику, спорила с Байрамом.', notes: '', status: null, rot: 3, img: 'https://placehold.co/200x200/333/ddd?text=ДИАНА' },
+            { id: 'sasha', name: 'Александр', role: 'Писал КВН-сценарий. Байрам критиковал его шутки.', notes: '', status: null, rot: -2, img: 'https://placehold.co/200x200/444/ddd?text=САША' },
+            { id: 'sveta', name: 'Светлана', role: 'Была с Александром. Всегда защищает его.', notes: '', status: null, rot: 5, img: 'https://placehold.co/200x200/222/ddd?text=СВЕТА' },
+            { id: 'bahtinur', name: 'Бахтинур', role: 'Импровизатор. Готов придумать любую небылицу.', notes: '', status: null, rot: -5, img: 'https://placehold.co/200x200/333/ddd?text=БАХТИНУР' },
+            { id: 'katya', name: 'Екатерина', role: 'Повар Ростикс. Имеет доступ к еде и ножам.', notes: '', status: null, rot: 2, img: 'https://placehold.co/200x200/444/ddd?text=КАТЯ' },
+            { id: 'yulia', name: 'Юлия', role: 'Обычно молчит. Слишком чистое алиби.', notes: '', status: null, rot: -3, img: 'https://placehold.co/200x200/222/ddd?text=ЮЛИЯ' },
+            { id: 'bairam', name: 'Байрам', role: 'Жертва. Исчез при странных обстоятельствах.', notes: 'Не выходит на связь с 19:32...', status: null, rot: 0, img: 'https://placehold.co/200x200/111/555?text=?' }
+        ];
+
+        const evidence = [
+            { id: 'ev1', title: 'Пакет из Ростикса', desc: 'Разорванный фирменный баскет. На полу размазан соус барбекю, который изначально приняли за кровь. На пакете найдена криво написанная записка.', row: 1 },
+            { id: 'ev2', title: 'Черновик КВН', desc: 'Разорванный пополам лист бумаги. Текст гласит: "...убрать его навсегда, чтобы не портил выступление". Найдено в коридорной тумбе.', row: 1 },
+            { id: 'ev3', title: 'Долговая расписка', desc: 'Найдена под ковриком для мыши на столе. Текст: "Срок до сегодняшнего вечера, иначе пожалеешь". Подпись размыта.', row: 1 },
+            { id: 'ev4', title: 'Треснувшая пепельница', desc: 'На балконе обнаружен окурок с редким ароматизатором и рассыпанная белая соль (похоже на мистический оберег).', row: 2 },
+            { id: 'ev5', title: 'Лог звонков', desc: 'За 10 минут до отключения сети Байраму поступило 3 звонка со скрытого номера. В черновиках сообщение: "Я всё знаю, не приходи ко мне".', row: 2 },
+            { id: 'ev6', title: 'Обувница', desc: 'АНОМАЛИЯ: Ценности и ноутбук на месте. В обувнице стоят повседневные кеды, но исчезла самая лучшая, парадная пара кроссовок и куртка.', row: 2 },
+            { id: 'ev7', title: 'Показания Фунтика (Бонус)', desc: 'Кот нервно смотрит в сторону кафе. Судя по следам шерсти, кто-то гладил его перед уходом и прятал большую коробку с бантом.', row: 2 }
+        ];
+
+        let currentActiveSuspectId = null;
+
+        // --- Render Functions ---
+        function renderSuspects() {
+            const container = document.getElementById('suspects-container');
+            container.innerHTML = '';
+            
+            suspects.forEach(s => {
+                const isVictim = s.id === 'bairam';
+                
+                // Determine Stamp HTML based on status
+                let stampHtml = '';
+                if (s.status === 'green') stampHtml = `<div class="stamp green">ОПРАВДАН</div>`;
+                if (s.status === 'yellow') stampHtml = `<div class="stamp yellow">ПОДОЗРЕНИЕ</div>`;
+                if (s.status === 'red') stampHtml = `
+                    <div class="stamp red"></div>
+                    <div class="red-text font-header">ФИГУРАНТ</div>
+                `;
+
+                const html = `
+                    <div class="polaroid" style="transform: rotate(${s.rot}deg);" onclick="openSuspectModal('${s.id}')">
+                        <img src="${s.img}" alt="${s.name}" class="${isVictim ? 'opacity-50' : ''}">
+                        <div class="mt-3 text-center font-bold text-lg">${s.name}</div>
+                        ${stampHtml}
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+        }
+
+        function renderEvidence() {
+            const c1 = document.getElementById('evidence-container-1');
+            const c2 = document.getElementById('evidence-container-2');
+            c1.innerHTML = ''; c2.innerHTML = '';
+
+            evidence.forEach((e, index) => {
+                // Randomize paper rotation slightly
+                const rot = (Math.random() * 6 - 3).toFixed(1);
+                const html = `
+                    <div class="zip-bag" onclick="openEvidenceModal('${e.id}')">
+                        <div class="paperclip"></div>
+                        <div class="evidence-paper" style="transform: rotate(${rot}deg)">
+                            <img src="https://placehold.co/150x100/e5e5e5/333?text=УЛИКА+0${index+1}" alt="Улика">
+                            <div class="text-center font-bold mb-1 border-b border-gray-400 pb-1 w-full uppercase">${e.title}</div>
+                            <div class="text-xs text-gray-700 mt-2 truncate w-full">[НАЖМИТЕ ДЛЯ ПРОСМОТРА]</div>
+                        </div>
+                    </div>
+                `;
+                if (e.row === 1) c1.innerHTML += html;
+                else c2.innerHTML += html;
+            });
+        }
+
+        // --- Timer Logic (Main) ---
+        let timerSeconds = 0;
+        let timerInterval = null;
+        let isTimerRunning = false;
+
+        function updateTimerDisplay() {
+            const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+            const s = String(timerSeconds % 60).padStart(2, '0');
+            document.getElementById('timer-display').innerText = `${m}:${s}`;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('timer-btn');
+            if (isTimerRunning) {
+                clearInterval(timerInterval);
+                btn.innerText = 'СТАРТ';
+                btn.classList.replace('bg-neutral-600', 'bg-neutral-700');
+            } else {
+                timerInterval = setInterval(() => {
+                    timerSeconds++;
+                    updateTimerDisplay();
+                }, 1000);
+                btn.innerText = 'ПАУЗА';
+                btn.classList.replace('bg-neutral-700', 'bg-neutral-600');
+            }
+            isTimerRunning = !isTimerRunning;
+        }
+
+        // --- Modals Logic ---
+        const overlay = document.getElementById('modal-overlay');
+        const suspectModal = document.getElementById('suspect-modal');
+        const evidenceModal = document.getElementById('evidence-modal');
+        const spiritModal = document.getElementById('spirit-modal');
+
+        function hideAllModals() {
+            suspectModal.classList.add('hidden');
+            evidenceModal.classList.add('hidden');
+            spiritModal.classList.add('hidden');
+        }
+
+        function closeModal() {
+            overlay.classList.add('hidden');
+            hideAllModals();
+            
+            // Save notes if closing suspect modal
+            if (currentActiveSuspectId) {
+                const notesVal = document.getElementById('modal-suspect-notes').value;
+                const s = suspects.find(x => x.id === currentActiveSuspectId);
+                if(s) s.notes = notesVal;
+                currentActiveSuspectId = null;
+            }
+            
+            // Cleanup spirit timer if running
+            if (spiritInterval) {
+                clearInterval(spiritInterval);
+                spiritInterval = null;
+                document.getElementById('start-spirit-btn').classList.remove('hidden');
+            }
+        }
+
+        function openSuspectModal(id) {
+            currentActiveSuspectId = id;
+            const s = suspects.find(x => x.id === id);
+            
+            document.getElementById('modal-suspect-name').innerText = s.name;
+            document.getElementById('modal-suspect-img').src = s.img;
+            document.getElementById('modal-suspect-role').innerText = s.role;
+            document.getElementById('modal-suspect-notes').value = s.notes;
+            
+            hideAllModals();
+            suspectModal.classList.remove('hidden');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+        }
+
+        function setSuspectStatus(status) {
+            if (!currentActiveSuspectId) return;
+            const s = suspects.find(x => x.id === currentActiveSuspectId);
+            // Toggle off if clicking the same status
+            s.status = (s.status === status) ? null : status;
+            renderSuspects();
+        }
+
+        function openEvidenceModal(id) {
+            const e = evidence.find(x => x.id === id);
+            document.getElementById('modal-evidence-title').innerText = e.title;
+            document.getElementById('modal-evidence-desc').innerText = e.desc;
+            
+            hideAllModals();
+            evidenceModal.classList.remove('hidden');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+        }
+
+        // --- Spirit Session Logic ---
+        let spiritUses = 3;
+        let spiritInterval = null;
+
+        function openSpiritModal() {
+            if (spiritUses <= 0) {
+                alert("Попытки связи с духом исчерпаны!");
+                return;
+            }
+            document.getElementById('spirit-timer').innerText = "01:00";
+            document.getElementById('start-spirit-btn').classList.remove('hidden');
+            
+            hideAllModals();
+            spiritModal.classList.remove('hidden');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+        }
+
+        function startSpiritCountdown() {
+            document.getElementById('start-spirit-btn').classList.add('hidden');
+            spiritUses--;
+            document.getElementById('spirit-count').innerText = spiritUses;
+            
+            let timeLeft = 60;
+            document.getElementById('spirit-timer').innerText = `00:${timeLeft.toString().padStart(2, '0')}`;
+            
+            spiritInterval = setInterval(() => {
+                timeLeft--;
+                if (timeLeft <= 0) {
+                    clearInterval(spiritInterval);
+                    document.getElementById('spirit-timer').innerText = "00:00";
+                    setTimeout(() => closeModal(), 1000);
+                } else {
+                    document.getElementById('spirit-timer').innerText = `00:${timeLeft.toString().padStart(2, '0')}`;
+                }
+            }, 1000);
+        }
+
+        // Add auto-save for notes on input
+        document.getElementById('modal-suspect-notes').addEventListener('input', function(e) {
+            if (currentActiveSuspectId) {
+                const s = suspects.find(x => x.id === currentActiveSuspectId);
+                if(s) s.notes = e.target.value;
+            }
+        });
+
+        // Init
+        renderSuspects();
+        renderEvidence();
+    </script>
+</body>
+</html>
