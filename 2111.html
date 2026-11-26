@@ -1,0 +1,1806 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Дело №2111: Исчезновение Байрама</title>
+    <!-- Tailwind CSS для сетки и утилит -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Oswald (заголовки) и Special Elite (печатная машинка) с безопасным monospace fallback -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Special+Elite&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Базовый нуарный фон с точечной сеткой */
+      body {
+        background-color: #171717;
+        background-image: radial-gradient(#262626 1px, transparent 1px);
+        background-size: 20px 20px;
+        color: #f5f5f5;
+        overflow-x: hidden;
+        font-family: "Special Elite", "Courier New", Courier, monospace;
+      }
+
+      .font-header {
+        font-family: "Oswald", "Arial Narrow", Impact, sans-serif;
+      }
+      .font-typewriter {
+        font-family: "Special Elite", "Courier New", Courier, monospace;
+      }
+
+      /* Эффект рваной красной бумаги для хедера */
+      .torn-header {
+        background-color: #dc2626;
+        clip-path: polygon(
+          0 0,
+          100% 0,
+          100% 85%,
+          98% 91%,
+          96% 83%,
+          93% 93%,
+          90% 86%,
+          88% 95%,
+          85% 83%,
+          82% 91%,
+          80% 85%,
+          77% 95%,
+          75% 84%,
+          72% 92%,
+          70% 86%,
+          67% 94%,
+          65% 84%,
+          62% 92%,
+          60% 87%,
+          57% 95%,
+          55% 84%,
+          52% 91%,
+          50% 85%,
+          47% 94%,
+          45% 86%,
+          42% 92%,
+          40% 84%,
+          37% 95%,
+          35% 85%,
+          32% 91%,
+          30% 83%,
+          27% 95%,
+          25% 85%,
+          22% 92%,
+          20% 83%,
+          17% 91%,
+          15% 85%,
+          12% 95%,
+          10% 84%,
+          7% 92%,
+          5% 86%,
+          2% 95%,
+          0 85%
+        );
+        padding-bottom: 1.75rem;
+        position: relative;
+        z-index: 20;
+        filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.75));
+      }
+
+      /* Полароидные карточки подозреваемых */
+      .polaroid {
+        background: #fdfbf7;
+        padding: 8px 8px 18px 8px;
+        box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.65);
+        color: #111;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        position: relative;
+        width: 100%;
+        max-width: 195px;
+        margin: 0 auto;
+        border-radius: 2px;
+      }
+      .polaroid:hover {
+        transform: scale(1.04) rotate(0deg) !important;
+        box-shadow: 6px 10px 20px rgba(0, 0, 0, 0.85);
+        z-index: 25;
+      }
+      .polaroid-photo-wrap {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        background: #262626;
+        overflow: hidden;
+        position: relative;
+        border: 1px solid #d4d4d4;
+      }
+      /* Лёгкий контраст без сильного ч/б, чтобы читались оранжевые робы и даты */
+      .polaroid-photo-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        filter: contrast(1.05);
+      }
+
+      /* Карточка пропавшего Байрама */
+      .polaroid.victim-card {
+        background: #262626;
+        color: #e5e5e5;
+        border: 1px dashed #737373;
+      }
+
+      /* Штампы статусов подозреваемых */
+      .stamp {
+        position: absolute;
+        font-weight: 700;
+        font-family: "Oswald", sans-serif;
+        text-transform: uppercase;
+        padding: 2px 7px;
+        border-radius: 4px;
+        pointer-events: none;
+        opacity: 0.9;
+        z-index: 10;
+        letter-spacing: 0.05em;
+      }
+      .stamp.green {
+        color: #15803d;
+        border: 3px dashed #15803d;
+        background: rgba(255, 255, 255, 0.75);
+        top: 10px;
+        right: -8px;
+        transform: rotate(14deg);
+        font-size: 1rem;
+      }
+      .stamp.yellow {
+        color: #b45309;
+        border: 3px solid #d97706;
+        background: rgba(255, 251, 235, 0.85);
+        top: -8px;
+        left: -6px;
+        transform: rotate(-10deg);
+        font-size: 0.95rem;
+      }
+      .stamp.red {
+        color: transparent;
+        border: 4px solid #dc2626;
+        border-radius: 50% 25% / 15% 45%;
+        width: 92%;
+        height: 74%;
+        top: 44%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-5deg);
+      }
+      .red-text {
+        color: #dc2626;
+        font-size: 1.35rem;
+        position: absolute;
+        bottom: 36px;
+        left: 50%;
+        transform: translateX(-50%) rotate(-8deg);
+        white-space: nowrap;
+        background: rgba(253, 251, 247, 0.85);
+        padding: 0 6px;
+        border: 2px solid #dc2626;
+        z-index: 11;
+        pointer-events: none;
+      }
+
+      /* Индикатор наличия заметок на полароиде */
+      .notes-badge {
+        position: absolute;
+        bottom: 6px;
+        right: 6px;
+        width: 22px;
+        height: 22px;
+        border-radius: 9999px;
+        background: #171717;
+        color: #facc15;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+        z-index: 12;
+      }
+
+      /* Струны и ZIP-пакеты улик */
+      .evidence-string-container {
+        position: relative;
+        padding-top: 36px;
+        padding-bottom: 12px;
+      }
+      .string-line {
+        position: absolute;
+        top: 48px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, #525252, #a3a3a3, #525252);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
+        z-index: 1;
+      }
+      .zip-bag {
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.06) 0%,
+          rgba(255, 255, 255, 0.16) 50%,
+          rgba(255, 255, 255, 0.05) 100%
+        );
+        border: 2px solid rgba(255, 255, 255, 0.22);
+        border-top: 14px solid rgba(255, 255, 255, 0.32);
+        border-radius: 6px;
+        padding: 12px;
+        position: relative;
+        width: 195px;
+        min-height: 225px;
+        cursor: pointer;
+        box-shadow: 0 10px 18px rgba(0, 0, 0, 0.45);
+        transition:
+          transform 0.2s ease,
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+        z-index: 10;
+      }
+      .zip-bag:hover {
+        transform: translateY(-6px) scale(1.02);
+        border-color: rgba(220, 38, 38, 0.65);
+        box-shadow: 0 14px 24px rgba(0, 0, 0, 0.65);
+      }
+
+      /* Канцелярская скрепка */
+      .paperclip {
+        position: absolute;
+        top: -28px;
+        left: 50%;
+        transform: translateX(-50%) rotate(4deg);
+        width: 14px;
+        height: 38px;
+        border: 2px solid #d4d4d4;
+        border-radius: 10px 10px 0 0;
+        border-bottom: none;
+        z-index: 20;
+        box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+      }
+      .paperclip::after {
+        content: "";
+        position: absolute;
+        top: 5px;
+        left: 3px;
+        width: 4px;
+        height: 26px;
+        border: 2px solid #d4d4d4;
+        border-radius: 8px 8px 0 0;
+        border-top: none;
+      }
+
+      /* Лист вещдока внутри ZIP-пакета */
+      .evidence-paper {
+        background: #fcfaf5;
+        color: #171717;
+        padding: 10px 8px;
+        box-shadow: 1px 2px 5px rgba(0, 0, 0, 0.35);
+        font-size: 0.8rem;
+        min-height: 175px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+        border-radius: 2px;
+      }
+
+      /* Штампы на пакетах улик */
+      .bag-stamp {
+        position: absolute;
+        top: 12px;
+        right: 8px;
+        font-family: "Oswald", sans-serif;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 2px 6px;
+        border-radius: 3px;
+        transform: rotate(10deg);
+        pointer-events: none;
+        z-index: 15;
+        text-transform: uppercase;
+      }
+      .bag-stamp.studied {
+        color: rgba(21, 128, 61, 0.9);
+        border: 2px solid rgba(21, 128, 61, 0.8);
+        background: rgba(240, 253, 244, 0.82);
+      }
+      .bag-stamp.encrypted {
+        color: #dc2626;
+        border: 2px solid #dc2626;
+        background: rgba(254, 242, 242, 0.92);
+      }
+      .bag-stamp.unlocked {
+        color: #15803d;
+        border: 2px solid #15803d;
+        background: rgba(220, 252, 231, 0.92);
+      }
+
+      /* Модальные окна */
+      #modal-overlay {
+        backdrop-filter: blur(7px);
+        -webkit-backdrop-filter: blur(7px);
+        background-color: rgba(0, 0, 0, 0.78);
+      }
+      .paper-modal {
+        background: #fdfbf7;
+        color: #171717;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85);
+        border: 1px solid #d6d3d1;
+        border-radius: 4px;
+      }
+
+      /* Декоративные красные нити */
+      .red-thread {
+        position: absolute;
+        background: #dc2626;
+        height: 2px;
+        z-index: 0;
+        opacity: 0.55;
+        box-shadow: 0 2px 3px rgba(0, 0, 0, 0.6);
+        pointer-events: none;
+      }
+
+      /* Анимация тряски при неверном пароле */
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        20% {
+          transform: translateX(-8px);
+        }
+        40% {
+          transform: translateX(8px);
+        }
+        60% {
+          transform: translateX(-6px);
+        }
+        80% {
+          transform: translateX(6px);
+        }
+      }
+      .animate-shake {
+        animation: shake 0.38s ease-in-out;
+      }
+
+      /* Кастомный скроллбар */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #171717;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #404040;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #737373;
+      }
+    </style>
+  </head>
+
+  <body class="h-screen flex flex-col select-none">
+    <!-- ХЕДЕР: Рваная красная бумага -->
+    <header
+      class="torn-header text-white px-4 lg:px-6 pt-3 pb-10 flex flex-wrap justify-between items-center gap-3 shrink-0"
+    >
+      <!-- Заголовок дела -->
+      <div class="flex items-center gap-3 lg:gap-4">
+        <h1
+          class="text-3xl sm:text-4xl lg:text-5xl font-header tracking-wider drop-shadow-lg leading-none"
+        >
+          ДЕЛО №2111
+        </h1>
+        <div
+          class="text-[11px] sm:text-xs font-typewriter opacity-90 leading-tight border-l-2 border-red-300/60 pl-3"
+        >
+          РАССЛЕДОВАНИЕ:<br />ИСЧЕЗНОВЕНИЕ БАЙРАМА
+        </div>
+      </div>
+
+      <!-- Панель управления -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3 lg:gap-4">
+        <!-- Таймер -->
+        <div
+          class="flex items-center gap-2 bg-neutral-950/60 px-3 py-1.5 rounded border border-neutral-700/80"
+        >
+          <span
+            id="timer-display"
+            class="font-header text-2xl sm:text-3xl text-red-400 w-16 text-center tracking-widest"
+            >00:00</span
+          >
+          <button
+            id="timer-btn"
+            onclick="toggleTimer()"
+            class="bg-neutral-700 hover:bg-neutral-600 text-white px-2.5 py-1 text-xs font-header tracking-wider rounded transition cursor-pointer"
+          >
+            СТАРТ
+          </button>
+          <button
+            onclick="resetTimer()"
+            title="Сбросить таймер"
+            class="bg-neutral-900 hover:bg-neutral-700 text-neutral-300 hover:text-white px-2 py-1 text-xs rounded border border-neutral-600 transition cursor-pointer"
+          >
+            ↺
+          </button>
+        </div>
+
+        <!-- Кнопка Памятки -->
+        <button
+          onclick="openMemoModal()"
+          class="bg-neutral-900/85 hover:bg-neutral-800 text-amber-100 font-header text-sm sm:text-base tracking-wider px-3.5 py-2 rounded border border-amber-400/50 shadow transition cursor-pointer"
+        >
+          ПАМЯТКА
+        </button>
+
+        <!-- Кнопка Звонка Детективу -->
+        <button
+          id="detective-btn"
+          onclick="openDetectiveModal()"
+          class="bg-red-800 hover:bg-red-700 text-white font-header text-sm sm:text-base tracking-wider px-4 py-1.5 rounded shadow-[0_0_15px_rgba(0,0,0,0.5)] transition border border-red-300/70 relative overflow-hidden cursor-pointer"
+        >
+          <span class="block leading-tight">ЗВОНОК ДЕТЕКТИВУ</span>
+          <span class="block text-[10px] font-typewriter text-red-100">
+            ОСТАЛОСЬ:
+            <span id="detective-count" class="text-white font-bold text-xs"
+              >3</span
+            >
+          </span>
+        </button>
+
+        <!-- Незаметная кнопка сброса всего прогресса -->
+        <button
+          onclick="openResetModal()"
+          title="Сбросить весь прогресс перед началом игры"
+          class="text-[11px] font-typewriter text-red-200/75 hover:text-white hover:bg-red-900/60 px-2 py-1 rounded border border-red-300/30 transition cursor-pointer"
+        >
+          Сброс
+        </button>
+      </div>
+    </header>
+
+    <!-- ОСНОВНАЯ РАБОЧАЯ ОБЛАСТЬ -->
+    <main class="flex-1 flex flex-col md:flex-row overflow-hidden relative">
+      <!-- Декоративные красные нити на фоне -->
+      <div
+        class="red-thread"
+        style="width: 340px; top: 130px; left: 26%; transform: rotate(14deg)"
+      ></div>
+      <div
+        class="red-thread"
+        style="width: 520px; top: 340px; left: 22%; transform: rotate(-9deg)"
+      ></div>
+      <div
+        class="red-thread"
+        style="
+          width: 300px;
+          bottom: 110px;
+          right: 18%;
+          transform: rotate(28deg);
+        "
+      ></div>
+      <div
+        class="red-thread"
+        style="width: 260px; top: 220px; right: 8%; transform: rotate(-22deg)"
+      ></div>
+
+      <!-- ЛЕВАЯ ПАНЕЛЬ: Подозреваемые -->
+      <aside
+        class="w-full md:w-72 lg:w-80 bg-neutral-900/80 border-b md:border-b-0 md:border-r border-neutral-700/80 overflow-y-auto p-4 z-10 shrink-0 max-h-72 md:max-h-none"
+      >
+        <h2
+          class="font-header text-2xl text-red-500 mb-5 border-b border-red-900/80 pb-2 text-center uppercase tracking-widest"
+        >
+          Подозреваемые
+        </h2>
+        <div
+          id="suspects-container"
+          class="grid grid-cols-2 md:grid-cols-1 gap-6 pb-8"
+        >
+          <!-- Карточки рендерятся через JS -->
+        </div>
+      </aside>
+
+      <!-- ЦЕНТРАЛЬНАЯ ДОСКА: 13 улик на 3 струнах -->
+      <section class="flex-1 p-4 sm:p-6 overflow-y-auto z-10 relative">
+        <div class="flex items-center justify-between mb-2 px-2">
+          <h2
+            class="font-header text-2xl sm:text-3xl text-neutral-400/70 uppercase tracking-widest"
+          >
+            Доска улик
+          </h2>
+          <div
+            id="evidence-progress"
+            class="text-xs font-typewriter text-neutral-400 bg-neutral-800/80 px-3 py-1 rounded border border-neutral-700"
+          >
+            Изучено: 0 / 13
+          </div>
+        </div>
+
+        <!-- Струна 1 (5 улик) -->
+        <div class="evidence-string-container mb-8">
+          <div class="string-line"></div>
+          <div
+            id="evidence-row-1"
+            class="flex flex-wrap justify-center gap-6 lg:gap-8 px-2"
+          ></div>
+        </div>
+
+        <!-- Струна 2 (4 улики) -->
+        <div class="evidence-string-container mb-8">
+          <div class="string-line"></div>
+          <div
+            id="evidence-row-2"
+            class="flex flex-wrap justify-center gap-6 lg:gap-8 px-2"
+          ></div>
+        </div>
+
+        <!-- Струна 3 (4 улики, включая зашифрованный архив №13) -->
+        <div class="evidence-string-container mb-14">
+          <div class="string-line"></div>
+          <div
+            id="evidence-row-3"
+            class="flex flex-wrap justify-center gap-6 lg:gap-8 px-2"
+          ></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ОБЩИЙ ОВЕРЛЕЙ МОДАЛЬНЫХ ОКОН -->
+    <div
+      id="modal-overlay"
+      class="fixed inset-0 hidden items-center justify-center z-50 p-4 overflow-y-auto"
+      onclick="handleOverlayClick(event)"
+    >
+      <!-- 1. МОДАЛКА ПОДОЗРЕВАЕМОГО -->
+      <div
+        id="suspect-modal"
+        class="paper-modal hidden w-full max-w-xl p-6 sm:p-8 relative my-auto select-text"
+      >
+        <button
+          onclick="closeModal()"
+          aria-label="Закрыть"
+          class="absolute top-3 right-4 text-3xl text-neutral-500 hover:text-red-600 font-bold leading-none cursor-pointer"
+        >
+          &times;
+        </button>
+
+        <div
+          class="flex flex-col sm:flex-row gap-5 mb-5 items-center sm:items-start"
+        >
+          <div
+            id="modal-suspect-photo-box"
+            class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 border-4 border-white shadow-md bg-neutral-800 overflow-hidden relative"
+          >
+            <!-- Фото или SVG-заглушка -->
+          </div>
+          <div class="text-center sm:text-left">
+            <p
+              id="modal-suspect-tag"
+              class="text-xs font-bold tracking-widest text-red-700 uppercase mb-1"
+            >
+              ЛИЧНОЕ ДЕЛО ФИГУРАНТА
+            </p>
+            <h2
+              id="modal-suspect-name"
+              class="font-header text-3xl sm:text-4xl uppercase text-neutral-900 leading-tight"
+            >
+              Имя
+            </h2>
+            <p
+              id="modal-suspect-role"
+              class="mt-2 text-xs sm:text-sm bg-amber-50 border border-amber-200 p-2.5 text-neutral-800 rounded"
+            >
+              Описание...
+            </p>
+          </div>
+        </div>
+
+        <!-- Поле предполагаемой тайной цели (скрывается для Байрама) -->
+        <div id="modal-suspect-goal-wrap" class="mb-4">
+          <label
+            for="modal-suspect-goal"
+            class="block text-xs font-bold uppercase tracking-wider mb-1.5 text-neutral-700"
+          >
+            Предполагаемая тайная цель:
+          </label>
+          <input
+            id="modal-suspect-goal"
+            type="text"
+            class="w-full bg-white/80 border border-neutral-400 focus:border-red-600 focus:ring-1 focus:ring-red-600 rounded px-3 py-2 outline-none font-typewriter text-sm text-neutral-900"
+            placeholder="Например: пытается подставить Диану / хочет, чтобы обвинили его..."
+          />
+        </div>
+
+        <!-- Поле показаний и заметок -->
+        <div class="mb-5">
+          <label
+            for="modal-suspect-notes"
+            class="block text-xs font-bold uppercase tracking-wider mb-1.5 text-neutral-700"
+          >
+            Показания (18:30–19:15) и заметки следователя Миры:
+          </label>
+          <textarea
+            id="modal-suspect-notes"
+            rows="4"
+            class="w-full bg-white/80 border border-neutral-400 focus:border-red-600 focus:ring-1 focus:ring-red-600 rounded p-3 outline-none resize-y font-typewriter text-sm text-neutral-900 leading-relaxed"
+            placeholder="Записывайте алиби, мотив, противоречия и подозрения..."
+          ></textarea>
+        </div>
+
+        <!-- Кнопки статусов (скрываются для Байрама) -->
+        <div
+          id="modal-suspect-status-wrap"
+          class="border-t border-neutral-300 pt-4"
+        >
+          <p
+            class="text-[11px] font-bold text-neutral-500 mb-2.5 uppercase tracking-wider"
+          >
+            Статус подозреваемого (нажмите повторно, чтобы снять):
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button
+              id="status-btn-green"
+              onclick="setSuspectStatus('green')"
+              class="border-2 border-green-700 text-green-800 py-2 font-header text-base tracking-wide rounded transition cursor-pointer"
+            >
+              ОПРАВДАН
+            </button>
+            <button
+              id="status-btn-yellow"
+              onclick="setSuspectStatus('yellow')"
+              class="border-2 border-amber-600 text-amber-800 py-2 font-header text-base tracking-wide rounded transition cursor-pointer"
+            >
+              ПОД ПОДОЗРЕНИЕМ
+            </button>
+            <button
+              id="status-btn-red"
+              onclick="setSuspectStatus('red')"
+              class="border-2 border-red-600 text-red-700 py-2 font-header text-base tracking-wide rounded transition cursor-pointer"
+            >
+              ГЛАВНЫЙ ФИГУРАНТ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. МОДАЛКА УЛИКИ -->
+      <div
+        id="evidence-modal"
+        class="paper-modal hidden w-full max-w-2xl p-6 sm:p-9 relative my-auto select-text"
+      >
+        <button
+          onclick="closeModal()"
+          aria-label="Закрыть"
+          class="absolute top-3 right-4 text-3xl text-neutral-500 hover:text-red-600 font-bold leading-none cursor-pointer"
+        >
+          &times;
+        </button>
+
+        <div class="flex items-center justify-between mb-4 pr-8">
+          <span
+            id="modal-evidence-num"
+            class="font-header text-sm tracking-widest bg-neutral-900 text-white px-3 py-1 rounded-sm"
+          >
+            ВЕЩДОК №01
+          </span>
+          <span
+            id="modal-evidence-stamp"
+            class="text-red-600 border-2 border-red-600 font-header px-2.5 py-0.5 transform -rotate-3 text-sm sm:text-base tracking-wider uppercase"
+          >
+            СОВЕРШЕННО СЕКРЕТНО
+          </span>
+        </div>
+
+        <div
+          class="flex items-center gap-4 border-b-2 border-neutral-800 pb-3 mb-5"
+        >
+          <div
+            id="modal-evidence-icon"
+            class="w-14 h-14 shrink-0 bg-neutral-100 border border-neutral-300 rounded p-2 flex items-center justify-center"
+          ></div>
+          <h2
+            id="modal-evidence-title"
+            class="font-header text-2xl sm:text-4xl uppercase text-neutral-900 leading-tight"
+          >
+            Название улики
+          </h2>
+        </div>
+
+        <!-- Обычное описание улики -->
+        <div
+          id="modal-evidence-content"
+          class="bg-neutral-100/90 p-5 shadow-inner border border-neutral-300 font-typewriter text-base sm:text-lg leading-relaxed text-neutral-900 rounded"
+        >
+          <p id="modal-evidence-desc"></p>
+        </div>
+
+        <!-- Блок пароля для 13-й улики (Зашифрованный архив) -->
+        <div
+          id="modal-archive-lock"
+          class="hidden bg-neutral-900 text-neutral-100 p-6 rounded border-2 border-red-700 shadow-inner text-center"
+        >
+          <div class="text-red-500 font-header text-2xl tracking-widest mb-2">
+            ТРЕБУЕТСЯ ПАРОЛЬ ДОСТУПА
+          </div>
+          <p class="text-sm text-neutral-300 mb-5">
+            Подсказка:
+            <span class="text-amber-300"
+              >День рождения лучшего следователя (4 цифры)</span
+            >
+          </p>
+
+          <div
+            class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-sm mx-auto"
+          >
+            <input
+              id="archive-password-input"
+              type="text"
+              inputmode="numeric"
+              maxlength="4"
+              autocomplete="off"
+              placeholder="____"
+              class="w-36 text-center text-3xl font-header tracking-[0.35em] bg-neutral-800 border-2 border-neutral-600 focus:border-red-500 text-white rounded py-2 outline-none"
+            />
+            <button
+              onclick="checkArchivePassword()"
+              class="bg-red-700 hover:bg-red-600 text-white font-header text-lg tracking-wider px-6 py-2.5 rounded transition cursor-pointer w-full sm:w-auto"
+            >
+              ВЗЛОМАТЬ
+            </button>
+          </div>
+
+          <div
+            id="archive-error-msg"
+            class="hidden mt-4 text-red-400 font-header tracking-widest text-lg"
+          >
+            ОТКАЗАНО В ДОСТУПЕ
+          </div>
+        </div>
+
+        <div
+          class="mt-5 flex justify-between items-center text-xs text-neutral-500"
+        >
+          <span>Протокол осмотра места происшествия</span>
+          <span>Дело №2111</span>
+        </div>
+      </div>
+
+      <!-- 3. МОДАЛКА ПАМЯТКИ СЛЕДОВАТЕЛЯ -->
+      <div
+        id="memo-modal"
+        class="paper-modal hidden w-full max-w-2xl p-6 sm:p-8 relative my-auto select-text"
+      >
+        <button
+          onclick="closeModal()"
+          aria-label="Закрыть"
+          class="absolute top-3 right-4 text-3xl text-neutral-500 hover:text-red-600 font-bold leading-none cursor-pointer"
+        >
+          &times;
+        </button>
+
+        <div class="border-b-2 border-neutral-900 pb-3 mb-5 pr-6">
+          <p class="text-xs font-bold text-red-700 tracking-widest uppercase">
+            СЛУЖЕБНАЯ ШПАРГАЛКА
+          </p>
+          <h2
+            class="font-header text-3xl sm:text-4xl uppercase text-neutral-900"
+          >
+            Памятка следователя Миры
+          </h2>
+        </div>
+
+        <!-- Хронология -->
+        <div class="mb-6">
+          <h3
+            class="font-header text-xl uppercase text-red-700 mb-3 tracking-wide"
+          >
+            1. Установленная хронология вечера
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+            <div class="bg-amber-50 border border-amber-200 p-3 rounded">
+              <span class="font-header text-lg text-neutral-900 mr-2"
+                >18:30</span
+              >
+              Назначен сбор друзей для подготовки сюрприза к 20:00.
+            </div>
+            <div class="bg-amber-50 border border-amber-200 p-3 rounded">
+              <span class="font-header text-lg text-neutral-900 mr-2"
+                >19:05</span
+              >
+              Последнее сообщение Байрама в чат: «скоро выйду».
+            </div>
+            <div class="bg-amber-50 border border-amber-200 p-3 rounded">
+              <span class="font-header text-lg text-neutral-900 mr-2"
+                >19:10</span
+              >
+              Телефон Байрама окончательно отключился от сети.
+            </div>
+            <div class="bg-amber-50 border border-amber-200 p-3 rounded">
+              <span class="font-header text-lg text-neutral-900 mr-2"
+                >19:20</span
+              >
+              Друзья пришли к квартире, нашли открытую дверь и беспорядок.
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 вопроса -->
+        <div>
+          <h3
+            class="font-header text-xl uppercase text-red-700 mb-3 tracking-wide"
+          >
+            2. Базовые вопросы для допроса
+          </h3>
+          <ol class="space-y-2.5 text-sm sm:text-base text-neutral-800">
+            <li class="bg-neutral-100 border-l-4 border-red-600 p-3 rounded-r">
+              <strong>Хронометраж (18:30–19:15):</strong> «Где именно ты был(а)
+              в этот промежуток и кто может это подтвердить?»
+            </li>
+            <li class="bg-neutral-100 border-l-4 border-red-600 p-3 rounded-r">
+              <strong>Мотив / конфликт:</strong> «О чём вы спорили или ругались
+              с Байрамом накануне?»
+            </li>
+            <li class="bg-neutral-100 border-l-4 border-red-600 p-3 rounded-r">
+              <strong>Визит до 19:20:</strong> «Заходил(а) ли ты сегодня в
+              квартиру Байрама до 19:20 и что там оставил(а)?»
+            </li>
+            <li class="bg-neutral-100 border-l-4 border-red-600 p-3 rounded-r">
+              <strong>Подозрения:</strong> «Кого за этим столом ты подозреваешь
+              больше всего и почему?»
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 4. МОДАЛКА ЗВОНКА ВЕЛИКОМУ ДЕТЕКТИВУ -->
+      <div
+        id="detective-modal"
+        class="hidden w-full max-w-lg bg-neutral-900 border-2 border-red-700 shadow-[0_0_45px_rgba(220,38,38,0.35)] p-6 sm:p-8 text-center relative rounded my-auto"
+      >
+        <button
+          onclick="closeModal()"
+          aria-label="Закрыть"
+          class="absolute top-3 right-4 text-3xl text-neutral-400 hover:text-red-500 font-bold leading-none cursor-pointer"
+        >
+          &times;
+        </button>
+
+        <p
+          class="text-xs font-typewriter text-red-400 tracking-widest uppercase mb-1"
+        >
+          ЗАКРЫТАЯ ЛИНИЯ СВЯЗИ
+        </p>
+        <h2
+          class="font-header text-3xl sm:text-4xl text-white mb-3 tracking-wider"
+        >
+          ЗВОНОК ВЕЛИКОМУ ДЕТЕКТИВУ
+        </h2>
+        <p
+          class="font-typewriter text-neutral-300 text-xs sm:text-sm mb-5 leading-relaxed"
+        >
+          Озвучьте конкретную гипотезу по открытым уликам. Великий детектив
+          оценит вашу дедукцию: <span class="text-sky-300">Холодно</span>,
+          <span class="text-amber-300">Тепло</span> или
+          <span class="text-red-400">Горячо</span>.
+        </p>
+
+        <!-- Выбор консультанта -->
+        <div class="grid grid-cols-3 gap-2.5 mb-5" id="consultant-cards">
+          <button
+            type="button"
+            onclick="selectConsultant('L')"
+            data-consultant="L"
+            class="consultant-card bg-neutral-800 hover:bg-neutral-700 border-2 border-red-500 p-3 rounded transition cursor-pointer flex flex-col items-center"
+          >
+            <span class="font-header text-2xl text-white">L</span>
+            <span class="text-[10px] text-neutral-400 mt-1">Вероятности</span>
+          </button>
+          <button
+            type="button"
+            onclick="selectConsultant('Эдогава Ранпо')"
+            data-consultant="Эдогава Ранпо"
+            class="consultant-card bg-neutral-800 hover:bg-neutral-700 border-2 border-neutral-700 p-3 rounded transition cursor-pointer flex flex-col items-center"
+          >
+            <span
+              class="font-header text-lg sm:text-xl text-white leading-tight"
+              >Ранпо</span
+            >
+            <span class="text-[10px] text-neutral-400 mt-1"
+              >Ультра-дедукция</span
+            >
+          </button>
+          <button
+            type="button"
+            onclick="selectConsultant('Шерлок Холмс')"
+            data-consultant="Шерлок Холмс"
+            class="consultant-card bg-neutral-800 hover:bg-neutral-700 border-2 border-neutral-700 p-3 rounded transition cursor-pointer flex flex-col items-center"
+          >
+            <span
+              class="font-header text-lg sm:text-xl text-white leading-tight"
+              >Шерлок</span
+            >
+            <span class="text-[10px] text-neutral-400 mt-1">Дедукция</span>
+          </button>
+        </div>
+
+        <!-- Статус выбранного детектива -->
+        <div
+          id="detective-status-line"
+          class="text-xs font-typewriter text-amber-300 mb-3"
+        >
+          На линии готов ответить: L
+        </div>
+
+        <!-- Таймер звонка -->
+        <div
+          id="detective-timer"
+          class="text-6xl font-header text-white mb-5 tracking-widest"
+        >
+          01:00
+        </div>
+
+        <!-- Сообщение об исчерпании попыток -->
+        <div
+          id="detective-exhausted-msg"
+          class="hidden text-red-400 font-typewriter text-sm mb-5 bg-red-950/50 border border-red-800 p-3 rounded"
+        >
+          Все 3 звонка Великим Детективам уже использованы. Дальше — только ваша
+          дедукция!
+        </div>
+
+        <div class="flex gap-3 justify-center">
+          <button
+            id="start-detective-btn"
+            onclick="startDetectiveCall()"
+            class="bg-red-700 hover:bg-red-600 text-white font-header text-lg tracking-wider px-6 py-2.5 rounded transition cursor-pointer"
+          >
+            НАЧАТЬ ЗВОНОК
+          </button>
+          <button
+            onclick="closeModal()"
+            class="border border-neutral-600 text-neutral-300 hover:text-white hover:border-neutral-400 px-5 py-2.5 font-header text-lg tracking-wider rounded transition cursor-pointer"
+          >
+            ЗАКРЫТЬ
+          </button>
+        </div>
+      </div>
+
+      <!-- 5. МОДАЛКА ПОДТВЕРЖДЕНИЯ СБРОСА (вместо confirm) -->
+      <div
+        id="reset-modal"
+        class="hidden w-full max-w-md bg-neutral-900 border-2 border-red-700 p-6 text-center rounded shadow-2xl my-auto"
+      >
+        <h2
+          class="font-header text-2xl text-red-500 uppercase tracking-wider mb-3"
+        >
+          Сброс прогресса дела
+        </h2>
+        <p class="text-sm text-neutral-300 mb-6 leading-relaxed">
+          Удалить все заметки, предполагаемые цели, статусы подозреваемых,
+          открытые улики, пароль архива и сбросить таймер и звонки?
+        </p>
+        <div class="flex justify-center gap-3">
+          <button
+            onclick="confirmResetProgress()"
+            class="bg-red-700 hover:bg-red-600 text-white font-header text-base tracking-wider px-5 py-2 rounded transition cursor-pointer"
+          >
+            ДА, СБРОСИТЬ ВСЁ
+          </button>
+          <button
+            onclick="closeModal()"
+            class="border border-neutral-600 text-neutral-300 hover:text-white px-5 py-2 font-header text-base tracking-wider rounded transition cursor-pointer"
+          >
+            ОТМЕНА
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ЛОГИКА ПРИЛОЖЕНИЯ -->
+    <script>
+      const STORAGE_KEY = "case2111_board_state_v1";
+
+      // --- БАЗОВЫЕ ДАННЫЕ ПОДОЗРЕВАЕМЫХ (без спойлеров) ---
+      const defaultSuspects = [
+        {
+          id: "atabek",
+          name: "Атабек Бабаджанов",
+          shortName: "Атабек",
+          role: "Ожидает допроса по интервалу 18:30–19:15. Первым дёрнул дверь квартиры Байрама в 19:20.",
+          rot: -3,
+          img: "images/редактированные/Атабек.jpg",
+          isVictim: false,
+        },
+        {
+          id: "diana",
+          name: "Диана Есина",
+          shortName: "Диана",
+          role: "Ожидает допроса по интервалу 18:30–19:15. Увлекается мистикой и Таро.",
+          rot: 2.5,
+          img: "images/редактированные/Диана.jpg",
+          isVictim: false,
+        },
+        {
+          id: "alexander",
+          name: "Александр Аванесов",
+          shortName: "Александр",
+          role: "Ожидает допроса по интервалу 18:30–19:15. Игрок КВН, пришёл со Светланой.",
+          rot: -2,
+          img: "images/редактированные/Александр.jpg",
+          isVictim: false,
+        },
+        {
+          id: "svetlana",
+          name: "Светлана Работяга",
+          shortName: "Светлана",
+          role: "Ожидает допроса по интервалу 18:30–19:15. Была на КВН у Александра.",
+          rot: 3,
+          img: "images/редактированные/Светлана.jpg",
+          isVictim: false,
+        },
+        {
+          id: "ekaterina",
+          name: "Екатерина Конькина",
+          shortName: "Екатерина",
+          role: "Ожидает допроса по интервалу 18:30–19:15. Работает в «Ростиксе».",
+          rot: -2.5,
+          img: "images/редактированные/Екатерина.jpg",
+          isVictim: false,
+        },
+        {
+          id: "yulia",
+          name: "Юлия Стол",
+          shortName: "Юлия",
+          role: "Ожидает допроса по интервалу 18:30–19:15. Обычно немногословна.",
+          rot: 2,
+          img: "images/редактированные/Юлия.jpg",
+          isVictim: false,
+        },
+        {
+          id: "ilina",
+          name: "Илина Илипод",
+          shortName: "Илина",
+          role: "Ожидает допроса по интервалу 18:30–19:15. Резервный фигурант дела.",
+          rot: -3.5,
+          img: "images/редактированные/Илина.jpg",
+          isVictim: false,
+        },
+        {
+          id: "alexey",
+          name: "Алексей Гвоздев",
+          shortName: "Алексей",
+          role: "Ожидает допроса по интервалу 18:30–19:15. Работает в котокафе.",
+          rot: 1.5,
+          img: "images/редактированные/Алексей.jpg",
+          isVictim: false,
+        },
+        {
+          id: "bairam",
+          name: "Байрамгелди Азадович",
+          shortName: "Байрам",
+          role: "Пропавший без вести. В 19:05 написал в чат, что скоро выйдет. В 19:10 телефон отключился от сети.",
+          rot: 0,
+          img: "",
+          isVictim: true,
+        },
+      ];
+
+      // --- БАЗА ИЗ 13 УЛИК (3 струны: 5 + 4 + 4) ---
+      const evidenceList = [
+        {
+          id: "ev1",
+          num: "01",
+          row: 1,
+          rot: -2,
+          title: "Бурые пятна и чек",
+          desc: "У порога перевёрнут стул и обнаружены бурые капли. Экспертиза: это не кровь, а острый томатный соус из «Ростикса». На столе лежит чек за комбо-обед, пробитый сегодня в 14:15 кассиром Екатериной.",
+          icon: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10h24v44l-4-3-4 3-4-3-4 3-4-3-4 3V10z" fill="#f3f4f6"/><line x1="22" y1="20" x2="34" y2="20"/><line x1="22" y1="28" x2="34" y2="28"/><line x1="22" y1="36" x2="30" y2="36"/><path d="M46 38c0 5-4 9-8 9s-7-3-7-7c0-5 7-13 7-13s8 6 8 11z" fill="#dc2626" stroke="#991b1b"/></svg>`,
+        },
+        {
+          id: "ev2",
+          num: "02",
+          row: 1,
+          rot: 1.8,
+          title: "Мистика на балконе",
+          desc: "На столе посреди беспорядка лежит карта Таро «Смерть», а у порога балкона рассыпана дорожка белой соли.",
+          icon: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="8" width="32" height="48" rx="3" fill="#1f2937"/><rect x="20" y="12" width="24" height="40" rx="1" stroke="#f59e0b" stroke-width="1.5"/><circle cx="32" cy="27" r="7" stroke="#f5f5f5"/><circle cx="29.5" cy="26" r="1.2" fill="#f5f5f5"/><circle cx="34.5" cy="26" r="1.2" fill="#f5f5f5"/><path d="M29 33v3m3-3v3m3-3v3" stroke="#f5f5f5"/><circle cx="10" cy="52" r="1.5" fill="#9ca3af" stroke="none"/><circle cx="54" cy="50" r="1.8" fill="#9ca3af" stroke="none"/></svg>`,
+        },
+        {
+          id: "ev3",
+          num: "03",
+          row: 1,
+          rot: -1.5,
+          title: "Телевизор и «Мисс Р»",
+          desc: "Экран телевизора стоит на паузе — идёт фильм про убийцу по прозвищу «Мисс Р». Примечание криминалистов: Диана и Светлана яростно обсуждали его накануне.",
+          icon: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="48" height="34" rx="4" fill="#374151"/><rect x="13" y="19" width="38" height="24" rx="2" fill="#111827"/><rect x="26" y="25" width="4" height="12" fill="#ef4444" stroke="none"/><rect x="34" y="25" width="4" height="12" fill="#ef4444" stroke="none"/><path d="M24 48l-4 8m20-8l4 8M18 56h28"/></svg>`,
+        },
+        {
+          id: "ev4",
+          num: "04",
+          row: 1,
+          rot: 2.2,
+          title: "Сломанный микрофон",
+          desc: "Под диваном найден сломанный пополам радиомикрофон и пропуск за кулисы сегодняшнего КВН.",
+          icon: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="20" r="9" fill="#d1d5db"/><path d="M36 26l-9 9" stroke-width="4"/><path d="M22 40l-10 10" stroke-width="4"/><path d="M24 31l4 4-3 3 4 4" stroke="#dc2626" stroke-width="2"/></svg>`,
+        },
+        {
+          id: "ev5",
+          num: "05",
+          row: 1,
+          rot: -1.2,
+          title: "Показания соседки",
+          desc: "В 18:45 соседка снизу слышала грохот двигающейся мебели, мужской крик «Быстрее, она ничего не должна заподозрить!» и женский смех.",
+          icon: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16h34a6 6 0 016 6v16a6 6 0 01-6 6H26l-10 8v-8h-4a6 6 0 01-6-6V22a6 6 0 016-6z" fill="#fef3c7"/><path d="M20 26h20M20 34h14"/><circle cx="46" cy="34" r="2" fill="#dc2626" stroke="none"/></svg>`,
+        },
+        {
+          id: "ev6",
+          num: "06",
+          row: 2,
+          rot: 1.6,
+          title: "Миска и камера домофона",
+          desc: "В коридоре стоит новая собачья миска и ошейник (собаки у Байрама никогда не было). Камера подъезда в 18:50 сняла силуэт в чёрном капюшоне.",
+          icon: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 44l6-12h28l6 12H12z" fill="#e5e7eb"/><ellipse cx="32" cy="32" rx="14" ry="3.5" fill="#93c5fd"/><rect x="38" y="10" width="18" height="12" rx="2" fill="#374151"/><circle cx="47" cy="16" r="3" fill="#ef4444" stroke="none"/></svg>`,
+        },
+        {
+          id: "ev7",
+          num: "07",
+          row: 2,
+          rot: -2.4,
+          title: "Записка про «7000»",
+          desc: "В мусорном ведре найден скомканный листок со словами: «Ещё раз откроешь рот про 7000 — пожалеешь».",
+          icon: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="14,12 46,10 52,24 48,52 16,50 12,30" fill="#fef9c3"/><text x="32" y="37" text-anchor="middle" font-family="Oswald, sans-serif" font-size="15" font-weight="bold" fill="#dc2626" stroke="none">7000</text></svg>`,
+        },
+        {
+          id: "ev8",
+          num: "08",
+          row: 2,
+          rot: 1.4,
+          title: "Нож, скотч и лента",
+          desc: "На полу в комнате валяются канцелярский нож, моток скотча и кусочек красной ленты.",
+          icon: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="40" r="12" fill="#e5e7eb"/><circle cx="22" cy="40" r="5" fill="#fff"/><path d="M32 28l16-16 5 5-16 16-7 2 2-7z" fill="#fbbf24"/><path d="M36 46c6-4 12 4 18-2" stroke="#dc2626" stroke-width="3"/></svg>`,
+        },
+        {
+          id: "ev9",
+          num: "09",
+          row: 2,
+          rot: -1.8,
+          title: "Экспертиза дверного замка",
+          desc: "Криминалисты зафиксировали: следов взлома на входной двери нет вообще. Зато на внутренней ручке двери найден смазанный след того самого острого соуса из «Ростикса».",
+          icon: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="8" width="28" height="48" rx="3" fill="#d6d3d1"/><circle cx="32" cy="24" r="5" fill="#fff"/><path d="M32 24h16" stroke-width="4"/><circle cx="44" cy="24" r="3" fill="#dc2626" stroke="none"/><path d="M32 38v7"/></svg>`,
+        },
+        {
+          id: "ev10",
+          num: "10",
+          row: 3,
+          rot: 2,
+          title: "Два стакана со льдом",
+          desc: "На подоконнике стоят два недопитых стакана с колой, и лёд в них к 19:20 ещё не до конца растаял.",
+          icon: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18h18l-3 34H13L10 18z" fill="#78350f"/><path d="M36 18h18l-3 34H39L36 18z" fill="#78350f"/><rect x="15" y="23" width="6" height="6" fill="#e0f2fe"/><rect x="42" y="25" width="6" height="6" fill="#e0f2fe"/></svg>`,
+        },
+        {
+          id: "ev11",
+          num: "11",
+          row: 3,
+          rot: -1.7,
+          title: "Уведомление на планшете",
+          desc: "На столе остался старый планшет Байрама. На экране блокировки висит уведомление от сервиса такси от 19:08: «Водитель ожидает у подъезда. Бесплатное ожидание заканчивается через 2 минуты».",
+          icon: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="8" width="40" height="48" rx="4" fill="#1f2937"/><rect x="16" y="13" width="32" height="36" fill="#f9fafb"/><rect x="19" y="20" width="26" height="14" rx="2" fill="#facc15" stroke="#ca8a04"/><text x="32" y="30" text-anchor="middle" font-family="Oswald, sans-serif" font-size="9" font-weight="bold" fill="#111" stroke="none">TAXI 19:08</text><circle cx="32" cy="52.5" r="1.5" fill="#9ca3af" stroke="none"/></svg>`,
+        },
+        {
+          id: "ev12",
+          num: "12",
+          row: 3,
+          rot: 1.5,
+          title: "Осмотр гардероба",
+          desc: "В комнате бардак, но наличные на столе и ноутбук не тронуты. Повседневная куртка висит на вешалке, а вот парадные кроссовки, лучшее выходное худи и зарядка от телефона исчезли.",
+          icon: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 14a4 4 0 10-4-4"/><path d="M32 14v5L10 34h44L32 19z" fill="#e5e7eb"/><path d="M22 44h20v10H22z" stroke-dasharray="3 3"/></svg>`,
+        },
+        {
+          id: "ev13",
+          num: "13",
+          row: 3,
+          rot: -1.3,
+          title: "Зашифрованный архив",
+          isEncrypted: true,
+          desc: "Квитанция об онлайн-оплате брони большого стола в кафе на всю компанию на имя Байрама (оплачено сегодня в 19:05) и чек-лист: 1. Доупаковать подарок Мире. 2. Не забыть зарядку (телефон садится!). 3. Успеть к столу до 20:00.",
+          icon: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="28" width="36" height="26" rx="4" fill="#fee2e2" stroke="#dc2626"/><path d="M22 28v-8a10 10 0 0120 0v8" stroke="#dc2626"/><circle cx="32" cy="39" r="3" fill="#dc2626" stroke="none"/><path d="M32 42v6" stroke="#dc2626"/></svg>`,
+        },
+      ];
+
+      // --- СОСТОЯНИЕ ПРИЛОЖЕНИЯ (сохраняется в localStorage) ---
+      let appState = {
+        suspectsData: {}, // { id: { notes: "", goal: "", status: null | 'green' | 'yellow' | 'red' } }
+        openedEvidence: [], // ['ev1', ...]
+        archiveUnlocked: false,
+        detectiveCallsLeft: 3,
+        timerSeconds: 0,
+      };
+
+      let currentActiveSuspectId = null;
+      let currentActiveEvidenceId = null;
+      let selectedConsultant = "L";
+      let mainTimerInterval = null;
+      let isMainTimerRunning = false;
+      let detectiveCallInterval = null;
+
+      // --- РАБОТА С LOCALSTORAGE ---
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            appState = {
+              suspectsData: parsed.suspectsData || {},
+              openedEvidence: Array.isArray(parsed.openedEvidence)
+                ? parsed.openedEvidence
+                : [],
+              archiveUnlocked: Boolean(parsed.archiveUnlocked),
+              detectiveCallsLeft:
+                typeof parsed.detectiveCallsLeft === "number"
+                  ? parsed.detectiveCallsLeft
+                  : 3,
+              timerSeconds:
+                typeof parsed.timerSeconds === "number"
+                  ? parsed.timerSeconds
+                  : 0,
+            };
+          }
+        } catch (err) {
+          console.error("Ошибка чтения localStorage:", err);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (err) {
+          console.error("Ошибка записи в localStorage:", err);
+        }
+      }
+
+      function getSuspectState(id) {
+        if (!appState.suspectsData[id]) {
+          appState.suspectsData[id] = { notes: "", goal: "", status: null };
+        }
+        return appState.suspectsData[id];
+      }
+
+      // --- SVG-ЗАГЛУШКА ДЛЯ ФОТО (если локальный файл не найден) ---
+      function buildMugshotFallbackSvg(name, isVictim) {
+        if (isVictim) {
+          return `
+            <svg viewBox="0 0 200 200" class="w-full h-full bg-neutral-900">
+              <line x1="0" y1="40" x2="200" y2="40" stroke="#333" stroke-width="1"/>
+              <line x1="0" y1="80" x2="200" y2="80" stroke="#333" stroke-width="1"/>
+              <line x1="0" y1="120" x2="200" y2="120" stroke="#333" stroke-width="1"/>
+              <line x1="0" y1="160" x2="200" y2="160" stroke="#333" stroke-width="1"/>
+              <circle cx="100" cy="72" r="28" fill="#404040"/>
+              <path d="M52 170c0-30 22-48 48-48s48 18 48 48" fill="#404040"/>
+              <text x="100" y="106" text-anchor="middle" font-family="Oswald, sans-serif" font-size="64" font-weight="bold" fill="#dc2626">?</text>
+              <rect x="28" y="158" width="144" height="28" fill="#111" stroke="#dc2626" stroke-width="1.5"/>
+              <text x="100" y="177" text-anchor="middle" font-family="Oswald, sans-serif" font-size="14" fill="#f5f5f5" letter-spacing="2">ПРОПАВШИЙ</text>
+            </svg>
+          `;
+        }
+        const safeName = name.toUpperCase();
+        return `
+          <svg viewBox="0 0 200 200" class="w-full h-full bg-neutral-200">
+            <line x1="0" y1="35" x2="200" y2="35" stroke="#a3a3a3" stroke-width="1"/>
+            <line x1="0" y1="70" x2="200" y2="70" stroke="#a3a3a3" stroke-width="1"/>
+            <line x1="0" y1="105" x2="200" y2="105" stroke="#a3a3a3" stroke-width="1"/>
+            <line x1="0" y1="140" x2="200" y2="140" stroke="#a3a3a3" stroke-width="1"/>
+            <circle cx="100" cy="70" r="27" fill="#525252"/>
+            <path d="M46 185c0-36 24-56 54-56s54 20 54 56" fill="#ea580c"/>
+            <path d="M84 129l16 14 16-14" fill="#ffffff"/>
+            <rect x="24" y="142" width="152" height="44" fill="#171717" stroke="#404040" stroke-width="2"/>
+            <text x="100" y="161" text-anchor="middle" font-family="Oswald, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">${safeName}</text>
+            <text x="100" y="178" text-anchor="middle" font-family="monospace" font-size="11" fill="#d4d4d4">21.11.2026</text>
+          </svg>
+        `;
+      }
+
+      // Обработчик ошибки загрузки локального фото: скрывает <img> и показывает встроенный SVG
+      window.handleImgError = function (imgEl) {
+        imgEl.style.display = "none";
+        const fallback = imgEl.nextElementSibling;
+        if (fallback) fallback.classList.remove("hidden");
+      };
+
+      // --- РЕНДЕР ПОДОЗРЕВАЕМЫХ ---
+      function renderSuspects() {
+        const container = document.getElementById("suspects-container");
+        container.innerHTML = "";
+
+        defaultSuspects.forEach((s) => {
+          const st = getSuspectState(s.id);
+          const hasNotes =
+            (st.notes && st.notes.trim().length > 0) ||
+            (st.goal && st.goal.trim().length > 0);
+
+          let stampHtml = "";
+          if (!s.isVictim) {
+            if (st.status === "green") {
+              stampHtml = `<div class="stamp green">ОПРАВДАН</div>`;
+            } else if (st.status === "yellow") {
+              stampHtml = `<div class="stamp yellow">ПОДОЗРЕНИЕ</div>`;
+            } else if (st.status === "red") {
+              stampHtml = `
+                <div class="stamp red"></div>
+                <div class="red-text font-header">ФИГУРАНТ</div>
+              `;
+            }
+          }
+
+          const notesBadgeHtml = hasNotes
+            ? `<div class="notes-badge" title="Есть записи следователя">
+                 <svg viewBox="0 0 20 20" class="w-3.5 h-3.5" fill="currentColor"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/></svg>
+               </div>`
+            : "";
+
+          const photoHtml = s.img
+            ? `<img src="${s.img}" alt="${s.name}" onerror="handleImgError(this)" />
+               <div class="hidden w-full h-full">${buildMugshotFallbackSvg(s.shortName, s.isVictim)}</div>`
+            : `<div class="w-full h-full">${buildMugshotFallbackSvg(s.shortName, s.isVictim)}</div>`;
+
+          const card = document.createElement("div");
+          card.className = `polaroid ${s.isVictim ? "victim-card mt-2" : ""}`;
+          card.style.transform = `rotate(${s.rot}deg)`;
+          card.onclick = () => openSuspectModal(s.id);
+          card.innerHTML = `
+            <div class="polaroid-photo-wrap">
+              ${photoHtml}
+            </div>
+            <div class="mt-2.5 text-center leading-tight">
+              <div class="font-header text-lg tracking-wide ${s.isVictim ? "text-red-400" : "text-neutral-900"}">
+                ${s.name}
+              </div>
+              ${
+                s.isVictim
+                  ? `<div class="text-[10px] font-typewriter text-neutral-400 uppercase mt-0.5">ПРОПАВШИЙ БЕЗ ВЕСТИ</div>`
+                  : ""
+              }
+            </div>
+            ${stampHtml}
+            ${notesBadgeHtml}
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      // --- РЕНДЕР 13 УЛИК НА 3 СТРУНАХ ---
+      function renderEvidence() {
+        const rows = {
+          1: document.getElementById("evidence-row-1"),
+          2: document.getElementById("evidence-row-2"),
+          3: document.getElementById("evidence-row-3"),
+        };
+        rows[1].innerHTML = "";
+        rows[2].innerHTML = "";
+        rows[3].innerHTML = "";
+
+        evidenceList.forEach((ev) => {
+          const isOpened = appState.openedEvidence.includes(ev.id);
+          let stampHtml = "";
+
+          if (ev.isEncrypted) {
+            if (appState.archiveUnlocked) {
+              stampHtml = `<div class="bag-stamp unlocked">РАСШИФРОВАНО</div>`;
+            } else {
+              stampHtml = `<div class="bag-stamp encrypted">ЗАШИФРОВАНО</div>`;
+            }
+          } else if (isOpened) {
+            stampHtml = `<div class="bag-stamp studied">ИЗУЧЕНО</div>`;
+          }
+
+          const bag = document.createElement("div");
+          bag.className = "zip-bag";
+          bag.onclick = () => openEvidenceModal(ev.id);
+          bag.innerHTML = `
+            <div class="paperclip"></div>
+            ${stampHtml}
+            <div class="evidence-paper" style="transform: rotate(${ev.rot}deg)">
+              <div class="w-full flex justify-between items-center text-[10px] text-neutral-500 border-b border-neutral-300 pb-1">
+                <span>УЛИКА №${ev.num}</span>
+                <span>#2111</span>
+              </div>
+              <div class="my-2 flex items-center justify-center">
+                ${ev.icon}
+              </div>
+              <div class="text-center font-header text-sm leading-tight uppercase text-neutral-900 px-1">
+                ${ev.title}
+              </div>
+              <div class="text-[10px] text-neutral-500 mt-2">
+                ${ev.isEncrypted && !appState.archiveUnlocked ? "[НУЖЕН ПАРОЛЬ]" : "[ОТКРЫТЬ ДЕЛО]"}
+              </div>
+            </div>
+          `;
+          rows[ev.row].appendChild(bag);
+        });
+
+        // Обновляем счётчик изученных улик
+        const studiedCount = appState.openedEvidence.length;
+        document.getElementById("evidence-progress").innerText =
+          `Изучено: ${studiedCount} / ${evidenceList.length}`;
+      }
+
+      // --- ГЛАВНЫЙ ТАЙМЕР ---
+      function updateTimerDisplay() {
+        const m = String(Math.floor(appState.timerSeconds / 60)).padStart(
+          2,
+          "0",
+        );
+        const s = String(appState.timerSeconds % 60).padStart(2, "0");
+        document.getElementById("timer-display").innerText = `${m}:${s}`;
+      }
+
+      function toggleTimer() {
+        const btn = document.getElementById("timer-btn");
+        if (isMainTimerRunning) {
+          clearInterval(mainTimerInterval);
+          mainTimerInterval = null;
+          isMainTimerRunning = false;
+          btn.innerText = "СТАРТ";
+          btn.classList.remove("bg-red-700");
+          btn.classList.add("bg-neutral-700");
+        } else {
+          isMainTimerRunning = true;
+          btn.innerText = "ПАУЗА";
+          btn.classList.remove("bg-neutral-700");
+          btn.classList.add("bg-red-700");
+          mainTimerInterval = setInterval(() => {
+            appState.timerSeconds++;
+            updateTimerDisplay();
+            saveState();
+          }, 1000);
+        }
+      }
+
+      function resetTimer() {
+        if (isMainTimerRunning) {
+          toggleTimer();
+        }
+        appState.timerSeconds = 0;
+        updateTimerDisplay();
+        saveState();
+      }
+
+      // --- УПРАВЛЕНИЕ МОДАЛЬНЫМИ ОКНАМИ ---
+      const overlay = document.getElementById("modal-overlay");
+      const allModalIds = [
+        "suspect-modal",
+        "evidence-modal",
+        "memo-modal",
+        "detective-modal",
+        "reset-modal",
+      ];
+
+      function hideAllModals() {
+        allModalIds.forEach((id) => {
+          document.getElementById(id).classList.add("hidden");
+        });
+      }
+
+      function showModal(id) {
+        hideAllModals();
+        document.getElementById(id).classList.remove("hidden");
+        overlay.classList.remove("hidden");
+        overlay.classList.add("flex");
+      }
+
+      function closeModal() {
+        // Очищаем таймер звонка детективу, если закрыли окно
+        if (detectiveCallInterval) {
+          clearInterval(detectiveCallInterval);
+          detectiveCallInterval = null;
+        }
+        currentActiveSuspectId = null;
+        currentActiveEvidenceId = null;
+        overlay.classList.add("hidden");
+        overlay.classList.remove("flex");
+        hideAllModals();
+      }
+
+      function handleOverlayClick(event) {
+        if (event.target === overlay) {
+          closeModal();
+        }
+      }
+
+      // Закрытие по клавише Escape
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !overlay.classList.contains("hidden")) {
+          closeModal();
+        }
+      });
+
+      // --- МОДАЛКА ПОДОЗРЕВАЕМОГО ---
+      function openSuspectModal(id) {
+        currentActiveSuspectId = id;
+        const s = defaultSuspects.find((x) => x.id === id);
+        const st = getSuspectState(id);
+
+        document.getElementById("modal-suspect-name").innerText = s.name;
+        document.getElementById("modal-suspect-role").innerText = s.role;
+        document.getElementById("modal-suspect-tag").innerText = s.isVictim
+          ? "КАРТОЧКА ПРОПАВШЕГО"
+          : "ЛИЧНОЕ ДЕЛО ФИГУРАНТА";
+
+        // Фото с SVG-заглушкой
+        const photoBox = document.getElementById("modal-suspect-photo-box");
+        photoBox.innerHTML = s.img
+          ? `<img src="${s.img}" alt="${s.name}" class="w-full h-full object-cover" style="filter: contrast(1.05)" onerror="handleImgError(this)" />
+             <div class="hidden w-full h-full">${buildMugshotFallbackSvg(s.shortName, s.isVictim)}</div>`
+          : `<div class="w-full h-full">${buildMugshotFallbackSvg(s.shortName, s.isVictim)}</div>`;
+
+        document.getElementById("modal-suspect-goal").value = st.goal || "";
+        document.getElementById("modal-suspect-notes").value = st.notes || "";
+
+        // Для Байрама скрываем поле цели и кнопки обвинения
+        const goalWrap = document.getElementById("modal-suspect-goal-wrap");
+        const statusWrap = document.getElementById("modal-suspect-status-wrap");
+        if (s.isVictim) {
+          goalWrap.classList.add("hidden");
+          statusWrap.classList.add("hidden");
+        } else {
+          goalWrap.classList.remove("hidden");
+          statusWrap.classList.remove("hidden");
+          updateStatusButtonsHighlight(st.status);
+        }
+
+        showModal("suspect-modal");
+      }
+
+      function updateStatusButtonsHighlight(activeStatus) {
+        const map = {
+          green: {
+            el: document.getElementById("status-btn-green"),
+            active: ["bg-green-700", "text-white", "shadow-md"],
+            inactive: ["bg-transparent", "text-green-800", "hover:bg-green-50"],
+          },
+          yellow: {
+            el: document.getElementById("status-btn-yellow"),
+            active: ["bg-amber-500", "text-white", "shadow-md"],
+            inactive: ["bg-transparent", "text-amber-800", "hover:bg-amber-50"],
+          },
+          red: {
+            el: document.getElementById("status-btn-red"),
+            active: ["bg-red-600", "text-white", "shadow-md"],
+            inactive: ["bg-transparent", "text-red-700", "hover:bg-red-50"],
+          },
+        };
+
+        Object.keys(map).forEach((key) => {
+          const { el, active, inactive } = map[key];
+          el.classList.remove(...active, ...inactive);
+          if (activeStatus === key) {
+            el.classList.add(...active);
+          } else {
+            el.classList.add(...inactive);
+          }
+        });
+      }
+
+      function setSuspectStatus(status) {
+        if (!currentActiveSuspectId) return;
+        const st = getSuspectState(currentActiveSuspectId);
+        st.status = st.status === status ? null : status;
+        saveState();
+        updateStatusButtonsHighlight(st.status);
+        renderSuspects();
+      }
+
+      // Автосохранение заметок и предполагаемой цели
+      document
+        .getElementById("modal-suspect-notes")
+        .addEventListener("input", (e) => {
+          if (!currentActiveSuspectId) return;
+          getSuspectState(currentActiveSuspectId).notes = e.target.value;
+          saveState();
+          renderSuspects();
+        });
+
+      document
+        .getElementById("modal-suspect-goal")
+        .addEventListener("input", (e) => {
+          if (!currentActiveSuspectId) return;
+          getSuspectState(currentActiveSuspectId).goal = e.target.value;
+          saveState();
+          renderSuspects();
+        });
+
+      // --- МОДАЛКА УЛИКИ И ПАРОЛЬ 2111 ---
+      function openEvidenceModal(id) {
+        currentActiveEvidenceId = id;
+        const ev = evidenceList.find((x) => x.id === id);
+
+        document.getElementById("modal-evidence-num").innerText =
+          `ВЕЩДОК №${ev.num}`;
+        document.getElementById("modal-evidence-title").innerText = ev.title;
+        document.getElementById("modal-evidence-icon").innerHTML = ev.icon;
+
+        const contentBox = document.getElementById("modal-evidence-content");
+        const lockBox = document.getElementById("modal-archive-lock");
+        const stampEl = document.getElementById("modal-evidence-stamp");
+        const errorMsg = document.getElementById("archive-error-msg");
+        const pwdInput = document.getElementById("archive-password-input");
+
+        errorMsg.classList.add("hidden");
+        pwdInput.value = "";
+
+        if (ev.isEncrypted && !appState.archiveUnlocked) {
+          contentBox.classList.add("hidden");
+          lockBox.classList.remove("hidden");
+          stampEl.innerText = "ЗАШИФРОВАНО";
+          stampEl.className =
+            "text-red-600 border-2 border-red-600 font-header px-2.5 py-0.5 transform -rotate-3 text-sm sm:text-base tracking-wider uppercase";
+          showModal("evidence-modal");
+          setTimeout(() => pwdInput.focus(), 50);
+        } else {
+          // Отмечаем улику как изученную
+          if (!appState.openedEvidence.includes(ev.id)) {
+            appState.openedEvidence.push(ev.id);
+            saveState();
+            renderEvidence();
+          }
+          lockBox.classList.add("hidden");
+          contentBox.classList.remove("hidden");
+          document.getElementById("modal-evidence-desc").innerText = ev.desc;
+          stampEl.innerText = ev.isEncrypted
+            ? "ДОСТУП РАЗРЕШЁН"
+            : "СОВЕРШЕННО СЕКРЕТНО";
+          stampEl.className = ev.isEncrypted
+            ? "text-green-700 border-2 border-green-700 font-header px-2.5 py-0.5 transform -rotate-3 text-sm sm:text-base tracking-wider uppercase"
+            : "text-red-600 border-2 border-red-600 font-header px-2.5 py-0.5 transform -rotate-3 text-sm sm:text-base tracking-wider uppercase";
+          showModal("evidence-modal");
+        }
+      }
+
+      function checkArchivePassword() {
+        const pwdInput = document.getElementById("archive-password-input");
+        const lockBox = document.getElementById("modal-archive-lock");
+        const errorMsg = document.getElementById("archive-error-msg");
+        const val = pwdInput.value.trim();
+
+        if (val === "2111") {
+          appState.archiveUnlocked = true;
+          if (!appState.openedEvidence.includes("ev13")) {
+            appState.openedEvidence.push("ev13");
+          }
+          saveState();
+          renderEvidence();
+          openEvidenceModal("ev13");
+        } else {
+          errorMsg.classList.remove("hidden");
+          lockBox.classList.remove("animate-shake");
+          void lockBox.offsetWidth; // перезапуск анимации
+          lockBox.classList.add("animate-shake");
+          pwdInput.select();
+        }
+      }
+
+      document
+        .getElementById("archive-password-input")
+        .addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            checkArchivePassword();
+          }
+        });
+
+      // --- МОДАЛКА ПАМЯТКИ ---
+      function openMemoModal() {
+        showModal("memo-modal");
+      }
+
+      // --- МОДАЛКА ЗВОНКА ВЕЛИКОМУ ДЕТЕКТИВУ ---
+      function updateDetectiveCounterUI() {
+        document.getElementById("detective-count").innerText =
+          appState.detectiveCallsLeft;
+      }
+
+      function selectConsultant(name) {
+        selectedConsultant = name;
+        document.querySelectorAll(".consultant-card").forEach((btn) => {
+          if (btn.dataset.consultant === name) {
+            btn.classList.remove("border-neutral-700");
+            btn.classList.add("border-red-500", "bg-neutral-700");
+          } else {
+            btn.classList.remove("border-red-500", "bg-neutral-700");
+            btn.classList.add("border-neutral-700");
+          }
+        });
+        document.getElementById("detective-status-line").innerText =
+          `На линии готов ответить: ${selectedConsultant}`;
+      }
+
+      function openDetectiveModal() {
+        document.getElementById("detective-timer").innerText = "01:00";
+        const startBtn = document.getElementById("start-detective-btn");
+        const exhaustedMsg = document.getElementById("detective-exhausted-msg");
+
+        if (appState.detectiveCallsLeft <= 0) {
+          startBtn.classList.add("hidden");
+          exhaustedMsg.classList.remove("hidden");
+        } else {
+          startBtn.classList.remove("hidden");
+          exhaustedMsg.classList.add("hidden");
+        }
+
+        selectConsultant(selectedConsultant);
+        showModal("detective-modal");
+      }
+
+      function startDetectiveCall() {
+        if (appState.detectiveCallsLeft <= 0) return;
+
+        appState.detectiveCallsLeft--;
+        saveState();
+        updateDetectiveCounterUI();
+
+        document.getElementById("start-detective-btn").classList.add("hidden");
+        document.getElementById("detective-status-line").innerText =
+          `● ИДЁТ ЗВОНОК: ${selectedConsultant.toUpperCase()} СЛУШАЕТ...`;
+
+        let secondsLeft = 60;
+        const timerEl = document.getElementById("detective-timer");
+        timerEl.innerText = "01:00";
+
+        detectiveCallInterval = setInterval(() => {
+          secondsLeft--;
+          const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+          const s = String(secondsLeft % 60).padStart(2, "0");
+          timerEl.innerText = `${m}:${s}`;
+
+          if (secondsLeft <= 0) {
+            clearInterval(detectiveCallInterval);
+            detectiveCallInterval = null;
+            document.getElementById("detective-status-line").innerText =
+              `Звонок с ${selectedConsultant} завершён.`;
+          }
+        }, 1000);
+      }
+
+      // --- МОДАЛКА СБРОСА ПРОГРЕССА ---
+      function openResetModal() {
+        showModal("reset-modal");
+      }
+
+      function confirmResetProgress() {
+        if (isMainTimerRunning) toggleTimer();
+        appState = {
+          suspectsData: {},
+          openedEvidence: [],
+          archiveUnlocked: false,
+          detectiveCallsLeft: 3,
+          timerSeconds: 0,
+        };
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {
+          console.error(err);
+        }
+        updateTimerDisplay();
+        updateDetectiveCounterUI();
+        renderSuspects();
+        renderEvidence();
+        closeModal();
+      }
+
+      // --- ИНИЦИАЛИЗАЦИЯ ---
+      loadState();
+      updateTimerDisplay();
+      updateDetectiveCounterUI();
+      renderSuspects();
+      renderEvidence();
+    </script>
+  </body>
+</html>

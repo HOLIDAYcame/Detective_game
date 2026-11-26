@@ -1,0 +1,2744 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Дело №2111: Исчезновение Байрама</title>
+    <style>
+      /* ==========================================================================
+         1. БАЗОВЫЕ ПЕРЕМЕННЫЕ, СБРОС И ТИПОГРАФИКА (100% ОФЛАЙН)
+         ========================================================================== */
+      :root {
+        --bg-dark: #171717;
+        --bg-panel: rgba(24, 24, 24, 0.92);
+        --bg-dot: #292929;
+        --red-main: #dc2626;
+        --red-dark: #991b1b;
+        --red-deep: #7f1d1d;
+        --paper: #fdfbf7;
+        --paper-alt: #f4f1ea;
+        --ink: #171717;
+        --ink-muted: #525252;
+        --green: #15803d;
+        --yellow: #b45309;
+        --yellow-bright: #d97706;
+        --font-header: "Impact", "Arial Narrow", "Trebuchet MS", sans-serif;
+        --font-mono: "Courier New", "Consolas", "Lucida Console", monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+        background-color: var(--bg-dark);
+        background-image: radial-gradient(var(--bg-dot) 1.2px, transparent 1.2px);
+        background-size: 20px 20px;
+        color: #f5f5f5;
+        font-family: var(--font-mono);
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        overflow: hidden;
+        user-select: none;
+      }
+
+      .font-header {
+        font-family: var(--font-header);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .font-mono {
+        font-family: var(--font-mono);
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* Кастомные скроллбары */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #141414;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #404040;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #666666;
+      }
+
+      /* ==========================================================================
+         2. СТАРТОВЫЙ ЭКРАН БРИФИНГА (СЕКРЕТНАЯ ПАПКА ДЕЛА)
+         ========================================================================== */
+      #briefing-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background-color: #121212;
+        background-image:
+          radial-gradient(#262626 1.2px, transparent 1.2px),
+          radial-gradient(circle at center, rgba(220, 38, 38, 0.08) 0%, rgba(0, 0, 0, 0.85) 85%);
+        background-size: 20px 20px, 100% 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        overflow-y: auto;
+        opacity: 1;
+        transition: opacity 0.45s ease, visibility 0.45s ease;
+      }
+
+      #briefing-overlay.fade-out {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .briefing-folder {
+        width: 100%;
+        max-width: 780px;
+        background: var(--paper);
+        color: var(--ink);
+        border-radius: 4px;
+        box-shadow:
+          0 30px 70px rgba(0, 0, 0, 0.9),
+          0 0 0 1px rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+        position: relative;
+        margin: auto;
+        user-select: text;
+      }
+
+      .briefing-torn-top {
+        background: var(--red-main);
+        color: #ffffff;
+        padding: 18px 28px 34px 28px;
+        position: relative;
+        clip-path: polygon(
+          0 0, 100% 0, 100% 78%, 97% 88%, 94% 76%, 90% 90%, 86% 79%, 82% 92%,
+          78% 78%, 74% 89%, 70% 80%, 66% 93%, 62% 77%, 58% 90%, 54% 81%, 50% 92%,
+          46% 79%, 42% 91%, 38% 78%, 34% 90%, 30% 80%, 26% 93%, 22% 79%, 18% 90%,
+          14% 78%, 10% 91%, 6% 80%, 2% 90%, 0 80%
+        );
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .briefing-kusp {
+        border: 2px solid rgba(255, 255, 255, 0.85);
+        padding: 4px 10px;
+        font-family: var(--font-header);
+        font-size: 0.9rem;
+        letter-spacing: 0.12em;
+        transform: rotate(-2deg);
+        background: rgba(0, 0, 0, 0.18);
+      }
+
+      .briefing-body {
+        padding: 18px 32px 32px 32px;
+      }
+
+      .briefing-title {
+        font-family: var(--font-header);
+        font-size: clamp(2rem, 4.5vw, 3rem);
+        color: #111111;
+        line-height: 1.05;
+        letter-spacing: 0.05em;
+        margin-bottom: 6px;
+      }
+
+      .briefing-subtitle {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--red-main);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border-bottom: 2px solid #262626;
+        padding-bottom: 12px;
+        margin-bottom: 18px;
+      }
+
+      .briefing-facts {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 26px;
+      }
+
+      .briefing-facts li {
+        background: #f5f0e6;
+        border-left: 4px solid var(--red-main);
+        padding: 12px 15px;
+        font-size: 0.94rem;
+        line-height: 1.5;
+        color: #1c1917;
+        border-radius: 0 4px 4px 0;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      }
+
+      .briefing-facts strong {
+        color: #000000;
+      }
+
+      .briefing-footer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding-top: 6px;
+      }
+
+      .btn-accept-case {
+        width: 100%;
+        max-width: 440px;
+        background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+        color: #ffffff;
+        border: 2px solid #7f1d1d;
+        border-radius: 6px;
+        padding: 16px 24px;
+        font-family: var(--font-header);
+        font-size: 1.45rem;
+        letter-spacing: 0.1em;
+        cursor: pointer;
+        box-shadow: 0 10px 25px rgba(220, 38, 38, 0.35);
+        transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      }
+
+      .btn-accept-case:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.08);
+        box-shadow: 0 14px 30px rgba(220, 38, 38, 0.45);
+      }
+
+      .btn-accept-case:active {
+        transform: translateY(1px);
+      }
+
+      .briefing-note {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+        text-align: center;
+      }
+
+      /* ==========================================================================
+         3. ШАПКА (HEADER) С РВАНЫМ КРАЕМ БУМАГИ
+         ========================================================================== */
+      .torn-header {
+        background-color: var(--red-main);
+        color: #ffffff;
+        padding: 12px 22px 32px 22px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px 18px;
+        position: relative;
+        z-index: 30;
+        flex-shrink: 0;
+        clip-path: polygon(
+          0 0, 100% 0, 100% 82%, 98% 91%, 96% 80%, 93% 93%, 90% 84%, 88% 96%,
+          85% 81%, 82% 91%, 80% 83%, 77% 95%, 75% 82%, 72% 92%, 70% 85%, 67% 94%,
+          65% 82%, 62% 92%, 60% 85%, 57% 95%, 55% 82%, 52% 91%, 50% 84%, 47% 95%,
+          45% 85%, 42% 92%, 40% 82%, 37% 95%, 35% 83%, 32% 91%, 30% 81%, 27% 95%,
+          25% 84%, 22% 92%, 20% 81%, 17% 91%, 15% 84%, 12% 95%, 10% 82%, 7% 92%,
+          5% 85%, 2% 95%, 0 83%
+        );
+        filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.7));
+      }
+
+      .header-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .header-brand h1 {
+        font-family: var(--font-header);
+        font-size: clamp(1.9rem, 3.2vw, 2.9rem);
+        letter-spacing: 0.06em;
+        line-height: 1;
+        text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.45);
+      }
+
+      .header-subtitle {
+        font-size: 0.72rem;
+        line-height: 1.35;
+        border-left: 2px solid rgba(255, 255, 255, 0.55);
+        padding-left: 12px;
+        opacity: 0.95;
+      }
+
+      .header-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* Блок таймера */
+      .timer-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(15, 15, 15, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 5px 10px;
+        border-radius: 6px;
+      }
+
+      #timer-display {
+        font-family: var(--font-header);
+        font-size: 1.65rem;
+        color: #fca5a5;
+        min-width: 64px;
+        text-align: center;
+        letter-spacing: 0.08em;
+      }
+
+      /* Кнопки хедера */
+      .btn {
+        font-family: var(--font-header);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        border-radius: 6px;
+        cursor: pointer;
+        border: none;
+        transition: background-color 0.18s ease, transform 0.12s ease, border-color 0.18s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      .btn:active {
+        transform: scale(0.97);
+      }
+
+      .btn-timer-toggle {
+        background: #404040;
+        color: #ffffff;
+        padding: 6px 11px;
+        font-size: 0.85rem;
+      }
+      .btn-timer-toggle:hover {
+        background: #525252;
+      }
+      .btn-timer-toggle.running {
+        background: #b91c1c;
+      }
+
+      .btn-timer-reset {
+        background: #262626;
+        color: #d4d4d4;
+        border: 1px solid #525252;
+        padding: 5px 9px;
+        font-size: 0.95rem;
+        font-family: var(--font-mono);
+      }
+      .btn-timer-reset:hover {
+        background: #404040;
+        color: #ffffff;
+      }
+
+      .btn-memo {
+        background: #171717;
+        color: #fef3c7;
+        border: 1px solid rgba(251, 191, 36, 0.55);
+        padding: 9px 14px;
+        font-size: 0.95rem;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+      }
+      .btn-memo:hover {
+        background: #262626;
+        border-color: #fbbf24;
+      }
+
+      .btn-detective {
+        background: #7f1d1d;
+        color: #ffffff;
+        border: 1px solid rgba(254, 202, 202, 0.7);
+        padding: 5px 14px;
+        flex-direction: column;
+        gap: 1px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      }
+      .btn-detective:hover {
+        background: #991b1b;
+      }
+      .btn-detective .det-title {
+        font-size: 0.92rem;
+        line-height: 1.1;
+      }
+      .btn-detective .det-sub {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        color: #fecaca;
+        text-transform: uppercase;
+      }
+      .btn-detective .det-sub strong {
+        color: #ffffff;
+        font-size: 0.78rem;
+      }
+
+      .btn-reset-all {
+        background: rgba(0, 0, 0, 0.22);
+        color: #fecaca;
+        border: 1px solid rgba(255, 255, 255, 0.32);
+        padding: 7px 11px;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        text-transform: none;
+        letter-spacing: 0;
+      }
+      .btn-reset-all:hover {
+        background: rgba(0, 0, 0, 0.45);
+        color: #ffffff;
+      }
+
+      /* ==========================================================================
+         4. ОСНОВНАЯ РАБОЧАЯ ОБЛАСТЬ И ДЕКОРАТИВНЫЕ КРАСНЫЕ НИТИ
+         ========================================================================== */
+      .workspace {
+        flex: 1;
+        display: flex;
+        min-height: 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .red-thread {
+        position: absolute;
+        background: var(--red-main);
+        height: 2px;
+        opacity: 0.5;
+        box-shadow: 0 2px 3px rgba(0, 0, 0, 0.65);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* ==========================================================================
+         5. ЛЕВАЯ ПАНЕЛЬ — ПОДОЗРЕВАЕМЫЕ (ПОЛАРОИДЫ)
+         ========================================================================== */
+      .suspects-sidebar {
+        width: 285px;
+        flex-shrink: 0;
+        background: var(--bg-panel);
+        border-right: 1px solid #333333;
+        overflow-y: auto;
+        padding: 18px 16px 36px 16px;
+        position: relative;
+        z-index: 10;
+      }
+
+      .sidebar-title {
+        font-family: var(--font-header);
+        font-size: 1.55rem;
+        color: #ef4444;
+        text-align: center;
+        letter-spacing: 0.1em;
+        border-bottom: 2px solid #7f1d1d;
+        padding-bottom: 8px;
+        margin-bottom: 22px;
+      }
+
+      .suspects-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        align-items: center;
+      }
+
+      .polaroid {
+        background: var(--paper);
+        color: var(--ink);
+        padding: 9px 9px 16px 9px;
+        width: 100%;
+        max-width: 200px;
+        border-radius: 3px;
+        box-shadow: 3px 6px 14px rgba(0, 0, 0, 0.65);
+        cursor: pointer;
+        position: relative;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .polaroid:hover {
+        transform: scale(1.04) rotate(0deg) !important;
+        box-shadow: 6px 12px 22px rgba(0, 0, 0, 0.85);
+        z-index: 20;
+      }
+
+      .polaroid.victim-card {
+        background: #232323;
+        color: #e5e5e5;
+        border: 1px dashed #737373;
+        margin-top: 8px;
+      }
+
+      .polaroid-photo-wrap {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        background: #1f1f1f;
+        border: 1px solid #d4d4d4;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .polaroid.victim-card .polaroid-photo-wrap {
+        border-color: #525252;
+      }
+
+      /* Цветные магшоты без сильного ч/б фильтра */
+      .polaroid-photo-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .polaroid-caption {
+        margin-top: 10px;
+        text-align: center;
+      }
+
+      .polaroid-name {
+        font-family: var(--font-header);
+        font-size: 1.05rem;
+        letter-spacing: 0.04em;
+        line-height: 1.15;
+        color: #171717;
+      }
+
+      .polaroid.victim-card .polaroid-name {
+        color: #f87171;
+      }
+
+      .polaroid-sub {
+        font-size: 0.66rem;
+        color: #a3a3a3;
+        text-transform: uppercase;
+        margin-top: 3px;
+      }
+
+      /* Штампы статусов на полароидах */
+      .stamp {
+        position: absolute;
+        font-family: var(--font-header);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 2px 7px;
+        border-radius: 4px;
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      .stamp.green {
+        color: var(--green);
+        border: 3px dashed var(--green);
+        background: rgba(255, 255, 255, 0.85);
+        top: 10px;
+        right: -8px;
+        transform: rotate(14deg);
+        font-size: 0.95rem;
+      }
+
+      .stamp.yellow {
+        color: var(--yellow);
+        border: 3px solid var(--yellow-bright);
+        background: rgba(255, 251, 235, 0.92);
+        top: -8px;
+        left: -6px;
+        transform: rotate(-10deg);
+        font-size: 0.9rem;
+      }
+
+      .stamp.red-circle {
+        border: 4px solid var(--red-main);
+        border-radius: 50% 25% / 16% 44%;
+        width: 92%;
+        height: 74%;
+        top: 42%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-5deg);
+        padding: 0;
+      }
+
+      .stamp-red-label {
+        position: absolute;
+        bottom: 42px;
+        left: 50%;
+        transform: translateX(-50%) rotate(-7deg);
+        background: rgba(253, 251, 247, 0.92);
+        color: var(--red-main);
+        border: 2px solid var(--red-main);
+        padding: 1px 7px;
+        font-family: var(--font-header);
+        font-size: 0.95rem;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+        pointer-events: none;
+        z-index: 11;
+      }
+
+      /* Значок наличия заметок */
+      .notes-badge {
+        position: absolute;
+        bottom: 6px;
+        right: 6px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #171717;
+        color: #facc15;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+        z-index: 12;
+      }
+
+      /* ==========================================================================
+         6. ЦЕНТРАЛЬНАЯ ДОСКА — 13 УЛИК НА 3 СТРУНАХ
+         ========================================================================== */
+      .evidence-board {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px 26px 48px 26px;
+        position: relative;
+        z-index: 10;
+      }
+
+      .board-top-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .board-heading {
+        font-family: var(--font-header);
+        font-size: 1.8rem;
+        color: rgba(163, 163, 163, 0.65);
+        letter-spacing: 0.12em;
+      }
+
+      .evidence-counter {
+        font-size: 0.82rem;
+        color: #d4d4d4;
+        background: rgba(38, 38, 38, 0.85);
+        border: 1px solid #404040;
+        padding: 5px 12px;
+        border-radius: 6px;
+      }
+
+      .evidence-string-row {
+        position: relative;
+        padding-top: 38px;
+        padding-bottom: 14px;
+        margin-bottom: 24px;
+      }
+
+      .string-line {
+        position: absolute;
+        top: 50px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, #404040, #a3a3a3, #404040);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
+        z-index: 1;
+      }
+
+      .bags-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 24px 26px;
+        position: relative;
+        z-index: 5;
+      }
+
+      .zip-bag {
+        width: 188px;
+        min-height: 222px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.06) 0%,
+          rgba(255, 255, 255, 0.16) 50%,
+          rgba(255, 255, 255, 0.05) 100%
+        );
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
+        border: 2px solid rgba(255, 255, 255, 0.22);
+        border-top: 14px solid rgba(255, 255, 255, 0.34);
+        border-radius: 7px;
+        padding: 11px;
+        position: relative;
+        cursor: pointer;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .zip-bag:hover {
+        transform: translateY(-6px) scale(1.02);
+        border-color: rgba(220, 38, 38, 0.75);
+        box-shadow: 0 16px 26px rgba(0, 0, 0, 0.7);
+      }
+
+      /* Металлическая CSS-скрепка */
+      .paperclip {
+        position: absolute;
+        top: -28px;
+        left: 50%;
+        transform: translateX(-50%) rotate(4deg);
+        width: 14px;
+        height: 38px;
+        border: 2px solid #d4d4d4;
+        border-radius: 10px 10px 0 0;
+        border-bottom: none;
+        z-index: 20;
+        box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.65);
+      }
+      .paperclip::after {
+        content: "";
+        position: absolute;
+        top: 5px;
+        left: 3px;
+        width: 4px;
+        height: 26px;
+        border: 2px solid #d4d4d4;
+        border-radius: 8px 8px 0 0;
+        border-top: none;
+      }
+
+      .evidence-paper {
+        background: #fcfaf5;
+        color: #171717;
+        padding: 9px 8px;
+        min-height: 176px;
+        border-radius: 3px;
+        box-shadow: 1px 2px 5px rgba(0, 0, 0, 0.35);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .ev-paper-head {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.65rem;
+        color: #525252;
+        border-bottom: 1px solid #d4d4d4;
+        padding-bottom: 4px;
+      }
+
+      .ev-paper-icon {
+        margin: 8px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .ev-paper-title {
+        font-family: var(--font-header);
+        font-size: 0.92rem;
+        text-align: center;
+        line-height: 1.15;
+        color: #171717;
+        padding: 0 2px;
+      }
+
+      .ev-paper-cta {
+        font-size: 0.64rem;
+        color: #525252;
+        margin-top: 8px;
+      }
+
+      /* Штампы на пакетах улик */
+      .bag-stamp {
+        position: absolute;
+        top: 10px;
+        right: 7px;
+        font-family: var(--font-header);
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        padding: 2px 6px;
+        border-radius: 3px;
+        transform: rotate(9deg);
+        pointer-events: none;
+        z-index: 15;
+        text-transform: uppercase;
+      }
+      .bag-stamp.studied {
+        color: var(--green);
+        border: 2px solid var(--green);
+        background: rgba(240, 253, 244, 0.9);
+      }
+      .bag-stamp.encrypted {
+        color: var(--red-main);
+        border: 2px solid var(--red-main);
+        background: rgba(254, 242, 242, 0.94);
+      }
+      .bag-stamp.unlocked {
+        color: var(--green);
+        border: 2px solid var(--green);
+        background: rgba(220, 252, 231, 0.94);
+      }
+
+      /* ==========================================================================
+         7. МОДАЛЬНЫЕ ОКНА
+         ========================================================================== */
+      #modal-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        overflow-y: auto;
+      }
+
+      .modal-card {
+        position: relative;
+        width: 100%;
+        border-radius: 6px;
+        margin: auto;
+        user-select: text;
+      }
+
+      .paper-modal {
+        background: var(--paper);
+        color: var(--ink);
+        border: 1px solid #d6d3d1;
+        box-shadow: 0 25px 55px rgba(0, 0, 0, 0.85);
+        padding: 28px 30px;
+      }
+
+      .dark-modal {
+        background: #171717;
+        color: #f5f5f5;
+        border: 2px solid #b91c1c;
+        box-shadow: 0 0 45px rgba(220, 38, 38, 0.32), 0 25px 50px rgba(0, 0, 0, 0.85);
+        padding: 28px 28px;
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 10px;
+        right: 14px;
+        background: none;
+        border: none;
+        font-size: 2rem;
+        line-height: 1;
+        color: #737373;
+        cursor: pointer;
+        padding: 4px;
+      }
+      .modal-close:hover {
+        color: var(--red-main);
+      }
+
+      /* Модалка подозреваемого */
+      #suspect-modal {
+        max-width: 580px;
+      }
+
+      .suspect-head {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        margin-bottom: 18px;
+        padding-right: 26px;
+      }
+
+      .suspect-modal-photo {
+        width: 118px;
+        height: 118px;
+        flex-shrink: 0;
+        border: 4px solid #ffffff;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+        background: #262626;
+        overflow: hidden;
+      }
+
+      .suspect-modal-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .suspect-tag {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--red-main);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+
+      .suspect-modal-name {
+        font-family: var(--font-header);
+        font-size: 2rem;
+        color: #111111;
+        line-height: 1.05;
+        margin-bottom: 8px;
+      }
+
+      .suspect-neutral-badge {
+        display: inline-block;
+        background: #fef3c7;
+        border: 1px solid #f59e0b;
+        color: #78350f;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 4px;
+      }
+
+      .field-group {
+        margin-bottom: 16px;
+      }
+
+      .field-label {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #404040;
+        margin-bottom: 6px;
+      }
+
+      .field-input,
+      .field-textarea {
+        width: 100%;
+        background: #ffffff;
+        border: 1px solid #a3a3a3;
+        border-radius: 5px;
+        padding: 9px 12px;
+        font-family: var(--font-mono);
+        font-size: 0.9rem;
+        color: #171717;
+        outline: none;
+      }
+
+      .field-input:focus,
+      .field-textarea:focus {
+        border-color: var(--red-main);
+        box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.18);
+      }
+
+      .field-textarea {
+        resize: vertical;
+        min-height: 98px;
+        line-height: 1.5;
+      }
+
+      .status-section {
+        border-top: 1px solid #d4d4d4;
+        padding-top: 14px;
+      }
+
+      .status-hint {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #525252;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+
+      .status-btn-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .btn-status {
+        padding: 9px 6px;
+        font-family: var(--font-header);
+        font-size: 0.95rem;
+        letter-spacing: 0.05em;
+        border-radius: 5px;
+        cursor: pointer;
+        background: transparent;
+        transition: all 0.15s ease;
+      }
+
+      .btn-status.green {
+        border: 2px solid var(--green);
+        color: var(--green);
+      }
+      .btn-status.green:hover {
+        background: #f0fdf4;
+      }
+      .btn-status.green.active {
+        background: var(--green);
+        color: #ffffff;
+        box-shadow: 0 4px 10px rgba(21, 128, 61, 0.35);
+      }
+
+      .btn-status.yellow {
+        border: 2px solid var(--yellow-bright);
+        color: var(--yellow);
+      }
+      .btn-status.yellow:hover {
+        background: #fffbeb;
+      }
+      .btn-status.yellow.active {
+        background: var(--yellow-bright);
+        color: #ffffff;
+        box-shadow: 0 4px 10px rgba(217, 119, 6, 0.35);
+      }
+
+      .btn-status.red {
+        border: 2px solid var(--red-main);
+        color: var(--red-main);
+      }
+      .btn-status.red:hover {
+        background: #fef2f2;
+      }
+      .btn-status.red.active {
+        background: var(--red-main);
+        color: #ffffff;
+        box-shadow: 0 4px 10px rgba(220, 38, 38, 0.35);
+      }
+
+      /* Модалка улики */
+      #evidence-modal {
+        max-width: 660px;
+      }
+
+      .ev-modal-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+        padding-right: 30px;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .ev-num-pill {
+        background: #171717;
+        color: #ffffff;
+        font-family: var(--font-header);
+        font-size: 0.9rem;
+        letter-spacing: 0.1em;
+        padding: 4px 12px;
+        border-radius: 3px;
+      }
+
+      .ev-secret-stamp {
+        font-family: var(--font-header);
+        font-size: 0.92rem;
+        letter-spacing: 0.08em;
+        padding: 2px 10px;
+        border: 2px solid var(--red-main);
+        color: var(--red-main);
+        transform: rotate(-3deg);
+      }
+
+      .ev-secret-stamp.unlocked {
+        border-color: var(--green);
+        color: var(--green);
+      }
+
+      .ev-modal-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        border-bottom: 2px solid #262626;
+        padding-bottom: 12px;
+        margin-bottom: 18px;
+      }
+
+      .ev-modal-icon-box {
+        width: 56px;
+        height: 56px;
+        flex-shrink: 0;
+        background: #f5f5f4;
+        border: 1px solid #d6d3d1;
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .ev-modal-title {
+        font-family: var(--font-header);
+        font-size: clamp(1.5rem, 3vw, 2.2rem);
+        color: #111111;
+        line-height: 1.1;
+      }
+
+      .ev-desc-box {
+        background: #f4f1ea;
+        border: 1px solid #d6d3d1;
+        border-radius: 5px;
+        padding: 18px 20px;
+        font-size: 1rem;
+        line-height: 1.65;
+        color: #171717;
+        box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.06);
+      }
+
+      .ev-modal-footer {
+        margin-top: 16px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.74rem;
+        color: #737373;
+      }
+
+      /* Блок пароля для 13-й улики */
+      .archive-lock-box {
+        background: #171717;
+        color: #f5f5f5;
+        border: 2px solid #b91c1c;
+        border-radius: 6px;
+        padding: 24px 20px;
+        text-align: center;
+      }
+
+      .archive-lock-title {
+        font-family: var(--font-header);
+        font-size: 1.5rem;
+        color: #ef4444;
+        letter-spacing: 0.1em;
+        margin-bottom: 8px;
+      }
+
+      .archive-lock-hint {
+        font-size: 0.88rem;
+        color: #d4d4d4;
+        margin-bottom: 18px;
+      }
+
+      .archive-lock-hint span {
+        color: #fcd34d;
+        font-weight: 700;
+      }
+
+      .archive-input-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      #archive-password-input {
+        width: 150px;
+        text-align: center;
+        font-family: var(--font-header);
+        font-size: 1.85rem;
+        letter-spacing: 0.35em;
+        padding: 7px 10px;
+        background: #262626;
+        border: 2px solid #525252;
+        border-radius: 5px;
+        color: #ffffff;
+        outline: none;
+      }
+
+      #archive-password-input:focus {
+        border-color: #ef4444;
+      }
+
+      .btn-unlock {
+        background: var(--red-main);
+        color: #ffffff;
+        padding: 10px 22px;
+        font-size: 1.1rem;
+      }
+      .btn-unlock:hover {
+        background: #b91c1c;
+      }
+
+      #archive-error-msg {
+        margin-top: 14px;
+        font-family: var(--font-header);
+        font-size: 1.1rem;
+        letter-spacing: 0.1em;
+        color: #f87171;
+      }
+
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        20% { transform: translateX(-8px); }
+        40% { transform: translateX(8px); }
+        60% { transform: translateX(-6px); }
+        80% { transform: translateX(6px); }
+      }
+      .animate-shake {
+        animation: shake 0.38s ease-in-out;
+      }
+
+      /* Модалка Памятки следователя */
+      #memo-modal {
+        max-width: 720px;
+      }
+
+      .memo-section-title {
+        font-family: var(--font-header);
+        font-size: 1.25rem;
+        color: var(--red-dark);
+        letter-spacing: 0.06em;
+        margin: 18px 0 10px 0;
+      }
+
+      .timeline-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .timeline-item {
+        background: #fef9c3;
+        border: 1px solid #eab308;
+        border-radius: 4px;
+        padding: 8px 10px;
+        font-size: 0.82rem;
+        line-height: 1.4;
+      }
+
+      .timeline-time {
+        font-family: var(--font-header);
+        font-size: 1rem;
+        color: #111111;
+        margin-right: 6px;
+      }
+
+      .questions-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .questions-list li {
+        background: #f5f5f4;
+        border-left: 4px solid var(--red-main);
+        padding: 9px 12px;
+        font-size: 0.86rem;
+        line-height: 1.45;
+        border-radius: 0 4px 4px 0;
+      }
+
+      .memo-tip-box {
+        margin-top: 14px;
+        background: #171717;
+        color: #f5f5f5;
+        padding: 12px 14px;
+        border-radius: 5px;
+        font-size: 0.82rem;
+        line-height: 1.5;
+        border-left: 4px solid #f59e0b;
+      }
+
+      /* Модалка Звонка Великому Детективу */
+      #detective-modal {
+        max-width: 520px;
+        text-align: center;
+      }
+
+      .det-kicker {
+        font-size: 0.72rem;
+        color: #f87171;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+
+      .det-heading {
+        font-family: var(--font-header);
+        font-size: 2rem;
+        color: #ffffff;
+        letter-spacing: 0.07em;
+        margin-bottom: 10px;
+      }
+
+      .det-instruction {
+        font-size: 0.84rem;
+        color: #d4d4d4;
+        line-height: 1.5;
+        margin-bottom: 18px;
+      }
+
+      .c-cold { color: #7dd3fc; font-weight: 700; }
+      .c-warm { color: #fcd34d; font-weight: 700; }
+      .c-hot  { color: #f87171; font-weight: 700; }
+
+      .consultant-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .consultant-card {
+        background: #262626;
+        border: 2px solid #404040;
+        border-radius: 6px;
+        padding: 12px 8px;
+        color: #ffffff;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        transition: all 0.15s ease;
+      }
+
+      .consultant-card:hover {
+        background: #333333;
+      }
+
+      .consultant-card.selected {
+        border-color: #ef4444;
+        background: #3a1d1d;
+        box-shadow: 0 0 14px rgba(220, 38, 38, 0.35);
+      }
+
+      .consultant-name {
+        font-family: var(--font-header);
+        font-size: 1.15rem;
+        letter-spacing: 0.05em;
+      }
+
+      .consultant-role {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        color: #a3a3a3;
+      }
+
+      #detective-status-line {
+        font-size: 0.82rem;
+        color: #fcd34d;
+        margin-bottom: 10px;
+      }
+
+      #detective-timer {
+        font-family: var(--font-header);
+        font-size: 3.6rem;
+        color: #ffffff;
+        letter-spacing: 0.1em;
+        margin-bottom: 18px;
+        line-height: 1;
+      }
+
+      .exhausted-box {
+        background: rgba(127, 29, 29, 0.45);
+        border: 1px solid #b91c1c;
+        color: #fecaca;
+        font-size: 0.84rem;
+        padding: 12px;
+        border-radius: 5px;
+        margin-bottom: 18px;
+        line-height: 1.45;
+      }
+
+      .modal-actions-row {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn-danger-lg {
+        background: var(--red-main);
+        color: #ffffff;
+        padding: 10px 22px;
+        font-size: 1.05rem;
+      }
+      .btn-danger-lg:hover {
+        background: #b91c1c;
+      }
+
+      .btn-outline-lg {
+        background: transparent;
+        color: #d4d4d4;
+        border: 1px solid #737373;
+        padding: 10px 20px;
+        font-size: 1.05rem;
+      }
+      .btn-outline-lg:hover {
+        color: #ffffff;
+        border-color: #ffffff;
+      }
+
+      /* Модалка подтверждения сброса */
+      #reset-modal {
+        max-width: 440px;
+        text-align: center;
+      }
+
+      #reset-modal h2 {
+        font-family: var(--font-header);
+        font-size: 1.6rem;
+        color: #ef4444;
+        margin-bottom: 12px;
+      }
+
+      #reset-modal p {
+        font-size: 0.88rem;
+        color: #d4d4d4;
+        line-height: 1.55;
+        margin-bottom: 22px;
+      }
+
+      /* ==========================================================================
+         8. АДАПТИВНОСТЬ (ПЛАНШЕТЫ И МОБИЛЬНЫЕ УСТРОЙСТВА)
+         ========================================================================== */
+      @media (max-width: 860px) {
+        body {
+          height: auto;
+          min-height: 100vh;
+          overflow-y: auto;
+        }
+        .workspace {
+          flex-direction: column;
+          overflow: visible;
+        }
+        .suspects-sidebar {
+          width: 100%;
+          border-right: none;
+          border-bottom: 1px solid #333333;
+          max-height: none;
+          overflow-y: visible;
+        }
+        .suspects-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+          gap: 18px;
+          justify-items: center;
+        }
+        .evidence-board {
+          overflow-y: visible;
+          padding: 18px 14px 40px 14px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .torn-header {
+          padding: 10px 14px 28px 14px;
+        }
+        .briefing-body {
+          padding: 16px 18px 24px 18px;
+        }
+        .paper-modal,
+        .dark-modal {
+          padding: 22px 18px;
+        }
+        .suspect-head {
+          flex-direction: column;
+          text-align: center;
+          padding-right: 0;
+        }
+        .status-btn-row,
+        .timeline-grid,
+        .consultant-grid {
+          grid-template-columns: 1fr;
+        }
+        .zip-bag {
+          width: 162px;
+          min-height: 205px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ========================================================================
+         1. СТАРТОВЫЙ ЭКРАН БРИФИНГА (ЗАКРЫВАЕТ ДОСКУ ДО НАЧАЛА ИГРЫ)
+         ======================================================================== -->
+    <div id="briefing-overlay" role="dialog" aria-modal="true" aria-labelledby="briefing-main-title">
+      <div class="briefing-folder">
+        <div class="briefing-torn-top">
+          <div class="font-header" style="font-size: 1.05rem; letter-spacing: 0.12em;">
+            СЛЕДСТВЕННОЕ УПРАВЛЕНИЕ • МАТЕРИАЛЫ ДОСЛЕДСТВЕННОЙ ПРОВЕРКИ
+          </div>
+          <div class="briefing-kusp">СОВЕРШЕННО СЕКРЕТНО / КУСП №2111</div>
+        </div>
+
+        <div class="briefing-body">
+          <h1 id="briefing-main-title" class="briefing-title">
+            ДЕЛО №2111: ИСЧЕЗНОВЕНИЕ БАЙРАМА
+          </h1>
+          <div class="briefing-subtitle">
+            ЭКСТРЕННАЯ СВОДКА ДЛЯ СТАРШЕГО СЛЕДОВАТЕЛЯ МИРЫ
+          </div>
+
+          <ul class="briefing-facts">
+            <li>
+              <strong>Сбор компании (18:30–19:15):</strong> Смена Миры заканчивается в
+              <strong>20:00</strong>. Друзья договорились собраться в
+              <strong>18:30</strong>, чтобы подготовить сюрприз, но почти все опоздали и
+              сошлись на точке сбора только к <strong>19:15</strong>.
+            </li>
+            <li>
+              <strong>Потеря связи (19:05–19:10):</strong> Гражданин
+              <strong>Байрамгелди Азадович</strong> в последний раз выходил на связь в
+              <strong>19:05</strong> (написал в чат, что скоро выйдет), а в
+              <strong>19:10</strong> его телефон окончательно отключился от сети.
+            </li>
+            <li>
+              <strong>Осмотр квартиры (19:20):</strong> В <strong>19:20</strong> друзья
+              зашли к нему домой: входная дверь оказалась не заперта, внутри беспорядок и
+              бурые пятна у порога, а самого Байрама в квартире нет.
+            </li>
+            <li>
+              <strong>Оперативная обстановка:</strong> Все присутствующие доставлены на
+              допрос. В рабочий терминал загружены <strong>13 вещдоков</strong> и личные
+              дела подозреваемых. В распоряжении следователя есть
+              <strong>3 звонка Великим Детективам</strong>.
+            </li>
+          </ul>
+
+          <div class="briefing-footer">
+            <button type="button" class="btn-accept-case" onclick="acceptBriefing()">
+              ПРИНЯТЬ ДЕЛО К ПРОИЗВОДСТВУ
+            </button>
+            <div class="briefing-note">
+              Доступ к материалам разрешён исключительно старшему следователю Мире.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         2. ШАПКА ТЕРМИНАЛА (HEADER)
+         ======================================================================== -->
+    <header class="torn-header">
+      <div class="header-brand">
+        <h1>ДЕЛО №2111</h1>
+        <div class="header-subtitle">
+          РАССЛЕДОВАНИЕ:<br />ИСЧЕЗНОВЕНИЕ БАЙРАМА
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <!-- Таймер -->
+        <div class="timer-box">
+          <span id="timer-display">00:00</span>
+          <button
+            id="timer-btn"
+            type="button"
+            class="btn btn-timer-toggle"
+            onclick="toggleTimer()"
+          >
+            СТАРТ
+          </button>
+          <button
+            type="button"
+            class="btn btn-timer-reset"
+            title="Сбросить таймер"
+            onclick="resetTimer()"
+          >
+            ↺
+          </button>
+        </div>
+
+        <!-- Памятка следователя -->
+        <button type="button" class="btn btn-memo" onclick="openMemoModal()">
+          ПАМЯТКА
+        </button>
+
+        <!-- Звонок Великому Детективу -->
+        <button
+          id="detective-btn"
+          type="button"
+          class="btn btn-detective"
+          onclick="openDetectiveModal()"
+        >
+          <span class="det-title">ЗВОНОК ДЕТЕКТИВУ</span>
+          <span class="det-sub">
+            ОСТАЛОСЬ: <strong id="detective-count">3</strong>
+          </span>
+        </button>
+
+        <!-- Сброс прогресса -->
+        <button
+          type="button"
+          class="btn btn-reset-all"
+          title="Сбросить весь прогресс и вернуть экран брифинга"
+          onclick="openResetModal()"
+        >
+          Сброс
+        </button>
+      </div>
+    </header>
+
+    <!-- ========================================================================
+         3. ОСНОВНАЯ РАБОЧАЯ ОБЛАСТЬ (ПОДОЗРЕВАЕМЫЕ + ДОСКА УЛИК)
+         ======================================================================== -->
+    <main class="workspace">
+      <!-- Декоративные красные нити на фоне -->
+      <div class="red-thread" style="width: 340px; top: 120px; left: 26%; transform: rotate(14deg);"></div>
+      <div class="red-thread" style="width: 520px; top: 340px; left: 22%; transform: rotate(-9deg);"></div>
+      <div class="red-thread" style="width: 310px; bottom: 110px; right: 16%; transform: rotate(26deg);"></div>
+      <div class="red-thread" style="width: 260px; top: 210px; right: 7%; transform: rotate(-20deg);"></div>
+
+      <!-- ЛЕВАЯ ПАНЕЛЬ: Подозреваемые -->
+      <aside class="suspects-sidebar">
+        <h2 class="sidebar-title">ПОДОЗРЕВАЕМЫЕ</h2>
+        <div id="suspects-container" class="suspects-grid"></div>
+      </aside>
+
+      <!-- ЦЕНТРАЛЬНАЯ ДОСКА: 13 улик на 3 струнах (5 + 4 + 4) -->
+      <section class="evidence-board">
+        <div class="board-top-bar">
+          <h2 class="board-heading">ДОСКА УЛИК</h2>
+          <div id="evidence-progress" class="evidence-counter">Изучено: 0 / 13</div>
+        </div>
+
+        <!-- Струна 1 (5 улик) -->
+        <div class="evidence-string-row">
+          <div class="string-line"></div>
+          <div id="evidence-row-1" class="bags-container"></div>
+        </div>
+
+        <!-- Струна 2 (4 улики) -->
+        <div class="evidence-string-row">
+          <div class="string-line"></div>
+          <div id="evidence-row-2" class="bags-container"></div>
+        </div>
+
+        <!-- Струна 3 (4 улики) -->
+        <div class="evidence-string-row">
+          <div class="string-line"></div>
+          <div id="evidence-row-3" class="bags-container"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================================================
+         4. МОДАЛЬНЫЕ ОКНА (ОВЕРЛЕЙ)
+         ======================================================================== -->
+    <div id="modal-overlay" class="hidden" onclick="handleOverlayClick(event)">
+      <!-- 4.1 МОДАЛКА ПОДОЗРЕВАЕМОГО -->
+      <div id="suspect-modal" class="modal-card paper-modal hidden">
+        <button type="button" class="modal-close" aria-label="Закрыть" onclick="closeModal()">
+          &times;
+        </button>
+
+        <div class="suspect-head">
+          <div id="modal-suspect-photo-box" class="suspect-modal-photo"></div>
+          <div>
+            <div id="modal-suspect-tag" class="suspect-tag">ЛИЧНОЕ ДЕЛО</div>
+            <h2 id="modal-suspect-name" class="suspect-modal-name">Имя</h2>
+            <span id="modal-suspect-neutral" class="suspect-neutral-badge">Подозреваемый</span>
+          </div>
+        </div>
+
+        <div id="modal-suspect-goal-wrap" class="field-group">
+          <label for="modal-suspect-goal" class="field-label">
+            Предполагаемая тайная цель:
+          </label>
+          <input
+            id="modal-suspect-goal"
+            type="text"
+            class="field-input"
+            placeholder="Запишите догадку о скрытой цели фигуранта..."
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="modal-suspect-notes" class="field-label">
+            Заметки следователя Миры:
+          </label>
+          <textarea
+            id="modal-suspect-notes"
+            class="field-textarea"
+            placeholder="Показания за 18:30–19:15, мотив, противоречия и подозрения..."
+          ></textarea>
+        </div>
+
+        <div id="modal-suspect-status-wrap" class="status-section">
+          <div class="status-hint">
+            Статус подозреваемого (нажмите повторно, чтобы снять):
+          </div>
+          <div class="status-btn-row">
+            <button
+              id="status-btn-green"
+              type="button"
+              class="btn-status green"
+              onclick="setSuspectStatus('green')"
+            >
+              ОПРАВДАН
+            </button>
+            <button
+              id="status-btn-yellow"
+              type="button"
+              class="btn-status yellow"
+              onclick="setSuspectStatus('yellow')"
+            >
+              ПОДОЗРЕНИЕ
+            </button>
+            <button
+              id="status-btn-red"
+              type="button"
+              class="btn-status red"
+              onclick="setSuspectStatus('red')"
+            >
+              ГЛАВНЫЙ ФИГУРАНТ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4.2 МОДАЛКА УЛИКИ -->
+      <div id="evidence-modal" class="modal-card paper-modal hidden">
+        <button type="button" class="modal-close" aria-label="Закрыть" onclick="closeModal()">
+          &times;
+        </button>
+
+        <div class="ev-modal-top">
+          <span id="modal-evidence-num" class="ev-num-pill">УЛИКА №01</span>
+          <span id="modal-evidence-stamp" class="ev-secret-stamp">СОВЕРШЕННО СЕКРЕТНО</span>
+        </div>
+
+        <div class="ev-modal-header">
+          <div id="modal-evidence-icon" class="ev-modal-icon-box"></div>
+          <h2 id="modal-evidence-title" class="ev-modal-title">Название улики</h2>
+        </div>
+
+        <!-- Обычный текст улики -->
+        <div id="modal-evidence-content" class="ev-desc-box">
+          <p id="modal-evidence-desc"></p>
+        </div>
+
+        <!-- Поле ввода пароля для 13-й улики -->
+        <div id="modal-archive-lock" class="archive-lock-box hidden">
+          <div class="archive-lock-title">ТРЕБУЕТСЯ КОД ДОСТУПА</div>
+          <p class="archive-lock-hint">
+            Подсказка: <span>День рождения лучшего следователя</span> (4 цифры)
+          </p>
+
+          <div class="archive-input-row">
+            <input
+              id="archive-password-input"
+              type="text"
+              inputmode="numeric"
+              maxlength="4"
+              autocomplete="off"
+              placeholder="____"
+            />
+            <button
+              type="button"
+              class="btn btn-unlock"
+              onclick="checkArchivePassword()"
+            >
+              РАСШИФРОВАТЬ
+            </button>
+          </div>
+
+          <div id="archive-error-msg" class="hidden">Неверный код доступа</div>
+        </div>
+
+        <div class="ev-modal-footer">
+          <span>Протокол осмотра вещественного доказательства</span>
+          <span>Дело №2111</span>
+        </div>
+      </div>
+
+      <!-- 4.3 МОДАЛКА ПАМЯТКИ СЛЕДОВАТЕЛЯ -->
+      <div id="memo-modal" class="modal-card paper-modal hidden">
+        <button type="button" class="modal-close" aria-label="Закрыть" onclick="closeModal()">
+          &times;
+        </button>
+
+        <div class="suspect-tag">СЛУЖЕБНАЯ ШПАРГАЛКА</div>
+        <h2 class="suspect-modal-name" style="border-bottom: 2px solid #262626; padding-bottom: 10px;">
+          ПАМЯТКА СЛЕДОВАТЕЛЯ
+        </h2>
+
+        <h3 class="memo-section-title">1. ЕДИНАЯ ХРОНОЛОГИЯ ВЕЧЕРА (14:15–19:20)</h3>
+        <div class="timeline-grid">
+          <div class="timeline-item">
+            <span class="timeline-time">14:15</span>
+            Байрам обедает заказом из «Ростикса» (чек и соус остаются дома).
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">18:30</span>
+            Назначен сбор друзей к окончанию смены Миры в 20:00. Почти все опаздывают.
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">18:45</span>
+            Соседка снизу слышит грохот мебели, мужской крик и женский смех.
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">18:50</span>
+            Камера подъезда фиксирует у входа силуэт в чёрном капюшоне.
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">19:05</span>
+            Последнее сообщение Байрама в чат: «скоро выйду».
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">19:08</span>
+            Уведомление на планшете: такси ожидает у подъезда.
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">19:10</span>
+            Телефон Байрама окончательно отключается от сети.
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">19:20</span>
+            Друзья приходят к квартире, находят открытую дверь, бардак и бурые пятна.
+          </div>
+        </div>
+
+        <h3 class="memo-section-title">2. 4 БАЗОВЫХ ВОПРОСА ДЛЯ ДОПРОСА</h3>
+        <ol class="questions-list">
+          <li>
+            <strong>Хронометраж (18:30–19:15):</strong> «Где именно ты был(а) с 18:30 до
+            19:15 и кто может это подтвердить?»
+          </li>
+          <li>
+            <strong>Мотив:</strong> «О чём вы спорили или ругались с Байрамом накануне?»
+          </li>
+          <li>
+            <strong>Визит до 19:20:</strong> «Заходил(а) ли ты сегодня в квартиру Байрама
+            до 19:20 и что там оставил(а)?»
+          </li>
+          <li>
+            <strong>Подозрения:</strong> «Кого за этим столом ты подозреваешь больше всего
+            и почему?»
+          </li>
+        </ol>
+
+        <div class="memo-tip-box">
+          <strong>Напоминание:</strong> У тебя есть <strong>3 звонка Великим Детективам</strong>
+          (L, Эдогава Ранпо, Шерлок Холмс) — озвучь конкретную теорию и получи ответ
+          «Холодно», «Тепло» или «Горячо». У каждого подозреваемого за столом есть
+          <strong>тайная цель</strong> — фиксируй свои догадки в их личных делах!
+        </div>
+      </div>
+
+      <!-- 4.4 МОДАЛКА ЗВОНКА ВЕЛИКОМУ ДЕТЕКТИВУ -->
+      <div id="detective-modal" class="modal-card dark-modal hidden">
+        <button type="button" class="modal-close" aria-label="Закрыть" onclick="closeModal()">
+          &times;
+        </button>
+
+        <div class="det-kicker">ЗАКРЫТАЯ ЛИНИЯ СВЯЗИ</div>
+        <h2 class="det-heading">ЗВОНОК ВЕЛИКОМУ ДЕТЕКТИВУ</h2>
+        <p class="det-instruction">
+          Озвучьте конкретную теорию вслух — детектив оценит вашу версию и ответит только
+          <span class="c-cold">«Холодно»</span>, <span class="c-warm">«Тепло»</span> или
+          <span class="c-hot">«Горячо»</span>.
+        </p>
+
+        <div class="consultant-grid">
+          <button
+            type="button"
+            class="consultant-card selected"
+            data-consultant="L"
+            onclick="selectConsultant('L')"
+          >
+            <span class="consultant-name">L</span>
+            <span class="consultant-role">Вероятности</span>
+          </button>
+          <button
+            type="button"
+            class="consultant-card"
+            data-consultant="Эдогава Ранпо"
+            onclick="selectConsultant('Эдогава Ранпо')"
+          >
+            <span class="consultant-name">Эдогава Ранпо</span>
+            <span class="consultant-role">Ультра-дедукция</span>
+          </button>
+          <button
+            type="button"
+            class="consultant-card"
+            data-consultant="Шерлок Холмс"
+            onclick="selectConsultant('Шерлок Холмс')"
+          >
+            <span class="consultant-name">Шерлок Холмс</span>
+            <span class="consultant-role">Дедукция</span>
+          </button>
+        </div>
+
+        <div id="detective-status-line">Выбран консультант: L</div>
+        <div id="detective-timer">01:00</div>
+
+        <div id="detective-exhausted-msg" class="exhausted-box hidden">
+          Все 3 попытки связи с Великими Детективами исчерпаны. Дальше — только ваша
+          собственная дедукция!
+        </div>
+
+        <div class="modal-actions-row">
+          <button
+            id="start-detective-btn"
+            type="button"
+            class="btn btn-danger-lg"
+            onclick="startDetectiveCall()"
+          >
+            НАЧАТЬ ЗВОНОК
+          </button>
+          <button
+            type="button"
+            class="btn btn-outline-lg"
+            onclick="closeModal()"
+          >
+            ЗАКРЫТЬ
+          </button>
+        </div>
+      </div>
+
+      <!-- 4.5 МОДАЛКА ПОДТВЕРЖДЕНИЯ СБРОСА -->
+      <div id="reset-modal" class="modal-card dark-modal hidden">
+        <button type="button" class="modal-close" aria-label="Закрыть" onclick="closeModal()">
+          &times;
+        </button>
+
+        <h2>СБРОС ПРОГРЕССА ДЕЛА</h2>
+        <p>
+          Удалить все заметки, предполагаемые цели, статусы подозреваемых, изученные улики,
+          статус архива, сбросить таймер и звонки детективам, а также вернуться к экрану
+          брифинга?
+        </p>
+
+        <div class="modal-actions-row">
+          <button
+            type="button"
+            class="btn btn-danger-lg"
+            onclick="confirmResetProgress()"
+          >
+            ДА, СБРОСИТЬ ВСЁ
+          </button>
+          <button
+            type="button"
+            class="btn btn-outline-lg"
+            onclick="closeModal()"
+          >
+            ОТМЕНА
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         5. ЛОГИКА ПРИЛОЖЕНИЯ (VANILLA JS, 100% АВТОНОМНО)
+         ======================================================================== -->
+    <script>
+      const STORAGE_KEY = "case2111_offline_state_v2";
+
+      /* ----------------------------------------------------------------------
+         Генератор офлайн SVG Data URI (без base64) для заглушек фото
+         ---------------------------------------------------------------------- */
+      function createSvgDataUri(svgMarkup) {
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgMarkup);
+      }
+
+      function getSuspectFallbackUri(shortName, isVictim) {
+        if (isVictim) {
+          return createSvgDataUri(
+            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+              <rect width="200" height="200" fill="#171717"/>
+              <line x1="0" y1="40" x2="200" y2="40" stroke="#2e2e2e" stroke-width="1"/>
+              <line x1="0" y1="80" x2="200" y2="80" stroke="#2e2e2e" stroke-width="1"/>
+              <line x1="0" y1="120" x2="200" y2="120" stroke="#2e2e2e" stroke-width="1"/>
+              <line x1="0" y1="160" x2="200" y2="160" stroke="#2e2e2e" stroke-width="1"/>
+              <circle cx="100" cy="70" r="28" fill="#3f3f46"/>
+              <path d="M50 175 C50 138 72 118 100 118 C128 118 150 138 150 175 Z" fill="#3f3f46"/>
+              <text x="100" y="106" text-anchor="middle" font-family="Impact, Arial, sans-serif" font-size="68" fill="#dc2626">?</text>
+              <rect x="24" y="156" width="152" height="28" fill="#111111" stroke="#dc2626" stroke-width="1.5"/>
+              <text x="100" y="175" text-anchor="middle" font-family="Impact, Arial, sans-serif" font-size="13" fill="#f5f5f5" letter-spacing="1.5">ПРОПАВШИЙ БЕЗ ВЕСТИ</text>
+            </svg>`
+          );
+        }
+
+        const label = shortName.toUpperCase();
+        return createSvgDataUri(
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+            <rect width="200" height="200" fill="#f5f5f5"/>
+            <line x1="0" y1="35" x2="200" y2="35" stroke="#a3a3a3" stroke-width="1"/>
+            <line x1="0" y1="70" x2="200" y2="70" stroke="#a3a3a3" stroke-width="1"/>
+            <line x1="0" y1="105" x2="200" y2="105" stroke="#a3a3a3" stroke-width="1"/>
+            <line x1="0" y1="140" x2="200" y2="140" stroke="#a3a3a3" stroke-width="1"/>
+            <circle cx="100" cy="68" r="27" fill="#525252"/>
+            <path d="M46 186 C46 148 70 126 100 126 C130 126 154 148 154 186 Z" fill="#ea580c"/>
+            <path d="M84 127 L100 143 L116 127 Z" fill="#ffffff"/>
+            <rect x="22" y="142" width="156" height="44" fill="#171717" stroke="#404040" stroke-width="2"/>
+            <text x="100" y="161" text-anchor="middle" font-family="Impact, Arial, sans-serif" font-size="14" fill="#ffffff">${label}</text>
+            <text x="100" y="178" text-anchor="middle" font-family="Courier New, monospace" font-size="11" fill="#d4d4d4">21.11.2026</text>
+          </svg>`
+        );
+      }
+
+      /* ----------------------------------------------------------------------
+         Данные подозреваемых (8 подозреваемых + карточка Байрама, БЕЗ спойлеров)
+         ---------------------------------------------------------------------- */
+      const suspectsList = [
+        {
+          id: "atabek",
+          name: "Атабек Бабаджанов",
+          shortName: "Атабек",
+          neutralStatus: "Подозреваемый",
+          rot: -3,
+          img: "images/редактированные/Атабек.jpg",
+          isVictim: false,
+        },
+        {
+          id: "diana",
+          name: "Диана Есина",
+          shortName: "Диана",
+          neutralStatus: "Подозреваемый",
+          rot: 2.5,
+          img: "images/редактированные/Диана.jpg",
+          isVictim: false,
+        },
+        {
+          id: "alexander",
+          name: "Александр Аванесов",
+          shortName: "Александр",
+          neutralStatus: "Подозреваемый",
+          rot: -2,
+          img: "images/редактированные/Александр.jpg",
+          isVictim: false,
+        },
+        {
+          id: "svetlana",
+          name: "Светлана Работяга",
+          shortName: "Светлана",
+          neutralStatus: "Подозреваемый",
+          rot: 3,
+          img: "images/редактированные/Светлана.jpg",
+          isVictim: false,
+        },
+        {
+          id: "ekaterina",
+          name: "Екатерина Конькина",
+          shortName: "Екатерина",
+          neutralStatus: "Подозреваемый",
+          rot: -2.5,
+          img: "images/редактированные/Екатерина.jpg",
+          isVictim: false,
+        },
+        {
+          id: "yulia",
+          name: "Юлия",
+          shortName: "Юлия",
+          neutralStatus: "Подозреваемый",
+          rot: 2,
+          img: "images/редактированные/Юлия.jpg",
+          isVictim: false,
+        },
+        {
+          id: "ilina",
+          name: "Илина Илипод",
+          shortName: "Илина",
+          neutralStatus: "Подозреваемый",
+          rot: -3.2,
+          img: "images/редактированные/Илина.jpg",
+          isVictim: false,
+        },
+        {
+          id: "alexey",
+          name: "Алексей Гвоздев",
+          shortName: "Алексей",
+          neutralStatus: "Подозреваемый",
+          rot: 1.8,
+          img: "images/редактированные/Алексей.jpg",
+          isVictim: false,
+        },
+        {
+          id: "bairam",
+          name: "Байрам",
+          shortName: "Байрам",
+          neutralStatus: "Пропавший без вести",
+          rot: 0,
+          img: "",
+          isVictim: true,
+        },
+      ];
+
+      /* ----------------------------------------------------------------------
+         База из 13 улик на 3 струнах (5 + 4 + 4) с уникальными inline SVG
+         ---------------------------------------------------------------------- */
+      const evidenceList = [
+        {
+          id: "ev1",
+          num: "01",
+          row: 1,
+          rot: -2,
+          title: "Бурые пятна и чек (14:15)",
+          desc: "У порога перевёрнут стул и бурые капли. Экспертиза: это острый томатный соус из «Ростикса». На столе лежит чек за комбо-обед, пробитый в 14:15 кассиром Екатериной.",
+          icon: `<svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10h24v44l-4-3-4 3-4-3-4 3-4-3-4 3V10z" fill="#f3f4f6"/><line x1="20" y1="20" x2="32" y2="20"/><line x1="20" y1="28" x2="32" y2="28"/><line x1="20" y1="36" x2="28" y2="36"/><path d="M49 40c0 5-4 9-8 9s-7-3-7-7c0-5 7-13 7-13s8 6 8 11z" fill="#dc2626" stroke="#991b1b"/></svg>`,
+        },
+        {
+          id: "ev2",
+          num: "02",
+          row: 1,
+          rot: 1.8,
+          title: "Карта Таро и соль",
+          desc: "На столе посреди беспорядка лежит карта Таро «Смерть», а у порога балкона рассыпана дорожка белой соли.",
+          icon: `<svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="8" width="32" height="48" rx="3" fill="#1f2937"/><rect x="20" y="12" width="24" height="40" rx="1" stroke="#f59e0b" stroke-width="1.5"/><circle cx="32" cy="27" r="7" stroke="#f5f5f5"/><circle cx="29.5" cy="26" r="1.2" fill="#f5f5f5"/><circle cx="34.5" cy="26" r="1.2" fill="#f5f5f5"/><path d="M29 33v3m3-3v3m3-3v3" stroke="#f5f5f5"/><circle cx="10" cy="52" r="1.8" fill="#9ca3af" stroke="none"/><circle cx="54" cy="50" r="2" fill="#9ca3af" stroke="none"/></svg>`,
+        },
+        {
+          id: "ev3",
+          num: "03",
+          row: 1,
+          rot: -1.5,
+          title: "Телевизор и «Мисс Р»",
+          desc: "Экран телевизора стоит на паузе — идёт фильм про убийцу по прозвищу «Мисс Р». Примечание криминалистов: Диана и Светлана яростно обсуждали этот фильм накануне.",
+          icon: `<svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="48" height="34" rx="4" fill="#374151"/><rect x="13" y="19" width="38" height="24" rx="2" fill="#111827"/><rect x="26" y="25" width="4" height="12" fill="#ef4444" stroke="none"/><rect x="34" y="25" width="4" height="12" fill="#ef4444" stroke="none"/><path d="M24 48l-4 8m20-8l4 8M18 56h28"/></svg>`,
+        },
+        {
+          id: "ev4",
+          num: "04",
+          row: 1,
+          rot: 2.1,
+          title: "Сломанный микрофон",
+          desc: "Под диваном найден сломанный пополам радиомикрофон и пропуск за кулисы сегодняшнего КВН.",
+          icon: `<svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="20" r="9" fill="#d1d5db"/><path d="M36 26l-9 9" stroke-width="4"/><path d="M22 40l-10 10" stroke-width="4"/><path d="M24 31l4 4-3 3 4 4" stroke="#dc2626" stroke-width="2.2"/></svg>`,
+        },
+        {
+          id: "ev5",
+          num: "05",
+          row: 1,
+          rot: -1.3,
+          title: "Показания соседки (18:45)",
+          desc: "Соседка снизу заявила полиции, что в 18:45 слышала из квартиры Байрама грохот двигающейся мебели, мужской крик «Быстрее, она ничего не должна заподозрить!» и женский смех.",
+          icon: `<svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16h34a6 6 0 016 6v16a6 6 0 01-6 6H26l-10 8v-8h-4a6 6 0 01-6-6V22a6 6 0 016-6z" fill="#fef3c7"/><path d="M20 26h20M20 34h14"/><circle cx="46" cy="34" r="2.2" fill="#dc2626" stroke="none"/></svg>`,
+        },
+        {
+          id: "ev6",
+          num: "06",
+          row: 2,
+          rot: 1.6,
+          title: "Миска и камера домофона (18:50)",
+          desc: "В коридоре стоит новая собачья миска и ошейник (собаки у Байрама никогда не было). Камера подъезда в 18:50 зафиксировала у входа силуэт в чёрном капюшоне.",
+          icon: `<svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 44l6-12h28l6 12H12z" fill="#e5e7eb"/><ellipse cx="32" cy="32" rx="14" ry="3.5" fill="#93c5fd"/><rect x="38" y="10" width="18" height="12" rx="2" fill="#374151"/><circle cx="47" cy="16" r="3" fill="#ef4444" stroke="none"/></svg>`,
+        },
+        {
+          id: "ev7",
+          num: "07",
+          row: 2,
+          rot: -2.3,
+          title: "Скомканная записка («7000»)",
+          desc: "В мусорном ведре найден скомканный листок со словами: «Ещё раз откроешь рот про 7000 — пожалеешь».",
+          icon: `<svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="14,12 46,10 52,24 48,52 16,50 12,30" fill="#fef9c3"/><text x="32" y="37" text-anchor="middle" font-family="Impact, Arial, sans-serif" font-size="14" fill="#dc2626" stroke="none">7000</text></svg>`,
+        },
+        {
+          id: "ev8",
+          num: "08",
+          row: 2,
+          rot: 1.5,
+          title: "Два стакана со льдом",
+          desc: "На подоконнике стоят два недопитых стакана с колой. К моменту осмотра в 19:20 лёд в них ещё не до конца растаял.",
+          icon: `<svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18h18l-3 34H13L10 18z" fill="#78350f"/><path d="M36 18h18l-3 34H39L36 18z" fill="#78350f"/><rect x="15" y="23" width="6" height="6" fill="#e0f2fe"/><rect x="42" y="25" width="6" height="6" fill="#e0f2fe"/></svg>`,
+        },
+        {
+          id: "ev9",
+          num: "09",
+          row: 2,
+          rot: -1.7,
+          title: "Нож, скотч и красная лента",
+          desc: "На полу в комнате валяются канцелярский нож, моток скотча и обрывок красной атласной ленты.",
+          icon: `<svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="40" r="12" fill="#e5e7eb"/><circle cx="22" cy="40" r="5" fill="#ffffff"/><path d="M32 28l16-16 5 5-16 16-7 2 2-7z" fill="#fbbf24"/><path d="M36 46c6-4 12 4 18-2" stroke="#dc2626" stroke-width="3.2"/></svg>`,
+        },
+        {
+          id: "ev10",
+          num: "10",
+          row: 3,
+          rot: 2,
+          title: "Экспертиза дверного замка",
+          desc: "Следов взлома на входной двери не обнаружено. Зато на внутренней ручке двери криминалисты нашли смазанный след того самого острого соуса из «Ростикса».",
+          icon: `<svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="8" width="28" height="48" rx="3" fill="#d6d3d1"/><circle cx="32" cy="24" r="5" fill="#ffffff"/><path d="M32 24h16" stroke-width="4"/><circle cx="44" cy="24" r="3.2" fill="#dc2626" stroke="none"/><path d="M32 38v7"/></svg>`,
+        },
+        {
+          id: "ev11",
+          num: "11",
+          row: 3,
+          rot: -1.6,
+          title: "Уведомление на планшете (19:08)",
+          desc: "На столе остался старый планшет Байрама. На экране блокировки висит уведомление сервиса такси от 19:08: «Водитель ожидает у подъезда. Бесплатное ожидание заканчивается через 2 минуты».",
+          icon: `<svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="8" width="40" height="48" rx="4" fill="#1f2937"/><rect x="16" y="13" width="32" height="36" fill="#f9fafb"/><rect x="19" y="20" width="26" height="14" rx="2" fill="#facc15" stroke="#ca8a04"/><text x="32" y="30" text-anchor="middle" font-family="Impact, Arial, sans-serif" font-size="8.5" fill="#111111" stroke="none">TAXI 19:08</text><circle cx="32" cy="52.5" r="1.5" fill="#9ca3af" stroke="none"/></svg>`,
+        },
+        {
+          id: "ev12",
+          num: "12",
+          row: 3,
+          rot: 1.4,
+          title: "Осмотр гардероба и ценностей",
+          desc: "В комнате бардак, но наличные на столе и ноутбук не тронуты. Повседневная куртка висит на вешалке, а вот парадные кроссовки, лучшее выходное худи и зарядка от телефона исчезли.",
+          icon: `<svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 14a4 4 0 10-4-4"/><path d="M32 14v5L10 34h44L32 19z" fill="#e5e7eb"/><path d="M22 44h20v10H22z" stroke-dasharray="3 3"/></svg>`,
+        },
+        {
+          id: "ev13",
+          num: "13",
+          row: 3,
+          rot: -1.4,
+          title: "Зашифрованный архив",
+          isEncrypted: true,
+          desc: "Квитанция об онлайн-оплате брони большого стола в кафе на всю компанию на имя Байрама (оплачено сегодня в 19:05) и чек-лист: 1. Доупаковать подарок Мире. 2. Не забыть зарядку (телефон садится!). 3. Успеть к столу до 20:00.",
+          icon: `<svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="28" width="36" height="26" rx="4" fill="#fee2e2" stroke="#dc2626"/><path d="M22 28v-8a10 10 0 0120 0v8" stroke="#dc2626"/><circle cx="32" cy="39" r="3" fill="#dc2626" stroke="none"/><path d="M32 42v6" stroke="#dc2626"/></svg>`,
+        },
+      ];
+
+      /* ----------------------------------------------------------------------
+         Состояние приложения (сохраняется в localStorage)
+         ---------------------------------------------------------------------- */
+      function getDefaultState() {
+        return {
+          briefingAccepted: false,
+          suspectsData: {},
+          openedEvidence: [],
+          archiveUnlocked: false,
+          detectiveCallsLeft: 3,
+          timerSeconds: 0,
+        };
+      }
+
+      let appState = getDefaultState();
+      let currentActiveSuspectId = null;
+      let selectedConsultant = "L";
+      let mainTimerInterval = null;
+      let isMainTimerRunning = false;
+      let detectiveCallInterval = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            appState = {
+              briefingAccepted: Boolean(parsed.briefingAccepted),
+              suspectsData: parsed.suspectsData || {},
+              openedEvidence: Array.isArray(parsed.openedEvidence)
+                ? parsed.openedEvidence
+                : [],
+              archiveUnlocked: Boolean(parsed.archiveUnlocked),
+              detectiveCallsLeft:
+                typeof parsed.detectiveCallsLeft === "number"
+                  ? parsed.detectiveCallsLeft
+                  : 3,
+              timerSeconds:
+                typeof parsed.timerSeconds === "number"
+                  ? parsed.timerSeconds
+                  : 0,
+            };
+          }
+        } catch (err) {
+          console.error("Ошибка загрузки состояния:", err);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (err) {
+          console.error("Ошибка сохранения состояния:", err);
+        }
+      }
+
+      function getSuspectState(id) {
+        if (!appState.suspectsData[id]) {
+          appState.suspectsData[id] = { notes: "", goal: "", status: null };
+        }
+        return appState.suspectsData[id];
+      }
+
+      /* ----------------------------------------------------------------------
+         Экран брифинга
+         ---------------------------------------------------------------------- */
+      function syncBriefingVisibility() {
+        const el = document.getElementById("briefing-overlay");
+        if (appState.briefingAccepted) {
+          el.classList.add("hidden");
+          el.classList.remove("fade-out");
+        } else {
+          el.classList.remove("hidden", "fade-out");
+        }
+      }
+
+      function acceptBriefing() {
+        const el = document.getElementById("briefing-overlay");
+        appState.briefingAccepted = true;
+        saveState();
+        el.classList.add("fade-out");
+        setTimeout(() => {
+          el.classList.add("hidden");
+        }, 460);
+      }
+
+      /* ----------------------------------------------------------------------
+         Рендер подозреваемых
+         ---------------------------------------------------------------------- */
+      function renderSuspects() {
+        const container = document.getElementById("suspects-container");
+        container.innerHTML = "";
+
+        suspectsList.forEach((s) => {
+          const st = getSuspectState(s.id);
+          const hasNotes =
+            (st.notes && st.notes.trim().length > 0) ||
+            (st.goal && st.goal.trim().length > 0);
+
+          let stampHtml = "";
+          if (!s.isVictim) {
+            if (st.status === "green") {
+              stampHtml = `<div class="stamp green">ОПРАВДАН</div>`;
+            } else if (st.status === "yellow") {
+              stampHtml = `<div class="stamp yellow">ПОДОЗРЕНИЕ</div>`;
+            } else if (st.status === "red") {
+              stampHtml = `
+                <div class="stamp red-circle"></div>
+                <div class="stamp-red-label">ГЛАВНЫЙ ФИГУРАНТ</div>
+              `;
+            }
+          }
+
+          const notesBadgeHtml = hasNotes
+            ? `<div class="notes-badge" title="Есть заметки следователя">
+                 <svg viewBox="0 0 20 20" width="13" height="13" fill="currentColor">
+                   <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/>
+                 </svg>
+               </div>`
+            : "";
+
+          const fallbackUri = getSuspectFallbackUri(s.shortName, s.isVictim);
+          const imgSrc = s.img ? s.img : fallbackUri;
+
+          const card = document.createElement("div");
+          card.className = "polaroid" + (s.isVictim ? " victim-card" : "");
+          card.style.transform = `rotate(${s.rot}deg)`;
+          card.onclick = () => openSuspectModal(s.id);
+
+          card.innerHTML = `
+            <div class="polaroid-photo-wrap">
+              <img src="${imgSrc}" alt="${s.name}" />
+            </div>
+            <div class="polaroid-caption">
+              <div class="polaroid-name">${s.name}</div>
+              ${s.isVictim ? `<div class="polaroid-sub">${s.neutralStatus}</div>` : ""}
+            </div>
+            ${stampHtml}
+            ${notesBadgeHtml}
+          `;
+
+          // Надёжный onerror через inline SVG data URI
+          const imgEl = card.querySelector("img");
+          imgEl.onerror = function () {
+            this.onerror = null;
+            this.src = fallbackUri;
+          };
+
+          container.appendChild(card);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         Рендер 13 улик на 3 струнах (5 + 4 + 4)
+         ---------------------------------------------------------------------- */
+      function renderEvidence() {
+        const rows = {
+          1: document.getElementById("evidence-row-1"),
+          2: document.getElementById("evidence-row-2"),
+          3: document.getElementById("evidence-row-3"),
+        };
+        rows[1].innerHTML = "";
+        rows[2].innerHTML = "";
+        rows[3].innerHTML = "";
+
+        evidenceList.forEach((ev) => {
+          const isOpened = appState.openedEvidence.includes(ev.id);
+          let stampHtml = "";
+
+          if (ev.isEncrypted) {
+            stampHtml = appState.archiveUnlocked
+              ? `<div class="bag-stamp unlocked">РАСШИФРОВАНО</div>`
+              : `<div class="bag-stamp encrypted">ЗАШИФРОВАНО</div>`;
+          } else if (isOpened) {
+            stampHtml = `<div class="bag-stamp studied">ИЗУЧЕНО</div>`;
+          }
+
+          const bag = document.createElement("div");
+          bag.className = "zip-bag";
+          bag.onclick = () => openEvidenceModal(ev.id);
+          bag.innerHTML = `
+            <div class="paperclip"></div>
+            ${stampHtml}
+            <div class="evidence-paper" style="transform: rotate(${ev.rot}deg);">
+              <div class="ev-paper-head">
+                <span>УЛИКА №${ev.num}</span>
+                <span>#2111</span>
+              </div>
+              <div class="ev-paper-icon">${ev.icon}</div>
+              <div class="ev-paper-title">${ev.title}</div>
+              <div class="ev-paper-cta">
+                ${ev.isEncrypted && !appState.archiveUnlocked ? "[ВВЕСТИ КОД]" : "[ОТКРЫТЬ]"}
+              </div>
+            </div>
+          `;
+          rows[ev.row].appendChild(bag);
+        });
+
+        document.getElementById("evidence-progress").innerText =
+          `Изучено: ${appState.openedEvidence.length} / ${evidenceList.length}`;
+      }
+
+      /* ----------------------------------------------------------------------
+         Главный таймер расследования
+         ---------------------------------------------------------------------- */
+      function updateTimerDisplay() {
+        const m = String(Math.floor(appState.timerSeconds / 60)).padStart(2, "0");
+        const s = String(appState.timerSeconds % 60).padStart(2, "0");
+        document.getElementById("timer-display").innerText = `${m}:${s}`;
+      }
+
+      function toggleTimer() {
+        const btn = document.getElementById("timer-btn");
+        if (isMainTimerRunning) {
+          clearInterval(mainTimerInterval);
+          mainTimerInterval = null;
+          isMainTimerRunning = false;
+          btn.innerText = "СТАРТ";
+          btn.classList.remove("running");
+        } else {
+          isMainTimerRunning = true;
+          btn.innerText = "ПАУЗА";
+          btn.classList.add("running");
+          mainTimerInterval = setInterval(() => {
+            appState.timerSeconds++;
+            updateTimerDisplay();
+            saveState();
+          }, 1000);
+        }
+      }
+
+      function resetTimer() {
+        if (isMainTimerRunning) toggleTimer();
+        appState.timerSeconds = 0;
+        updateTimerDisplay();
+        saveState();
+      }
+
+      /* ----------------------------------------------------------------------
+         Общее управление модальными окнами
+         ---------------------------------------------------------------------- */
+      const overlayEl = document.getElementById("modal-overlay");
+      const modalIds = [
+        "suspect-modal",
+        "evidence-modal",
+        "memo-modal",
+        "detective-modal",
+        "reset-modal",
+      ];
+
+      function hideAllModals() {
+        modalIds.forEach((id) => document.getElementById(id).classList.add("hidden"));
+      }
+
+      function showModal(id) {
+        hideAllModals();
+        document.getElementById(id).classList.remove("hidden");
+        overlayEl.classList.remove("hidden");
+      }
+
+      function closeModal() {
+        if (detectiveCallInterval) {
+          clearInterval(detectiveCallInterval);
+          detectiveCallInterval = null;
+        }
+        currentActiveSuspectId = null;
+        overlayEl.classList.add("hidden");
+        hideAllModals();
+      }
+
+      function handleOverlayClick(event) {
+        if (event.target === overlayEl) {
+          closeModal();
+        }
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !overlayEl.classList.contains("hidden")) {
+          closeModal();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         Модалка подозреваемого
+         ---------------------------------------------------------------------- */
+      function openSuspectModal(id) {
+        currentActiveSuspectId = id;
+        const s = suspectsList.find((item) => item.id === id);
+        const st = getSuspectState(id);
+
+        document.getElementById("modal-suspect-tag").innerText = s.isVictim
+          ? "КАРТОЧКА ПРОПАВШЕГО"
+          : "ЛИЧНОЕ ДЕЛО ФИГУРАНТА";
+        document.getElementById("modal-suspect-name").innerText = s.name;
+        document.getElementById("modal-suspect-neutral").innerText = s.neutralStatus;
+
+        const photoBox = document.getElementById("modal-suspect-photo-box");
+        const fallbackUri = getSuspectFallbackUri(s.shortName, s.isVictim);
+        photoBox.innerHTML = `<img src="${s.img || fallbackUri}" alt="${s.name}" />`;
+        const modalImg = photoBox.querySelector("img");
+        modalImg.onerror = function () {
+          this.onerror = null;
+          this.src = fallbackUri;
+        };
+
+        document.getElementById("modal-suspect-goal").value = st.goal || "";
+        document.getElementById("modal-suspect-notes").value = st.notes || "";
+
+        const goalWrap = document.getElementById("modal-suspect-goal-wrap");
+        const statusWrap = document.getElementById("modal-suspect-status-wrap");
+
+        if (s.isVictim) {
+          goalWrap.classList.add("hidden");
+          statusWrap.classList.add("hidden");
+        } else {
+          goalWrap.classList.remove("hidden");
+          statusWrap.classList.remove("hidden");
+          updateStatusButtonsHighlight(st.status);
+        }
+
+        showModal("suspect-modal");
+      }
+
+      function updateStatusButtonsHighlight(activeStatus) {
+        ["green", "yellow", "red"].forEach((key) => {
+          const btn = document.getElementById(`status-btn-${key}`);
+          btn.classList.toggle("active", activeStatus === key);
+        });
+      }
+
+      function setSuspectStatus(status) {
+        if (!currentActiveSuspectId) return;
+        const st = getSuspectState(currentActiveSuspectId);
+        st.status = st.status === status ? null : status;
+        saveState();
+        updateStatusButtonsHighlight(st.status);
+        renderSuspects();
+      }
+
+      document.getElementById("modal-suspect-goal").addEventListener("input", (e) => {
+        if (!currentActiveSuspectId) return;
+        getSuspectState(currentActiveSuspectId).goal = e.target.value;
+        saveState();
+        renderSuspects();
+      });
+
+      document.getElementById("modal-suspect-notes").addEventListener("input", (e) => {
+        if (!currentActiveSuspectId) return;
+        getSuspectState(currentActiveSuspectId).notes = e.target.value;
+        saveState();
+        renderSuspects();
+      });
+
+      /* ----------------------------------------------------------------------
+         Модалка улики и взлом архива (пароль 2111)
+         ---------------------------------------------------------------------- */
+      function openEvidenceModal(id) {
+        const ev = evidenceList.find((item) => item.id === id);
+        document.getElementById("modal-evidence-num").innerText = `УЛИКА №${ev.num}`;
+        document.getElementById("modal-evidence-title").innerText = ev.title;
+        document.getElementById("modal-evidence-icon").innerHTML = ev.icon;
+
+        const contentBox = document.getElementById("modal-evidence-content");
+        const lockBox = document.getElementById("modal-archive-lock");
+        const stampEl = document.getElementById("modal-evidence-stamp");
+        const errEl = document.getElementById("archive-error-msg");
+        const pwdInput = document.getElementById("archive-password-input");
+
+        errEl.classList.add("hidden");
+        pwdInput.value = "";
+
+        if (ev.isEncrypted && !appState.archiveUnlocked) {
+          contentBox.classList.add("hidden");
+          lockBox.classList.remove("hidden");
+          stampEl.innerText = "ЗАШИФРОВАНО";
+          stampEl.classList.remove("unlocked");
+          showModal("evidence-modal");
+          setTimeout(() => pwdInput.focus(), 50);
+        } else {
+          if (!appState.openedEvidence.includes(ev.id)) {
+            appState.openedEvidence.push(ev.id);
+            saveState();
+            renderEvidence();
+          }
+          lockBox.classList.add("hidden");
+          contentBox.classList.remove("hidden");
+          document.getElementById("modal-evidence-desc").innerText = ev.desc;
+          if (ev.isEncrypted) {
+            stampEl.innerText = "РАСШИФРОВАНО";
+            stampEl.classList.add("unlocked");
+          } else {
+            stampEl.innerText = "СОВЕРШЕННО СЕКРЕТНО";
+            stampEl.classList.remove("unlocked");
+          }
+          showModal("evidence-modal");
+        }
+      }
+
+      function checkArchivePassword() {
+        const pwdInput = document.getElementById("archive-password-input");
+        const lockBox = document.getElementById("modal-archive-lock");
+        const errEl = document.getElementById("archive-error-msg");
+
+        if (pwdInput.value.trim() === "2111") {
+          appState.archiveUnlocked = true;
+          if (!appState.openedEvidence.includes("ev13")) {
+            appState.openedEvidence.push("ev13");
+          }
+          saveState();
+          renderEvidence();
+          openEvidenceModal("ev13");
+        } else {
+          errEl.classList.remove("hidden");
+          lockBox.classList.remove("animate-shake");
+          void lockBox.offsetWidth;
+          lockBox.classList.add("animate-shake");
+          pwdInput.select();
+        }
+      }
+
+      document.getElementById("archive-password-input").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          checkArchivePassword();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         Памятка следователя
+         ---------------------------------------------------------------------- */
+      function openMemoModal() {
+        showModal("memo-modal");
+      }
+
+      /* ----------------------------------------------------------------------
+         Звонок Великому Детективу (L, Эдогава Ранпо, Шерлок Холмс)
+         ---------------------------------------------------------------------- */
+      function updateDetectiveCounterUI() {
+        document.getElementById("detective-count").innerText = appState.detectiveCallsLeft;
+      }
+
+      function selectConsultant(name) {
+        selectedConsultant = name;
+        document.querySelectorAll(".consultant-card").forEach((btn) => {
+          btn.classList.toggle("selected", btn.dataset.consultant === name);
+        });
+        if (!detectiveCallInterval) {
+          document.getElementById("detective-status-line").innerText =
+            `Выбран консультант: ${selectedConsultant}`;
+        }
+      }
+
+      function openDetectiveModal() {
+        document.getElementById("detective-timer").innerText = "01:00";
+        const startBtn = document.getElementById("start-detective-btn");
+        const exhaustedBox = document.getElementById("detective-exhausted-msg");
+
+        if (appState.detectiveCallsLeft <= 0) {
+          startBtn.classList.add("hidden");
+          exhaustedBox.classList.remove("hidden");
+        } else {
+          startBtn.classList.remove("hidden");
+          exhaustedBox.classList.add("hidden");
+        }
+
+        selectConsultant(selectedConsultant);
+        showModal("detective-modal");
+      }
+
+      function startDetectiveCall() {
+        if (appState.detectiveCallsLeft <= 0) return;
+
+        appState.detectiveCallsLeft--;
+        saveState();
+        updateDetectiveCounterUI();
+
+        document.getElementById("start-detective-btn").classList.add("hidden");
+        document.getElementById("detective-status-line").innerText =
+          `● НА ЛИНИИ: ${selectedConsultant.toUpperCase()}...`;
+
+        let secondsLeft = 60;
+        const timerEl = document.getElementById("detective-timer");
+        timerEl.innerText = "01:00";
+
+        detectiveCallInterval = setInterval(() => {
+          secondsLeft--;
+          const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+          const s = String(secondsLeft % 60).padStart(2, "0");
+          timerEl.innerText = `${m}:${s}`;
+
+          if (secondsLeft <= 0) {
+            clearInterval(detectiveCallInterval);
+            detectiveCallInterval = null;
+            document.getElementById("detective-status-line").innerText =
+              `Звонок с консультантом (${selectedConsultant}) завершён.`;
+          }
+        }, 1000);
+      }
+
+      /* ----------------------------------------------------------------------
+         Полный сброс прогресса и возврат к брифингу
+         ---------------------------------------------------------------------- */
+      function openResetModal() {
+        showModal("reset-modal");
+      }
+
+      function confirmResetProgress() {
+        if (isMainTimerRunning) toggleTimer();
+        appState = getDefaultState();
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {
+          console.error("Ошибка очистки localStorage:", err);
+        }
+        updateTimerDisplay();
+        updateDetectiveCounterUI();
+        renderSuspects();
+        renderEvidence();
+        closeModal();
+        syncBriefingVisibility();
+      }
+
+      /* ----------------------------------------------------------------------
+         Инициализация при загрузке страницы
+         ---------------------------------------------------------------------- */
+      loadState();
+      syncBriefingVisibility();
+      updateTimerDisplay();
+      updateDetectiveCounterUI();
+      renderSuspects();
+      renderEvidence();
+    </script>
+  </body>
+</html>
