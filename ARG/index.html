@@ -1,0 +1,1594 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ORDO AB CHAO // ARCHIVE 2111</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0a0a0c;
+        --panel: #111115;
+        --panel-hover: #16161c;
+        --gold: #c5a059;
+        --gold-dim: rgba(197, 160, 89, 0.25);
+        --gold-glow: rgba(197, 160, 89, 0.45);
+        --parchment: #e6dfd3;
+        --muted: #8e877a;
+        --crimson: #6e1414;
+        --crimson-bright: #a82020;
+        --font-serif: "Cinzel", "Cormorant Garamond", serif;
+        --font-body: "Inter", sans-serif;
+        --font-mono: "Courier Prime", monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--bg);
+        color: var(--parchment);
+        font-family: var(--font-body);
+        line-height: 1.6;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Текстура зернистости (Noise Overlay) */
+      .noise-overlay {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.04;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      /* Фоновая сакральная геометрия */
+      .sacred-bg {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: 110vmax;
+        height: 110vmax;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.055;
+        animation: slowSpin 140s linear infinite;
+      }
+      @keyframes slowSpin {
+        from {
+          transform: translate(-50%, -50%) rotate(0deg);
+        }
+        to {
+          transform: translate(-50%, -50%) rotate(360deg);
+        }
+      }
+
+      /* 1. HERO SECTION ("THE THRESHOLD") */
+      .hero {
+        position: relative;
+        z-index: 2;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 40px 20px;
+        border-bottom: 1px solid var(--gold-dim);
+        background: radial-gradient(
+          circle at center,
+          rgba(197, 160, 89, 0.07) 0%,
+          rgba(10, 10, 12, 0.96) 70%
+        );
+      }
+
+      .hero-emblem {
+        width: 170px;
+        height: 170px;
+        margin-bottom: 28px;
+        filter: drop-shadow(0 0 18px var(--gold-glow));
+        animation: pulseGlow 5s ease-in-out infinite alternate;
+      }
+      @keyframes pulseGlow {
+        from {
+          filter: drop-shadow(0 0 10px rgba(197, 160, 89, 0.25));
+        }
+        to {
+          filter: drop-shadow(0 0 26px rgba(197, 160, 89, 0.65));
+        }
+      }
+
+      .hero-motto {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        letter-spacing: 5px;
+        color: var(--gold);
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+
+      .hero h1 {
+        font-family: var(--font-serif);
+        font-size: clamp(2.2rem, 5vw, 4rem);
+        font-weight: 600;
+        letter-spacing: 6px;
+        color: var(--parchment);
+        margin-bottom: 18px;
+        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.9);
+      }
+
+      .hero-sub {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 1.25rem;
+        color: var(--muted);
+        max-width: 560px;
+        margin-bottom: 40px;
+      }
+
+      .btn-gold {
+        font-family: var(--font-serif);
+        font-size: 0.9rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--gold);
+        background: rgba(197, 160, 89, 0.04);
+        border: 1px solid var(--gold);
+        padding: 14px 34px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+      }
+      .btn-gold:hover {
+        background: var(--gold);
+        color: var(--bg);
+        box-shadow: 0 0 22px var(--gold-glow);
+      }
+
+      .btn-sm {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        letter-spacing: 1px;
+        color: var(--gold);
+        background: transparent;
+        border: 1px solid var(--gold-dim);
+        padding: 7px 14px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: 0.25s;
+      }
+      .btn-sm:hover {
+        border-color: var(--gold);
+        background: rgba(197, 160, 89, 0.12);
+        box-shadow: 0 0 12px rgba(197, 160, 89, 0.25);
+      }
+
+      /* 2. DEGREES OF INITIATION (Sticky Navigation & Progress) */
+      .initiation-bar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(10, 10, 12, 0.94);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--gold-dim);
+        padding: 12px 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .degrees {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        align-items: center;
+      }
+
+      .degree-item {
+        font-family: var(--font-serif);
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+        color: var(--muted);
+        text-decoration: none;
+        padding: 6px 2px;
+        border-bottom: 1px solid transparent;
+        transition: 0.3s;
+        white-space: nowrap;
+      }
+      .degree-item.unlocked,
+      .degree-item:hover {
+        color: var(--gold);
+        border-bottom-color: var(--gold);
+        text-shadow: 0 0 10px var(--gold-glow);
+      }
+
+      .key-counter {
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        color: var(--parchment);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .key-bar {
+        width: 130px;
+        height: 6px;
+        background: #1c1c22;
+        border: 1px solid var(--gold-dim);
+      }
+      .key-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--crimson-bright), var(--gold));
+        transition: width 0.4s ease;
+      }
+
+      /* 3. CRYPTIC TERMINAL */
+      .terminal-section {
+        position: relative;
+        z-index: 2;
+        max-width: 960px;
+        margin: 48px auto 20px;
+        padding: 0 24px;
+      }
+
+      .terminal-box {
+        background: var(--panel);
+        border: 1px solid var(--gold-dim);
+        padding: 26px;
+        position: relative;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+      }
+      .terminal-box::before {
+        content: "CLASSIFIED // CIPHER VERIFICATION TERMINAL";
+        position: absolute;
+        top: -10px;
+        left: 20px;
+        background: var(--bg);
+        padding: 0 10px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 2px;
+        color: var(--gold);
+      }
+
+      .term-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .term-row input {
+        flex: 1;
+        min-width: 220px;
+        background: #070709;
+        border: 1px solid var(--gold-dim);
+        color: var(--gold);
+        font-family: var(--font-mono);
+        font-size: 0.95rem;
+        padding: 12px 16px;
+        outline: none;
+        transition: 0.25s;
+      }
+      .term-row input:focus {
+        border-color: var(--gold);
+        box-shadow: 0 0 14px rgba(197, 160, 89, 0.2);
+      }
+
+      #term-msg {
+        margin-top: 12px;
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        min-height: 22px;
+      }
+
+      /* Невидимые чернила (видно при выделении мышкой) */
+      .invisible-ink {
+        color: var(--panel);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        user-select: text;
+        margin-top: 8px;
+      }
+      .invisible-ink::selection {
+        background: var(--gold);
+        color: var(--bg);
+      }
+
+      /* ОСНОВНОЙ КОНТЕНТ И ДОСЬЕ */
+      main {
+        position: relative;
+        z-index: 2;
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: 20px 24px 80px;
+      }
+
+      .archive-section {
+        margin-top: 72px;
+        scroll-margin-top: 90px;
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .archive-section.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .section-header {
+        border-bottom: 1px solid var(--gold-dim);
+        padding-bottom: 14px;
+        margin-bottom: 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .section-header h2 {
+        font-family: var(--font-serif);
+        font-size: 1.5rem;
+        letter-spacing: 3px;
+        color: var(--gold);
+        font-weight: 600;
+      }
+      .section-tag {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--parchment);
+        background: var(--crimson);
+        padding: 3px 10px;
+        letter-spacing: 1.5px;
+      }
+
+      .dossier-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+        gap: 24px;
+      }
+
+      .dossier-card {
+        background: var(--panel);
+        border: 1px solid var(--gold-dim);
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        position: relative;
+        transition:
+          border-color 0.3s,
+          box-shadow 0.3s,
+          transform 0.3s;
+      }
+      .dossier-card:hover {
+        border-color: var(--gold);
+        box-shadow:
+          0 8px 30px rgba(0, 0, 0, 0.7),
+          0 0 16px rgba(197, 160, 89, 0.12);
+        transform: translateY(-2px);
+      }
+
+      .dossier-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(197, 160, 89, 0.15);
+        padding-bottom: 10px;
+      }
+      .dossier-top h3 {
+        font-family: var(--font-serif);
+        font-size: 0.95rem;
+        letter-spacing: 1.5px;
+        color: var(--parchment);
+      }
+      .stamp {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        color: var(--crimson-bright);
+        border: 1px solid var(--crimson-bright);
+        padding: 2px 6px;
+        letter-spacing: 1px;
+      }
+
+      .dossier-card p,
+      .dossier-card pre {
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        color: #cfc8bc;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .dossier-card img {
+        width: 100%;
+        max-height: 220px;
+        object-fit: contain;
+        background: #050507;
+        border: 1px solid rgba(197, 160, 89, 0.2);
+      }
+
+      audio,
+      video {
+        width: 100%;
+        filter: sepia(35%) hue-rotate(5deg) saturate(1.1);
+      }
+
+      /* Эффект REDACTED (раскрывается при наведении или клике) */
+      .redacted {
+        background: #000;
+        color: #000;
+        padding: 0 5px;
+        border-radius: 2px;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        user-select: none;
+      }
+      .redacted:hover,
+      .redacted.revealed {
+        background: rgba(110, 20, 20, 0.45);
+        color: var(--parchment);
+        user-select: text;
+      }
+
+      /* Палитра Hex */
+      .palette {
+        display: flex;
+        gap: 8px;
+      }
+      .swatch {
+        height: 52px;
+        flex: 1;
+        border: 1px solid var(--gold-dim);
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        padding-bottom: 4px;
+        color: #fff;
+        text-shadow: 0 1px 3px #000;
+      }
+
+      /* ИНТЕРАКТИВНЫЕ МОДУЛИ */
+      .ut-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+      #ut-canvas {
+        border: 1px solid var(--gold);
+        background: #000;
+        max-width: 100%;
+      }
+      .mod-status {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        color: var(--gold);
+        min-height: 22px;
+        text-align: center;
+      }
+
+      /* Шахматы */
+      .chess-board {
+        display: grid;
+        grid-template-columns: repeat(8, 38px);
+        grid-template-rows: repeat(8, 38px);
+        border: 1px solid var(--gold);
+        margin: 0 auto;
+        user-select: none;
+      }
+      .sq {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        cursor: pointer;
+      }
+      .sq.light {
+        background: #2d2a24;
+      }
+      .sq.dark {
+        background: #141311;
+      }
+      .sq.selected {
+        outline: 2px solid var(--gold);
+        outline-offset: -2px;
+        background: rgba(197, 160, 89, 0.25);
+      }
+
+      /* Пазл 3x3 с картинкой */
+      .puzzle-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 80px);
+        grid-template-rows: repeat(3, 80px);
+        gap: 3px;
+        margin: 0 auto;
+        background: #000;
+        padding: 3px;
+        border: 1px solid var(--gold);
+      }
+      .p-tile {
+        width: 80px;
+        height: 80px;
+        background-size: 240px 240px;
+        background-repeat: no-repeat;
+        cursor: pointer;
+      }
+      .p-tile:hover {
+        outline: 1px solid var(--gold);
+        outline-offset: -1px;
+      }
+      .p-tile.empty {
+        background-image: none !important;
+        background-color: #0d0d10;
+        cursor: default;
+      }
+
+      /* СЕКРЕТНЫЙ ФИНАЛЬНЫЙ ЭКРАН */
+      .final-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background: rgba(5, 5, 7, 0.96);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .final-modal.open {
+        display: flex;
+      }
+      .final-box {
+        max-width: 620px;
+        width: 100%;
+        background: var(--panel);
+        border: 1px solid var(--gold);
+        padding: 40px 32px;
+        text-align: center;
+        box-shadow: 0 0 60px rgba(197, 160, 89, 0.25);
+      }
+      .final-box h2 {
+        font-family: var(--font-serif);
+        color: var(--gold);
+        letter-spacing: 4px;
+        margin-bottom: 16px;
+      }
+
+      /* FOOTER */
+      footer {
+        position: relative;
+        z-index: 2;
+        border-top: 1px solid var(--gold-dim);
+        padding: 50px 24px;
+        text-align: center;
+        background: #070709;
+      }
+      .footer-seal {
+        width: 64px;
+        height: 64px;
+        margin-bottom: 16px;
+        opacity: 0.75;
+      }
+      .footer-coords {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        letter-spacing: 3px;
+        color: var(--gold);
+        margin-bottom: 10px;
+      }
+      .footer-links {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="noise-overlay"></div>
+
+    <!-- Фоновая сакральная геометрия -->
+    <svg
+      class="sacred-bg"
+      viewBox="0 0 800 800"
+      fill="none"
+      stroke="#C5A059"
+      stroke-width="1"
+    >
+      <circle cx="400" cy="400" r="360" />
+      <circle cx="400" cy="400" r="280" stroke-dasharray="6 6" />
+      <circle cx="400" cy="400" r="180" />
+      <polygon points="400,40 712,580 88,580" />
+      <polygon points="400,760 712,220 88,220" />
+      <rect
+        x="145"
+        y="145"
+        width="510"
+        height="510"
+        transform="rotate(45 400 400)"
+      />
+    </svg>
+
+    <!-- 1. HERO SECTION ("THE THRESHOLD") -->
+    <section class="hero" id="threshold">
+      <svg
+        class="hero-emblem"
+        viewBox="0 0 200 200"
+        fill="none"
+        stroke="#C5A059"
+        stroke-width="1.5"
+      >
+        <circle cx="100" cy="100" r="92" stroke-opacity="0.4" />
+        <circle cx="100" cy="100" r="78" stroke-dasharray="3 4" />
+        <!-- Треугольник и Всевидящее Око -->
+        <polygon points="100,22 172,148 28,148" fill="rgba(197,160,89,0.04)" />
+        <path d="M58 108 Q100 72 142 108 Q100 144 58 108 Z" fill="#0A0A0C" />
+        <circle cx="100" cy="108" r="14" />
+        <circle cx="100" cy="108" r="5" fill="#C5A059" />
+        <!-- Циркуль и угольник (стилизованные лучи) -->
+        <line x1="100" y1="8" x2="100" y2="22" />
+        <line x1="100" y1="178" x2="100" y2="192" />
+      </svg>
+
+      <div class="hero-motto">ORDO AB CHAO // NOVUS ORDO SECLORUM</div>
+      <h1>THE ARCHIVE</h1>
+      <p class="hero-sub">
+        Закрытый реестр перехваченных материалов, шифров и аномалий. Истина
+        скрыта в шуме, метаданных и
+        <span class="redacted" onclick="this.classList.toggle('revealed')"
+          >между строк</span
+        >.
+      </p>
+      <a href="#terminal" class="btn-gold">ENTER THE ARCHIVE</a>
+    </section>
+
+    <!-- 2. DEGREES OF INITIATION -->
+    <nav class="initiation-bar">
+      <div class="degrees">
+        <a href="#audio" class="degree-item unlocked" data-sec="audio"
+          >I. NEOPHYTE</a
+        >
+        <a href="#visual" class="degree-item" data-sec="visual">II. SEEKER</a>
+        <a href="#files" class="degree-item" data-sec="files">III. ARCHIVIST</a>
+        <a href="#crypto" class="degree-item" data-sec="crypto">IV. ADEPT</a>
+        <a href="#interactive" class="degree-item" data-sec="interactive"
+          >V. ILLUMINATUS</a
+        >
+      </div>
+      <div class="key-counter">
+        <span id="prog-text">KEYS: 0 / 27</span>
+        <div class="key-bar"><div class="key-fill" id="prog-fill"></div></div>
+        <button class="btn-sm" onclick="resetProgress()">СБРОС</button>
+      </div>
+    </nav>
+
+    <!-- 3. CRYPTIC TERMINAL -->
+    <section class="terminal-section" id="terminal">
+      <div class="terminal-box">
+        <div class="term-row">
+          <input
+            type="text"
+            id="key-input"
+            placeholder="ВВЕДИТЕ КЛЮЧ ИЛИ КОДОВУЮ ФРАЗУ..."
+            autocomplete="off"
+          />
+          <button
+            class="btn-gold"
+            style="padding: 10px 24px"
+            onclick="submitKey()"
+          >
+            ПРОВЕРИТЬ
+          </button>
+        </div>
+        <div id="term-msg"></div>
+        <div class="invisible-ink">
+          СТАРТОВЫЙ КЛЮЧ НЕВИДИМЫМИ ЧЕРНИЛАМИ: ORDO_AB_CHAO
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <!-- I. АУДИО-ПЕРЕХВАТ -->
+      <section id="audio" class="archive-section">
+        <div class="section-header">
+          <h2>I. АУДИО-ПЕРЕХВАТ</h2>
+          <span class="section-tag">CLEARANCE: NEOPHYTE</span>
+        </div>
+        <div class="dossier-grid">
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <h3>REC_01 // УЛЬТРАЗВУК</h3>
+              <span class="stamp">WAV</span>
+            </div>
+            <audio
+              controls
+              src="arg_assets/audio/01_ultrasound_morse.wav"
+            ></audio>
+            <a
+              class="btn-sm"
+              href="arg_assets/audio/01_ultrasound_morse.wav"
+              download
+              >СКАЧАТЬ ОРИГИНАЛ</a
+            >
+          </div>
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <h3>REC_02 // ЧАСТОТНЫЙ ШУМ</h3>
+              <span class="stamp">WAV</span>
+            </div>
+            <audio controls src="arg_assets/audio/02_spectrogram.wav"></audio>
+            <a
+              class="btn-sm"
+              href="arg_assets/audio/02_spectrogram.wav"
+              download
+              >СКАЧАТЬ ОРИГИНАЛ</a
+            >
+          </div>
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <h3>REC_03 // ПИАНИНО</h3>
+              <span class="stamp">WAV</span>
+            </div>
+            <audio controls src="arg_assets/audio/03_piano_code.wav"></audio>
+            <a class="btn-sm" href="arg_assets/audio/03_piano_code.wav" download
+              >СКАЧАТЬ ОРИГИНАЛ</a
+            >
+          </div>
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <h3>REC_04 // МОДЕМНЫЙ СИГНАЛ</h3>
+              <span class="stamp">SSTV</span>
+            </div>
+            <audio controls src="arg_assets/audio/04_sstv_signal.wav"></audio>
+            <a
+              class="btn-sm"
+              href="arg_assets/audio/04_sstv_signal.wav"
+              download
+              >СКАЧАТЬ ОРИГИНАЛ</a
+            >
+          </div>
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <h3>REC_05 // СТЕРЕО-КАНАЛ</h3>
+              <span class="stamp">STEREO</span>
+            </div>
+            <audio
+              controls
+              src="arg_assets/audio/05_stereo_reverse.wav"
+            ></audio>
+            <a
+              class="btn-sm"
+              href="arg_assets/audio/05_stereo_reverse.wav"
+              download
+              >СКАЧАТЬ ОРИГИНАЛ</a
+            >
+          </div>
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <h3>REC_06 // КОРОТКИЕ ВОЛНЫ</h3>
+              <span class="stamp">UVB-76</span>
+            </div>
+            <audio controls src="arg_assets/audio/06_uvb76_coords.wav"></audio>
+            <a
+              class="btn-sm"
+              href="arg_assets/audio/06_uvb76_coords.wav"
+              download
+              >СКАЧАТЬ ОРИГИНАЛ</a
+            >
+          </div>
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <h3>REC_07 // ОСЦИЛЛОГРАММА X-Y</h3>
+              <span class="stamp">X-Y</span>
+            </div>
+            <audio
+              controls
+              src="arg_assets/audio/07_oscilloscope_xy.wav"
+            ></audio>
+            <a
+              class="btn-sm"
+              href="arg_assets/audio/07_oscilloscope_xy.wav"
+              download
+              >СКАЧАТЬ ОРИГИНАЛ</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- II. ВИЗУАЛЬНЫЙ АРХИВ -->
+      <section id="visual" class="archive-section">
+        <div class="section-header">
+          <h2>II. ВИЗУАЛЬНЫЙ АРХИВ</h2>
+          <span class="section-tag">CLEARANCE: SEEKER</span>
+        </div>
+        <div class="dossier-grid">
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <h3>IMG_01 // ОБСИДИАН</h3>
+              <span class="stamp">PNG</span>
+            </div>
+            <img src="arg_assets/images/01_black_on_black.png" alt="01" />
+            <a
+              class="btn-sm"
+              href="arg_assets/images/01_black_on_black.png"
+              download
+              >СКАЧАТЬ ФАЙЛ</a
+            >
+          </div>
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <h3>IMG_02 // КАРТА 8000×8000</h3>
+              <span class="stamp">MICRO</span>
+            </div>
+            <img src="arg_assets/images/02_zoom_8000x8000.png" alt="02" />
+            <a
+              class="btn-sm"
+              href="arg_assets/images/02_zoom_8000x8000.png"
+              download
+              >СКАЧАТЬ ФАЙЛ</a
+            >
+          </div>
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <h3>IMG_03 // ПОЛЯРНЫЙ ВИХРЬ</h3>
+              <span class="stamp">OPTICS</span>
+            </div>
+            <img src="arg_assets/images/03_polar_vortex.png" alt="03" />
+            <a
+              class="btn-sm"
+              href="arg_assets/images/03_polar_vortex.png"
+              download
+              >СКАЧАТЬ ФАЙЛ</a
+            >
+          </div>
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <h3>IMG_04 // ПОВРЕЖДЕННЫЙ КОД</h3>
+              <span class="stamp">QR</span>
+            </div>
+            <img src="arg_assets/images/04_damaged_qr.png" alt="04" />
+            <a
+              class="btn-sm"
+              href="arg_assets/images/04_damaged_qr.png"
+              download
+              >СКАЧАТЬ ФАЙЛ</a
+            >
+          </div>
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <h3>IMG_05 // СОЗВЕЗДИЕ</h3>
+              <span class="stamp">STARS</span>
+            </div>
+            <img src="arg_assets/images/05_braille_stars.png" alt="05" />
+            <a
+              class="btn-sm"
+              href="arg_assets/images/05_braille_stars.png"
+              download
+              >СКАЧАТЬ ФАЙЛ</a
+            >
+          </div>
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <h3>IMG_06 // ВОЛШЕБНЫЙ ГЛАЗ</h3>
+              <span class="stamp">3D</span>
+            </div>
+            <img src="arg_assets/images/06_stereogram.png" alt="06" />
+            <a
+              class="btn-sm"
+              href="arg_assets/images/06_stereogram.png"
+              download
+              >СКАЧАТЬ ФАЙЛ</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- III. ДАМП СЕРВЕРА -->
+      <section id="files" class="archive-section">
+        <div class="section-header">
+          <h2>III. ДАМП СЕРВЕРА</h2>
+          <span class="section-tag">CLEARANCE: ARCHIVIST</span>
+        </div>
+        <div class="dossier-grid">
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <h3>FILE_01 // СНИМОК КАМЕРЫ</h3>
+              <span class="stamp">EXIF</span>
+            </div>
+            <img src="arg_assets/files/01_exif_clue.jpg" alt="exif" />
+            <a class="btn-sm" href="arg_assets/files/01_exif_clue.jpg" download
+              >СКАЧАТЬ .JPG</a
+            >
+          </div>
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <h3>FILE_02 // ПОЛИГЛОТ</h3>
+              <span class="stamp">BIN</span>
+            </div>
+            <img src="arg_assets/files/02_polyglot_photo.jpg" alt="polyglot" />
+            <a
+              class="btn-sm"
+              href="arg_assets/files/02_polyglot_photo.jpg"
+              download
+              >СКАЧАТЬ .JPG</a
+            >
+          </div>
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <h3>FILE_03 // ДОСЬЕ ЛОЖИ</h3>
+              <span class="stamp">PDF</span>
+            </div>
+            <p>
+              Документ прошел
+              <span class="redacted" onclick="this.classList.toggle('revealed')"
+                >поверхностную</span
+              >
+              цензуру.
+            </p>
+            <a class="btn-sm" href="arg_assets/files/04_classified.pdf" download
+              >СКАЧАТЬ .PDF</a
+            >
+          </div>
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <h3>FILE_04 // ПУСТЫЕ ФАЙЛЫ</h3>
+              <span class="stamp">BYTES</span>
+            </div>
+            <p>Четыре пустых текстовых контейнера.</p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <a
+                class="btn-sm"
+                href="arg_assets/files/03_byte_sizes/1.txt"
+                download
+                >1.txt</a
+              >
+              <a
+                class="btn-sm"
+                href="arg_assets/files/03_byte_sizes/2.txt"
+                download
+                >2.txt</a
+              >
+              <a
+                class="btn-sm"
+                href="arg_assets/files/03_byte_sizes/3.txt"
+                download
+                >3.txt</a
+              >
+              <a
+                class="btn-sm"
+                href="arg_assets/files/03_byte_sizes/4.txt"
+                download
+                >4.txt</a
+              >
+            </div>
+          </div>
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <h3>VID_01 // КАМЕРА 04</h3>
+              <span class="stamp">25 FPS</span>
+            </div>
+            <video controls src="arg_assets/video/01_25th_frame.mp4"></video>
+            <a class="btn-sm" href="arg_assets/video/01_25th_frame.mp4" download
+              >СКАЧАТЬ .MP4</a
+            >
+          </div>
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <h3>VID_02 // ЗАПИСЬ ЭФИРА</h3>
+              <span class="stamp">MKV</span>
+            </div>
+            <p>
+              Контейнер Matroska с
+              <span class="redacted" onclick="this.classList.toggle('revealed')"
+                >альтернативной дорожкой</span
+              >.
+            </p>
+            <a
+              class="btn-sm"
+              href="arg_assets/video/02_hidden_subs.mkv"
+              download
+              >СКАЧАТЬ .MKV</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- IV. КРИПТОГРАФИЯ (динамически дополняется из ciphers_data.json) -->
+      <section id="crypto" class="archive-section">
+        <div class="section-header">
+          <h2>IV. КРИПТОГРАФИЯ И ПЕРЕХВАТЫ</h2>
+          <span class="section-tag">CLEARANCE: ADEPT</span>
+        </div>
+        <div class="dossier-grid" id="crypto-grid">
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <h3>LOG_01 // СЛУЖЕБНАЯ ЗАПИСКА</h3>
+              <span class="stamp">TEXT</span>
+            </div>
+            <p>
+              Сервер снова перешел в аварийный режим ровно в полночь. Никто из
+              дежурных не смог объяснить, откуда пришел пакет данных. Когда я
+              открыл логи, часть записей уже была стерта. Поменять пароль
+              администратора я не успел — соединение оборвалось. Уничтожай все
+              следы, если заметишь чужой IP в сети. Предупредительный протокол
+              уже запущен, обратного пути нет.
+            </p>
+          </div>
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <h3>LOG_02 // СВОДКА ПО ИНЦИДЕНТУ</h3>
+              <span class="stamp">TEXT</span>
+            </div>
+            <p>
+              Коллега, отправляю краткую сводку по инциденту. Вчерашние правки в
+              отчеде за прошлую неделю вызвали вопросы у руководства. Мы
+              проверили комеры на четвертом этаже, но запись обрывается ровно в
+              02:15. Когда охрана поднялась наверх, дверь оказалась сакрыта
+              изнутри, хотя внутри никого не было. Самое странное — никто не
+              вител, кто заходил в серверную после смены. На столе остался лишь
+              пустой блокнут и выключенный монитор. Прошу не сообщать об этом
+              службе пезопасности до утра — я хочу сам во всем разобраться.
+            </p>
+          </div>
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <h3>LOG_03 // ПАЛИТРА ЛОЖИ</h3>
+              <span class="stamp">HEX</span>
+            </div>
+            <div class="palette">
+              <div class="swatch" style="background: #48454c">#48454C</div>
+              <div class="swatch" style="background: #4c4f21">#4C4F21</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- V. ИНТЕРАКТИВНЫЕ МОДУЛИ -->
+      <section id="interactive" class="archive-section">
+        <div class="section-header">
+          <h2>V. ИСПЫТАНИЯ ПОСВЯЩЕНИЯ</h2>
+          <span class="section-tag">CLEARANCE: ILLUMINATUS</span>
+        </div>
+        <div class="dossier-grid">
+          <!-- UNDERTALE TILES -->
+          <div class="dossier-card" style="grid-column: 1 / -1">
+            <div class="dossier-top">
+              <h3>MOD_01 // ЛАБИРИНТ ПЛИТОК (WASD / СТРЕЛКИ)</h3>
+              <span class="stamp">TRIAL I</span>
+            </div>
+            <div class="ut-wrap">
+              <canvas id="ut-canvas" width="500" height="350"></canvas>
+              <div class="mod-status" id="ut-status">
+                Дойдите от левого края до правого.
+              </div>
+              <button class="btn-sm" onclick="resetUT()">ПЕРЕЗАПУСТИТЬ</button>
+            </div>
+          </div>
+
+          <!-- CHESS 2-MOVE -->
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <h3>MOD_02 // ХОД БЕЛЫХ (МАТ В 2 ХОДА)</h3>
+              <span class="stamp">TRIAL II</span>
+            </div>
+            <div id="chess-board" class="chess-board"></div>
+            <div class="mod-status" id="chess-status"></div>
+          </div>
+
+          <!-- IMAGE PUZZLE 3x3 -->
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <h3>MOD_03 // ФРАГМЕНТЫ ПЕЧАТИ (3×3)</h3>
+              <span class="stamp">TRIAL III</span>
+            </div>
+            <div id="puzzle-grid" class="puzzle-grid"></div>
+            <div class="mod-status" id="puzzle-status"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- СЕКРЕТНЫЙ ФИНАЛЬНЫЙ ЭКРАН -->
+    <div class="final-modal" id="final-modal">
+      <div class="final-box">
+        <div class="hero-motto" style="margin-bottom: 10px">
+          INITIATION COMPLETE
+        </div>
+        <h2>ILLUMINATUS</h2>
+        <p
+          style="
+            color: #cfc8bc;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+          "
+        >
+          Все ключи архива собраны. Печать сломана.<br />
+          Координаты встречи подтверждены: 55.7961° N, 49.1064° E.
+        </p>
+        <button
+          class="btn-gold"
+          onclick="
+            document.getElementById('final-modal').classList.remove('open')
+          "
+        >
+          ЗАКРЫТЬ
+        </button>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <svg
+        class="footer-seal"
+        viewBox="0 0 100 100"
+        fill="none"
+        stroke="#C5A059"
+        stroke-width="1.2"
+      >
+        <circle cx="50" cy="50" r="46" />
+        <polygon points="50,12 84,72 16,72" />
+        <circle cx="50" cy="52" r="10" />
+      </svg>
+      <div class="footer-coords">55.7961° N // 49.1064° E // NODE_2111</div>
+      <div class="footer-links">
+        ORDO AB CHAO &bull; ВСЕ МАТЕРИАЛЫ ЗАСЕКРЕЧЕНЫ
+      </div>
+    </footer>
+
+    <script>
+      // ==========================================
+      // 1. ТЕРМИНАЛ, ПРОГРЕСС И ФИНАЛЬНЫЙ ЭКРАН
+      // ==========================================
+      const VALID_KEYS = [
+        "ORDO_AB_CHAO",
+        "SHADOW_KEY_01",
+        "MICRO_CODE_8000",
+        "POLAR_VORTEX",
+        "PASSWORD_IN_EXIF_42",
+        "POLYGLOT_77",
+        "HELP",
+        "ARCHIVE_2026",
+        "SOS",
+        "SIGNAL 404",
+        "CAGEBAD",
+        "GHOST",
+        "HELLO!",
+        "MOON_1969",
+        "STARS",
+        "3D_KEY",
+        "FRAME_25_OK",
+        "MKV_GHOST",
+        "2111",
+        "СИГНАЛ",
+        "ДОСТУП",
+        "CARBON",
+        "PORTAL KAZAN",
+        "KAZAN",
+        "PAPYRUS_WIN",
+        "CHECKMATE_88",
+        "PUZZLE_SOLVED",
+      ];
+
+      let solved = JSON.parse(localStorage.getItem("arg_solved_v2") || "[]");
+
+      function updateProgress() {
+        const total = VALID_KEYS.length;
+        document.getElementById("prog-text").textContent =
+          `KEYS: ${solved.length} / ${total}`;
+        document.getElementById("prog-fill").style.width =
+          `${(solved.length / total) * 100}%`;
+        if (solved.length >= total) {
+          document.getElementById("final-modal").classList.add("open");
+        }
+      }
+
+      function submitKey() {
+        const input = document.getElementById("key-input");
+        const msg = document.getElementById("term-msg");
+        const val = input.value.trim().toUpperCase();
+        if (!val) return;
+
+        if (VALID_KEYS.includes(val)) {
+          if (!solved.includes(val)) {
+            solved.push(val);
+            localStorage.setItem("arg_solved_v2", JSON.stringify(solved));
+            msg.style.color = "var(--gold)";
+            msg.textContent = `[ACCEPTED] КЛЮЧ ПРИНЯТ: ${val}`;
+            updateProgress();
+          } else {
+            msg.style.color = "var(--muted)";
+            msg.textContent = `[INFO] КЛЮЧ УЖЕ ЗАРЕГИСТРИРОВАН`;
+          }
+          input.value = "";
+        } else {
+          msg.style.color = "var(--crimson-bright)";
+          msg.textContent = `[DENIED] НЕВЕРНЫЙ КЛЮЧ`;
+        }
+      }
+
+      document.getElementById("key-input").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") submitKey();
+      });
+
+      function resetProgress() {
+        if (confirm("Сбросить весь прогресс посвящения?")) {
+          solved = [];
+          localStorage.removeItem("arg_solved_v2");
+          updateProgress();
+        }
+      }
+      updateProgress();
+
+      // ==========================================
+      // 2. ЗАГРУЗКА ШИФРОВ ИЗ JSON
+      // ==========================================
+      async function loadCryptoJSON() {
+        const grid = document.getElementById("crypto-grid");
+        const titles = {
+          minecraft_sga: ["LOG_04 // ГАЛАКТИЧЕСКИЙ ШРИФТ", "SGA"],
+          periodic_table: ["LOG_05 // АТОМНЫЕ НОМЕРА", "CHEM"],
+          scytale: ["LOG_06 // СКИТАЛА (ДИАМЕТР 4)", "SPARTA"],
+          zalgo: ["LOG_07 // ИСКАЖЕННЫЙ ПЕРЕХВАТ", "ZALGO"],
+          keyboard_layout: ["LOG_08 // СБОЙ РАСКЛАДКИ", "KEY"],
+          qwerty_coords: ["LOG_09 // КООРДИНАТЫ КЛАВИШ", "QWERTY"],
+          case_binary: ["LOG_10 // ДВОИЧНЫЙ РЕГИСТР", "BIN"],
+          survivor_bias: ["LOG_11 // ОШИБКА ВЫЖИВШЕГО", "LOGIC"],
+          book_cipher: ["LOG_12 // КНИЖНЫЙ ШИФР", "BOOK"],
+          what3words: ["LOG_13 // ТОЧКА В КАЗАНИ", "W3W"],
+        };
+
+        try {
+          const res = await fetch("arg_assets/text/ciphers_data.json");
+          if (!res.ok) throw new Error("No JSON");
+          const data = await res.json();
+          Object.entries(titles).forEach(([key, [title, stamp]]) => {
+            if (!data[key]) return;
+            const card = document.createElement("div");
+            card.className = "dossier-card";
+            const extra = data[key].book_text
+              ? `<p style="color:var(--muted);margin-bottom:6px;">${data[key].book_text}</p>`
+              : "";
+            card.innerHTML = `<div class="dossier-top"><h3>${title}</h3><span class="stamp">${stamp}</span></div>${extra}<p>${data[key].encoded}</p>`;
+            grid.appendChild(card);
+          });
+        } catch (e) {
+          // Фоллбэк, если JSON не сгенерирован
+          const fallback = document.createElement("div");
+          fallback.className = "dossier-card";
+          fallback.innerHTML = `<div class="dossier-top"><h3>LOG_04 // АТОМНЫЕ НОМЕРА</h3><span class="stamp">CHEM</span></div><p>6 - 18 - 5 - 8 - 7</p>`;
+          grid.appendChild(fallback);
+        }
+      }
+      loadCryptoJSON();
+
+      // ==========================================
+      // 3. SCROLL ANIMATIONS & DEGREES OF INITIATION
+      // ==========================================
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              const id = entry.target.id;
+              document.querySelectorAll(".degree-item").forEach((a) => {
+                if (a.dataset.sec === id) a.classList.add("unlocked");
+              });
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+
+      document
+        .querySelectorAll(".archive-section")
+        .forEach((sec) => observer.observe(sec));
+
+      // ==========================================
+      // 4. ИГРА С ПЛИТКАМИ ИЗ UNDERTALE
+      // ==========================================
+      const UT_MAP = [
+        "RRYBPRRBYR",
+        "ROPRYPGPPR",
+        "RPPVPBPRYR",
+        "POVBPRPVPP",
+        "RGRPRYPRPR",
+        "RYBPPOPBGR",
+        "RRRRRRRRRR",
+      ];
+      const TILE_COLORS = {
+        P: "#ff77a8",
+        R: "#8a1c24",
+        Y: "#e6b84c",
+        G: "#2d8a68",
+        O: "#d97724",
+        B: "#1e6f9f",
+        V: "#7b4ea3",
+      };
+      const utCanvas = document.getElementById("ut-canvas");
+      const utCtx = utCanvas.getContext("2d");
+      let utPlayer = { r: 3, c: 0, orangeScent: false, won: false };
+
+      function drawUT() {
+        const ts = 50;
+        utCtx.clearRect(0, 0, utCanvas.width, utCanvas.height);
+        for (let r = 0; r < 7; r++) {
+          for (let c = 0; c < 10; c++) {
+            utCtx.fillStyle = TILE_COLORS[UT_MAP[r][c]];
+            utCtx.fillRect(c * ts + 2, r * ts + 2, ts - 4, ts - 4);
+          }
+        }
+        utCtx.strokeStyle = "#C5A059";
+        utCtx.lineWidth = 3;
+        utCtx.strokeRect(9 * ts + 5, 3 * ts + 5, ts - 10, ts - 10);
+        utCtx.fillStyle = utPlayer.orangeScent ? "#ffbe0b" : "#ffffff";
+        utCtx.beginPath();
+        utCtx.arc(
+          utPlayer.c * ts + 25,
+          utPlayer.r * ts + 25,
+          12,
+          0,
+          Math.PI * 2,
+        );
+        utCtx.fill();
+      }
+
+      function hasAdjacentYellow(r, c) {
+        return [
+          [1, 0],
+          [-1, 0],
+          [0, 1],
+          [0, -1],
+        ].some(([dr, dc]) => {
+          const nr = r + dr,
+            nc = c + dc;
+          return (
+            nr >= 0 && nr < 7 && nc >= 0 && nc < 10 && UT_MAP[nr][nc] === "Y"
+          );
+        });
+      }
+
+      function moveUT(dr, dc) {
+        if (utPlayer.won) return;
+        const nr = utPlayer.r + dr,
+          nc = utPlayer.c + dc;
+        const st = document.getElementById("ut-status");
+        if (nr < 0 || nr >= 7 || nc < 0 || nc >= 10) return;
+
+        const tile = UT_MAP[nr][nc];
+        if (tile === "R") {
+          st.textContent = "Красная стена. Прохода нет.";
+          return;
+        }
+        if (tile === "Y") {
+          st.textContent = "Удар током! Вас отбросило назад.";
+          return;
+        }
+        if (tile === "B") {
+          if (hasAdjacentYellow(nr, nc)) {
+            st.textContent = "Вода под напряжением!";
+            return;
+          }
+          if (utPlayer.orangeScent) {
+            st.textContent = "Пираньи учуяли запах апельсинов!";
+            return;
+          }
+        }
+
+        utPlayer.r = nr;
+        utPlayer.c = nc;
+        if (tile === "G") {
+          utPlayer = { r: 3, c: 0, orangeScent: false, won: false };
+          st.textContent = "Зеленая плитка: возврат на старт.";
+        } else if (tile === "O") {
+          utPlayer.orangeScent = true;
+          st.textContent = "Вы пахнете апельсинами.";
+        } else if (tile === "V") {
+          utPlayer.orangeScent = false;
+          st.textContent = "Мыло смыло запах — скольжение!";
+          drawUT();
+          setTimeout(() => moveUT(dr, dc), 120);
+          return;
+        } else {
+          st.textContent = utPlayer.orangeScent
+            ? "Статус: запах апельсинов."
+            : "Путь чист.";
+        }
+
+        if (utPlayer.r === 3 && utPlayer.c === 9) {
+          utPlayer.won = true;
+          st.textContent = "ИСПЫТАНИЕ ПРОЙДЕНО! КЛЮЧ: PAPYRUS_WIN";
+        }
+        drawUT();
+      }
+
+      function resetUT() {
+        utPlayer = { r: 3, c: 0, orangeScent: false, won: false };
+        document.getElementById("ut-status").textContent =
+          "Дойдите от левого края до правого.";
+        drawUT();
+      }
+
+      window.addEventListener("keydown", (e) => {
+        if (document.activeElement.tagName === "INPUT") return;
+        const map = {
+          ArrowUp: [-1, 0],
+          w: [-1, 0],
+          ArrowDown: [1, 0],
+          s: [1, 0],
+          ArrowLeft: [0, -1],
+          a: [0, -1],
+          ArrowRight: [0, 1],
+          d: [0, 1],
+        };
+        if (map[e.key]) {
+          e.preventDefault();
+          moveUT(...map[e.key]);
+        }
+      });
+      drawUT();
+
+      // ==========================================
+      // 5. ШАХМАТЫ (СПЕРТЫЙ МАТ В 2 ХОДА)
+      // ==========================================
+      const CHESS_INITIAL = {
+        "0,7": "♚",
+        "0,5": "♜",
+        "1,6": "♟",
+        "1,7": "♟",
+        "5,1": "♕",
+        "2,7": "♘",
+        "7,6": "♔",
+      };
+      let chessPieces = { ...CHESS_INITIAL };
+      let selectedSq = null,
+        chessStep = 1,
+        chessLocked = false;
+
+      function renderChess() {
+        const board = document.getElementById("chess-board");
+        board.innerHTML = "";
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            const sq = document.createElement("div");
+            const key = `${r},${c}`;
+            sq.className = `sq ${(r + c) % 2 === 0 ? "light" : "dark"} ${selectedSq === key ? "selected" : ""}`;
+            sq.textContent = chessPieces[key] || "";
+            sq.onclick = () => onChessClick(r, c);
+            board.appendChild(sq);
+          }
+        }
+      }
+
+      function onChessClick(r, c) {
+        if (chessLocked || chessStep === 3) return;
+        const key = `${r},${c}`;
+        const st = document.getElementById("chess-status");
+        const white = ["♕", "♘", "♔"];
+
+        if (!selectedSq || white.includes(chessPieces[key])) {
+          if (white.includes(chessPieces[key])) {
+            selectedSq = key;
+            renderChess();
+          }
+          return;
+        }
+
+        if (chessStep === 1 && selectedSq === "5,1" && key === "0,6") {
+          chessPieces["0,6"] = "♕";
+          delete chessPieces["5,1"];
+          selectedSq = null;
+          chessLocked = true;
+          st.textContent = "Шах! Черные бьют ладьей...";
+          renderChess();
+          setTimeout(() => {
+            chessPieces["0,6"] = "♜";
+            delete chessPieces["0,5"];
+            chessStep = 2;
+            chessLocked = false;
+            st.textContent = "Ваш ход (мат в 1 ход).";
+            renderChess();
+          }, 600);
+        } else if (chessStep === 2 && selectedSq === "2,7" && key === "1,5") {
+          chessPieces["1,5"] = "♘";
+          delete chessPieces["2,7"];
+          selectedSq = null;
+          chessStep = 3;
+          st.textContent = "СПЕРТЫЙ МАТ! КЛЮЧ: CHECKMATE_88";
+          renderChess();
+        } else {
+          st.textContent = "Неверный ход. Позиция сброшена.";
+          chessPieces = { ...CHESS_INITIAL };
+          chessStep = 1;
+          selectedSq = null;
+          renderChess();
+        }
+      }
+      renderChess();
+
+      // ==========================================
+      // 6. ПАЗЛ С РАЗРЕЗАННОЙ КАРТИНКОЙ (3x3)
+      // ==========================================
+      const PUZZLE_IMG = "arg_assets/images/05_braille_stars.png";
+      let pTiles = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+      let puzzleSolved = false;
+
+      function shufflePuzzle(steps = 40) {
+        let lastEmpty = -1;
+        for (let i = 0; i < steps; i++) {
+          const emptyIdx = pTiles.indexOf(0);
+          const r = Math.floor(emptyIdx / 3),
+            c = emptyIdx % 3;
+          const neighbors = [];
+          if (r > 0) neighbors.push(emptyIdx - 3);
+          if (r < 2) neighbors.push(emptyIdx + 3);
+          if (c > 0) neighbors.push(emptyIdx - 1);
+          if (c < 2) neighbors.push(emptyIdx + 1);
+          const valid = neighbors.filter((n) => n !== lastEmpty);
+          const pick = valid[Math.floor(Math.random() * valid.length)];
+          lastEmpty = emptyIdx;
+          [pTiles[emptyIdx], pTiles[pick]] = [pTiles[pick], pTiles[emptyIdx]];
+        }
+      }
+
+      function renderPuzzle() {
+        const grid = document.getElementById("puzzle-grid");
+        grid.innerHTML = "";
+        pTiles.forEach((val, idx) => {
+          const div = document.createElement("div");
+          div.className = `p-tile ${val === 0 ? "empty" : ""}`;
+          if (val !== 0) {
+            const origR = Math.floor((val - 1) / 3);
+            const origC = (val - 1) % 3;
+            div.style.backgroundImage = `url('${PUZZLE_IMG}')`;
+            div.style.backgroundPosition = `-${origC * 80}px -${origR * 80}px`;
+          }
+          div.onclick = () => movePuzzle(idx);
+          grid.appendChild(div);
+        });
+      }
+
+      function movePuzzle(idx) {
+        if (puzzleSolved) return;
+        const emptyIdx = pTiles.indexOf(0);
+        const r1 = Math.floor(idx / 3),
+          c1 = idx % 3;
+        const r2 = Math.floor(emptyIdx / 3),
+          c2 = emptyIdx % 3;
+        if (Math.abs(r1 - r2) + Math.abs(c1 - c2) === 1) {
+          [pTiles[idx], pTiles[emptyIdx]] = [pTiles[emptyIdx], pTiles[idx]];
+          renderPuzzle();
+          if (pTiles.join(",") === "1,2,3,4,5,6,7,8,0") {
+            puzzleSolved = true;
+            document.getElementById("puzzle-status").textContent =
+              "ПЕЧАТЬ СОБРАНА! КЛЮЧ: PUZZLE_SOLVED";
+          }
+        }
+      }
+
+      shufflePuzzle(40);
+      renderPuzzle();
+    </script>
+  </body>
+</html>

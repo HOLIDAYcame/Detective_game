@@ -1,0 +1,59 @@
+=== MINECRAFT_SGA ===
+Ответ: PORTAL KAZAN
+Шифр:
+!¡𝙹∷ℸ ̣ᔑꖎ   ꖌᔑ⨅ᔑリ
+
+=== PERIODIC_TABLE ===
+Ответ: CARBON
+Шифр:
+20 - 37 - 8 - 7
+
+=== SCYTALE ===
+Ответ: SPARTA_KEY_21
+Диаметр цилиндра: 4
+Шифр:
+STE1PAYXA__XRK2X
+
+=== ZALGO ===
+Ответ: The password was kept by your friend
+Шифр:
+T̞̘͆̂͑ḫ͋ͣ̉̃ê̸̘̖͈ ṕ̼̘͙̀ȃ͙͍̥ͪs̥̊̊̓͞s͙̻̪͑ͬw̽̈́̀͜͟o͎̙̠̅̈r̨̙̞̋͆d̩̗̝͇ͧ w̪̓̒͐̒a͇ͭ̽͋͝s͖̙̣̝̃ k̢̗͈ͨ͡e̛̫̲̝ͥp̝̬̾̀ͣt̸̘ͮ̊̅ b̮̌͗̇ͅy̪̺ͮͫ͟ ý̻̝͐͋ǒ͇̰̲ͩu̷̝̓ͥ͡r̡͆̓̐͠ f͔̻͖̺̀ṛ̂ͧ͜͡ĭ̢ͩ̉͡ė̵͔͕̎n̴̝̮̽͠d̢̗̻̖͑
+
+=== KEYBOARD_LAYOUT ===
+Ответ: Привет, ключ внутри архива
+Шифр:
+Ghbdtn? rk.x dyenhb fh[bdf
+
+=== QWERTY_COORDS ===
+Ответ: KAZAN
+Шифр:
+2-8 2-1 3-1 2-1 3-6
+
+=== CASE_BINARY ===
+Ответ: OK
+Шифр:
+оБычНОЕ СоОбщЕнИЕ без всякого подвоха
+
+=== SURVIVOR_BIAS ===
+Ответ: EXIT
+Шифр:
+A R O K S V P D T B Y L Q X M J C F W I G U H Z N
+N D Z J T P B M L I W A Y U H R Q C K S F O E G V
+V L D W J N Q K O Z H C S X A R T Y F G E M B P U
+W D J S X N Y L A H F C V R P I O U B G Z Q E K M
+
+=== BOOK_CIPHER ===
+Ответ: КЛЮЧ
+Текст-ключ: Ночной ветер качал старые фонари над пустой улицей. Казалось, что весь город уснул, но в окне на четвертом этаже еще горел свет. Люди редко замечают детали, когда спешат домой. Часы на башне пробили полночь, и тишина стала абсолютной.
+Шифр:
+16:2  21:5  38:6  30:1
+
+=== PHONETIC_LATIN_EXAMPLE ===
+Ответ: Ключ под столом
+Шифр:
+Klyuch pod stolom -> Cluchius podus stolum (читается вслух по звучанию)
+
+=== WHAT3WORDS ===
+Шифр:
+///слово.слово.слово (вставь реальные 3 слова точки в Казани с what3words.com)
+

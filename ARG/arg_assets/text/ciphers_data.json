@@ -1,0 +1,47 @@
+{
+  "minecraft_sga": {
+    "secret": "PORTAL KAZAN",
+    "encoded": "!¡𝙹∷ℸ ̣ᔑꖎ   ꖌᔑ⨅ᔑリ"
+  },
+  "periodic_table": {
+    "secret": "CARBON",
+    "encoded": "20 - 37 - 8 - 7"
+  },
+  "scytale": {
+    "secret": "SPARTA_KEY_21",
+    "diameter": 4,
+    "encoded": "STE1PAYXA__XRK2X"
+  },
+  "zalgo": {
+    "secret": "The password was kept by your friend",
+    "encoded": "T̞̘͆̂͑ḫ͋ͣ̉̃ê̸̘̖͈ ṕ̼̘͙̀ȃ͙͍̥ͪs̥̊̊̓͞s͙̻̪͑ͬw̽̈́̀͜͟o͎̙̠̅̈r̨̙̞̋͆d̩̗̝͇ͧ w̪̓̒͐̒a͇ͭ̽͋͝s͖̙̣̝̃ k̢̗͈ͨ͡e̛̫̲̝ͥp̝̬̾̀ͣt̸̘ͮ̊̅ b̮̌͗̇ͅy̪̺ͮͫ͟ ý̻̝͐͋ǒ͇̰̲ͩu̷̝̓ͥ͡r̡͆̓̐͠ f͔̻͖̺̀ṛ̂ͧ͜͡ĭ̢ͩ̉͡ė̵͔͕̎n̴̝̮̽͠d̢̗̻̖͑"
+  },
+  "keyboard_layout": {
+    "secret": "Привет, ключ внутри архива",
+    "encoded": "Ghbdtn? rk.x dyenhb fh[bdf"
+  },
+  "qwerty_coords": {
+    "secret": "KAZAN",
+    "encoded": "2-8 2-1 3-1 2-1 3-6"
+  },
+  "case_binary": {
+    "secret": "OK",
+    "encoded": "оБычНОЕ СоОбщЕнИЕ без всякого подвоха"
+  },
+  "survivor_bias": {
+    "secret": "EXIT",
+    "encoded": "A R O K S V P D T B Y L Q X M J C F W I G U H Z N\nN D Z J T P B M L I W A Y U H R Q C K S F O E G V\nV L D W J N Q K O Z H C S X A R T Y F G E M B P U\nW D J S X N Y L A H F C V R P I O U B G Z Q E K M"
+  },
+  "book_cipher": {
+    "secret": "КЛЮЧ",
+    "book_text": "Ночной ветер качал старые фонари над пустой улицей. Казалось, что весь город уснул, но в окне на четвертом этаже еще горел свет. Люди редко замечают детали, когда спешат домой. Часы на башне пробили полночь, и тишина стала абсолютной.",
+    "encoded": "16:2  21:5  38:6  30:1"
+  },
+  "phonetic_latin_example": {
+    "secret": "Ключ под столом",
+    "encoded": "Klyuch pod stolom -> Cluchius podus stolum (читается вслух по звучанию)"
+  },
+  "what3words": {
+    "encoded": "///слово.слово.слово (вставь реальные 3 слова точки в Казани с what3words.com)"
+  }
+}
