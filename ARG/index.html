@@ -13,10 +13,10 @@
     <style>
       :root {
         --bg: #0a0a0c;
-        --panel: #111115;
-        --panel-hover: #16161c;
+        --panel: #0e0f13;
+        --panel-inset: #08090c;
         --gold: #c5a059;
-        --gold-dim: rgba(197, 160, 89, 0.25);
+        --gold-dim: rgba(197, 160, 89, 0.22);
         --gold-glow: rgba(197, 160, 89, 0.45);
         --parchment: #e6dfd3;
         --muted: #8e877a;
@@ -45,7 +45,6 @@
         position: relative;
       }
 
-      /* Текстура зернистости (Noise Overlay) */
       .noise-overlay {
         position: fixed;
         inset: 0;
@@ -55,7 +54,6 @@
         background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       }
 
-      /* Фоновая сакральная геометрия */
       .sacred-bg {
         position: fixed;
         top: 50%;
@@ -77,7 +75,7 @@
         }
       }
 
-      /* 1. HERO SECTION ("THE THRESHOLD") */
+      /* HERO */
       .hero {
         position: relative;
         z-index: 2;
@@ -114,11 +112,12 @@
 
       .hero-motto {
         font-family: var(--font-mono);
-        font-size: 0.85rem;
+        font-size: 0.88rem;
         letter-spacing: 5px;
         color: var(--gold);
         text-transform: uppercase;
         margin-bottom: 12px;
+        cursor: help;
       }
 
       .hero h1 {
@@ -162,12 +161,12 @@
 
       .btn-sm {
         font-family: var(--font-mono);
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         letter-spacing: 1px;
         color: var(--gold);
         background: transparent;
         border: 1px solid var(--gold-dim);
-        padding: 7px 14px;
+        padding: 6px 12px;
         cursor: pointer;
         text-decoration: none;
         display: inline-block;
@@ -176,10 +175,9 @@
       .btn-sm:hover {
         border-color: var(--gold);
         background: rgba(197, 160, 89, 0.12);
-        box-shadow: 0 0 12px rgba(197, 160, 89, 0.25);
       }
 
-      /* 2. DEGREES OF INITIATION (Sticky Navigation & Progress) */
+      /* INITIATION BAR */
       .initiation-bar {
         position: sticky;
         top: 0;
@@ -201,7 +199,6 @@
         overflow-x: auto;
         align-items: center;
       }
-
       .degree-item {
         font-family: var(--font-serif);
         font-size: 0.8rem;
@@ -241,7 +238,7 @@
         transition: width 0.4s ease;
       }
 
-      /* 3. CRYPTIC TERMINAL */
+      /* TERMINAL */
       .terminal-section {
         position: relative;
         z-index: 2;
@@ -286,13 +283,11 @@
         font-size: 0.95rem;
         padding: 12px 16px;
         outline: none;
-        transition: 0.25s;
       }
       .term-row input:focus {
         border-color: var(--gold);
         box-shadow: 0 0 14px rgba(197, 160, 89, 0.2);
       }
-
       #term-msg {
         margin-top: 12px;
         font-family: var(--font-mono);
@@ -300,24 +295,11 @@
         min-height: 22px;
       }
 
-      /* Невидимые чернила (видно при выделении мышкой) */
-      .invisible-ink {
-        color: var(--panel);
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        user-select: text;
-        margin-top: 8px;
-      }
-      .invisible-ink::selection {
-        background: var(--gold);
-        color: var(--bg);
-      }
-
-      /* ОСНОВНОЙ КОНТЕНТ И ДОСЬЕ */
+      /* MAIN & SECTIONS */
       main {
         position: relative;
         z-index: 2;
-        max-width: 1220px;
+        max-width: 1240px;
         margin: 0 auto;
         padding: 20px 24px 80px;
       }
@@ -362,79 +344,207 @@
         letter-spacing: 1.5px;
       }
 
-      .dossier-grid {
+      /* ==========================================
+       НОВАЯ КОМПОНОВКА КАРТОЧЕК (КАК НА СКРИНШОТЕ)
+       ========================================== */
+      .record-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-        gap: 24px;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 20px;
       }
 
-      .dossier-card {
+      .record-card {
+        grid-column: span 6;
         background: var(--panel);
         border: 1px solid var(--gold-dim);
-        padding: 22px;
+        padding: 22px 24px;
         display: flex;
         flex-direction: column;
-        gap: 14px;
-        position: relative;
+        gap: 16px;
         transition:
-          border-color 0.3s,
-          box-shadow 0.3s,
-          transform 0.3s;
+          border-color 0.25s,
+          box-shadow 0.25s;
       }
-      .dossier-card:hover {
+      .record-card:hover {
         border-color: var(--gold);
-        box-shadow:
-          0 8px 30px rgba(0, 0, 0, 0.7),
-          0 0 16px rgba(197, 160, 89, 0.12);
-        transform: translateY(-2px);
+        box-shadow: 0 0 24px rgba(197, 160, 89, 0.12);
+      }
+      .record-card.span-7 {
+        grid-column: span 7;
+      }
+      .record-card.span-5 {
+        grid-column: span 5;
+      }
+      .record-card.span-4 {
+        grid-column: span 4;
+      }
+      .record-card.span-8 {
+        grid-column: span 8;
+      }
+      .record-card.span-12 {
+        grid-column: span 12;
       }
 
-      .dossier-top {
+      @media (max-width: 860px) {
+        .record-card,
+        .record-card.span-7,
+        .record-card.span-5,
+        .record-card.span-4,
+        .record-card.span-8 {
+          grid-column: span 12;
+        }
+      }
+
+      .rec-head {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        border-bottom: 1px solid rgba(197, 160, 89, 0.15);
-        padding-bottom: 10px;
       }
-      .dossier-top h3 {
-        font-family: var(--font-serif);
-        font-size: 0.95rem;
-        letter-spacing: 1.5px;
-        color: var(--parchment);
-      }
-      .stamp {
+      .rec-id {
         font-family: var(--font-mono);
-        font-size: 0.68rem;
-        color: var(--crimson-bright);
-        border: 1px solid var(--crimson-bright);
-        padding: 2px 6px;
-        letter-spacing: 1px;
+        font-size: 0.76rem;
+        letter-spacing: 2px;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .rec-badge {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        letter-spacing: 1.5px;
+        color: var(--gold);
+        border: 1px solid rgba(197, 160, 89, 0.35);
+        padding: 3px 10px;
+        text-transform: uppercase;
       }
 
-      .dossier-card p,
-      .dossier-card pre {
+      /* Кастомный аудиоплеер со звуковой волной */
+      .custom-audio {
+        background: var(--panel-inset);
+        border: 1px solid rgba(197, 160, 89, 0.16);
+        padding: 16px 18px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .play-btn {
+        width: 38px;
+        height: 38px;
+        flex-shrink: 0;
+        background: transparent;
+        border: 1px solid rgba(197, 160, 89, 0.45);
+        color: var(--gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .play-btn:hover {
+        background: rgba(197, 160, 89, 0.15);
+        border-color: var(--gold);
+      }
+      .play-btn svg {
+        width: 14px;
+        height: 14px;
+        fill: currentColor;
+      }
+
+      .waveform {
+        flex: 1;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 3px;
+        cursor: pointer;
+      }
+      .wave-bar {
+        flex: 1;
+        max-width: 3px;
+        background: rgba(197, 160, 89, 0.3);
+        border-radius: 1px;
+        transition: background 0.12s;
+      }
+      .wave-bar.played {
+        background: var(--gold);
+      }
+
+      .audio-time {
         font-family: var(--font-mono);
-        font-size: 0.84rem;
-        color: #cfc8bc;
+        font-size: 0.78rem;
+        color: var(--muted);
+        min-width: 44px;
+        text-align: right;
+      }
+
+      .rec-media {
+        background: var(--panel-inset);
+        border: 1px solid rgba(197, 160, 89, 0.14);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 150px;
+      }
+      .rec-media img,
+      .rec-media video {
+        width: 100%;
+        max-height: 210px;
+        object-fit: contain;
+        display: block;
+      }
+
+      .rec-title {
+        font-family: var(--font-mono);
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: var(--parchment);
+        letter-spacing: 0.5px;
+      }
+      .rec-desc {
+        font-family: var(--font-body);
+        font-size: 0.88rem;
+        color: var(--muted);
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .rec-cipher {
+        font-family: var(--font-mono);
+        font-size: 0.9rem;
+        color: var(--parchment);
+        background: var(--panel-inset);
+        border: 1px solid rgba(197, 160, 89, 0.14);
+        padding: 14px;
         white-space: pre-wrap;
         word-break: break-word;
       }
 
-      .dossier-card img {
-        width: 100%;
-        max-height: 220px;
-        object-fit: contain;
-        background: #050507;
-        border: 1px solid rgba(197, 160, 89, 0.2);
+      .rec-footer {
+        margin-top: auto;
+        padding-top: 12px;
+        border-top: 1px solid rgba(197, 160, 89, 0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        color: var(--muted);
+      }
+      .dl-link {
+        color: var(--gold);
+        text-decoration: none;
+        letter-spacing: 1px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: 0.2s;
+      }
+      .dl-link:hover {
+        text-shadow: 0 0 10px var(--gold-glow);
       }
 
-      audio,
-      video {
-        width: 100%;
-        filter: sepia(35%) hue-rotate(5deg) saturate(1.1);
-      }
-
-      /* Эффект REDACTED (раскрывается при наведении или клике) */
       .redacted {
         background: #000;
         color: #000;
@@ -451,78 +561,29 @@
         user-select: text;
       }
 
-      /* Палитра Hex */
       .palette {
         display: flex;
         gap: 8px;
       }
       .swatch {
-        height: 52px;
+        height: 54px;
         flex: 1;
         border: 1px solid var(--gold-dim);
         display: flex;
         align-items: flex-end;
         justify-content: center;
         font-family: var(--font-mono);
-        font-size: 0.72rem;
+        font-size: 0.74rem;
         padding-bottom: 4px;
         color: #fff;
         text-shadow: 0 1px 3px #000;
       }
 
-      /* ИНТЕРАКТИВНЫЕ МОДУЛИ */
-      .ut-wrap {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 14px;
-      }
-      #ut-canvas {
-        border: 1px solid var(--gold);
-        background: #000;
-        max-width: 100%;
-      }
-      .mod-status {
-        font-family: var(--font-mono);
-        font-size: 0.85rem;
-        color: var(--gold);
-        min-height: 22px;
-        text-align: center;
-      }
-
-      /* Шахматы */
-      .chess-board {
-        display: grid;
-        grid-template-columns: repeat(8, 38px);
-        grid-template-rows: repeat(8, 38px);
-        border: 1px solid var(--gold);
-        margin: 0 auto;
-        user-select: none;
-      }
-      .sq {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 26px;
-        cursor: pointer;
-      }
-      .sq.light {
-        background: #2d2a24;
-      }
-      .sq.dark {
-        background: #141311;
-      }
-      .sq.selected {
-        outline: 2px solid var(--gold);
-        outline-offset: -2px;
-        background: rgba(197, 160, 89, 0.25);
-      }
-
-      /* Пазл 3x3 с картинкой */
+      /* Пазл 3x3 */
       .puzzle-grid {
         display: grid;
-        grid-template-columns: repeat(3, 80px);
-        grid-template-rows: repeat(3, 80px);
+        grid-template-columns: repeat(3, 86px);
+        grid-template-rows: repeat(3, 86px);
         gap: 3px;
         margin: 0 auto;
         background: #000;
@@ -530,9 +591,9 @@
         border: 1px solid var(--gold);
       }
       .p-tile {
-        width: 80px;
-        height: 80px;
-        background-size: 240px 240px;
+        width: 86px;
+        height: 86px;
+        background-size: 258px 258px;
         background-repeat: no-repeat;
         cursor: pointer;
       }
@@ -545,8 +606,15 @@
         background-color: #0d0d10;
         cursor: default;
       }
+      .mod-status {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        color: var(--gold);
+        min-height: 22px;
+        text-align: center;
+      }
 
-      /* СЕКРЕТНЫЙ ФИНАЛЬНЫЙ ЭКРАН */
+      /* ФИНАЛЬНЫЙ ЭКРАН С СЕРТИФИКАТОМ */
       .final-modal {
         position: fixed;
         inset: 0;
@@ -556,16 +624,17 @@
         align-items: center;
         justify-content: center;
         padding: 24px;
+        overflow-y: auto;
       }
       .final-modal.open {
         display: flex;
       }
       .final-box {
-        max-width: 620px;
+        max-width: 720px;
         width: 100%;
         background: var(--panel);
         border: 1px solid var(--gold);
-        padding: 40px 32px;
+        padding: 34px 28px;
         text-align: center;
         box-shadow: 0 0 60px rgba(197, 160, 89, 0.25);
       }
@@ -573,7 +642,15 @@
         font-family: var(--font-serif);
         color: var(--gold);
         letter-spacing: 4px;
-        margin-bottom: 16px;
+        margin-bottom: 14px;
+      }
+      .cert-img {
+        width: 100%;
+        max-height: 440px;
+        object-fit: contain;
+        border: 1px solid var(--gold-dim);
+        margin: 18px 0 24px;
+        background: #000;
       }
 
       /* FOOTER */
@@ -593,7 +670,7 @@
       }
       .footer-coords {
         font-family: var(--font-mono);
-        font-size: 0.8rem;
+        font-size: 0.84rem;
         letter-spacing: 3px;
         color: var(--gold);
         margin-bottom: 10px;
@@ -608,7 +685,6 @@
   <body>
     <div class="noise-overlay"></div>
 
-    <!-- Фоновая сакральная геометрия -->
     <svg
       class="sacred-bg"
       viewBox="0 0 800 800"
@@ -630,7 +706,7 @@
       />
     </svg>
 
-    <!-- 1. HERO SECTION ("THE THRESHOLD") -->
+    <!-- HERO -->
     <section class="hero" id="threshold">
       <svg
         class="hero-emblem"
@@ -641,17 +717,17 @@
       >
         <circle cx="100" cy="100" r="92" stroke-opacity="0.4" />
         <circle cx="100" cy="100" r="78" stroke-dasharray="3 4" />
-        <!-- Треугольник и Всевидящее Око -->
         <polygon points="100,22 172,148 28,148" fill="rgba(197,160,89,0.04)" />
         <path d="M58 108 Q100 72 142 108 Q100 144 58 108 Z" fill="#0A0A0C" />
         <circle cx="100" cy="108" r="14" />
         <circle cx="100" cy="108" r="5" fill="#C5A059" />
-        <!-- Циркуль и угольник (стилизованные лучи) -->
         <line x1="100" y1="8" x2="100" y2="22" />
         <line x1="100" y1="178" x2="100" y2="192" />
       </svg>
 
-      <div class="hero-motto">ORDO AB CHAO // NOVUS ORDO SECLORUM</div>
+      <div class="hero-motto" title="Первый ключ на виду">
+        ORDO AB CHAO // NOVUS ORDO SECLORUM
+      </div>
       <h1>THE ARCHIVE</h1>
       <p class="hero-sub">
         Закрытый реестр перехваченных материалов, шифров и аномалий. Истина
@@ -663,27 +739,26 @@
       <a href="#terminal" class="btn-gold">ENTER THE ARCHIVE</a>
     </section>
 
-    <!-- 2. DEGREES OF INITIATION -->
+    <!-- INITIATION BAR -->
     <nav class="initiation-bar">
       <div class="degrees">
         <a href="#audio" class="degree-item unlocked" data-sec="audio"
           >I. NEOPHYTE</a
         >
-        <a href="#visual" class="degree-item" data-sec="visual">II. SEEKER</a>
-        <a href="#files" class="degree-item" data-sec="files">III. ARCHIVIST</a>
-        <a href="#crypto" class="degree-item" data-sec="crypto">IV. ADEPT</a>
+        <a href="#files" class="degree-item" data-sec="files">II. ARCHIVIST</a>
+        <a href="#crypto" class="degree-item" data-sec="crypto">III. ADEPT</a>
         <a href="#interactive" class="degree-item" data-sec="interactive"
-          >V. ILLUMINATUS</a
+          >IV. ILLUMINATUS</a
         >
       </div>
       <div class="key-counter">
-        <span id="prog-text">KEYS: 0 / 27</span>
+        <span id="prog-text">KEYS: 0 / 26</span>
         <div class="key-bar"><div class="key-fill" id="prog-fill"></div></div>
         <button class="btn-sm" onclick="resetProgress()">СБРОС</button>
       </div>
     </nav>
 
-    <!-- 3. CRYPTIC TERMINAL -->
+    <!-- TERMINAL -->
     <section class="terminal-section" id="terminal">
       <div class="terminal-box">
         <div class="term-row">
@@ -702,9 +777,6 @@
           </button>
         </div>
         <div id="term-msg"></div>
-        <div class="invisible-ink">
-          СТАРТОВЫЙ КЛЮЧ НЕВИДИМЫМИ ЧЕРНИЛАМИ: ORDO_AB_CHAO
-        </div>
       </div>
     </section>
 
@@ -715,332 +787,335 @@
           <h2>I. АУДИО-ПЕРЕХВАТ</h2>
           <span class="section-tag">CLEARANCE: NEOPHYTE</span>
         </div>
-        <div class="dossier-grid">
-          <div class="dossier-card">
-            <div class="dossier-top">
-              <h3>REC_01 // УЛЬТРАЗВУК</h3>
-              <span class="stamp">WAV</span>
+        <div class="record-grid">
+          <div class="record-card span-7">
+            <div class="rec-head">
+              <span class="rec-id">RECORD 01</span
+              ><span class="rec-badge">WAV</span>
             </div>
-            <audio
-              controls
-              src="arg_assets/audio/01_ultrasound_morse.wav"
-            ></audio>
-            <a
-              class="btn-sm"
-              href="arg_assets/audio/01_ultrasound_morse.wav"
-              download
-              >СКАЧАТЬ ОРИГИНАЛ</a
-            >
+            <div
+              class="custom-audio"
+              data-src="arg_assets/audio/01_ultrasound_morse.wav"
+            ></div>
+            <div class="rec-title">01_ultrasound_morse.wav</div>
+            <div class="rec-desc">Частоты.</div>
+            <div class="rec-footer">
+              <span>Audio Interception</span>
+              <a
+                class="dl-link"
+                href="arg_assets/audio/01_ultrasound_morse.wav"
+                download
+                >&#8595; DOWNLOAD</a
+              >
+            </div>
           </div>
-          <div class="dossier-card">
-            <div class="dossier-top">
-              <h3>REC_02 // ЧАСТОТНЫЙ ШУМ</h3>
-              <span class="stamp">WAV</span>
+
+          <div class="record-card span-5">
+            <div class="rec-head">
+              <span class="rec-id">RECORD 02</span
+              ><span class="rec-badge">WAV</span>
             </div>
-            <audio controls src="arg_assets/audio/02_spectrogram.wav"></audio>
-            <a
-              class="btn-sm"
-              href="arg_assets/audio/02_spectrogram.wav"
-              download
-              >СКАЧАТЬ ОРИГИНАЛ</a
-            >
+            <div
+              class="custom-audio"
+              data-src="arg_assets/audio/02_spectrogram.wav"
+            ></div>
+            <div class="rec-title">02_spectrogram.wav</div>
+            <div class="rec-desc">Посмотри</div>
+            <div class="rec-footer">
+              <span>Audio Interception</span>
+              <a
+                class="dl-link"
+                href="arg_assets/audio/02_spectrogram.wav"
+                download
+                >&#8595; DOWNLOAD</a
+              >
+            </div>
           </div>
-          <div class="dossier-card">
-            <div class="dossier-top">
-              <h3>REC_03 // ПИАНИНО</h3>
-              <span class="stamp">WAV</span>
+
+          <div class="record-card span-5">
+            <div class="rec-head">
+              <span class="rec-id">RECORD 03</span
+              ><span class="rec-badge">SSTV</span>
             </div>
-            <audio controls src="arg_assets/audio/03_piano_code.wav"></audio>
-            <a class="btn-sm" href="arg_assets/audio/03_piano_code.wav" download
-              >СКАЧАТЬ ОРИГИНАЛ</a
-            >
+            <div
+              class="custom-audio"
+              data-src="arg_assets/audio/04_sstv_signal.wav"
+            ></div>
+            <div class="rec-title">04_sstv_signal.wav</div>
+            <div class="rec-desc">Технолоджия</div>
+            <div class="rec-footer">
+              <span>Audio Interception</span>
+              <a
+                class="dl-link"
+                href="arg_assets/audio/04_sstv_signal.wav"
+                download
+                >&#8595; DOWNLOAD</a
+              >
+            </div>
           </div>
-          <div class="dossier-card">
-            <div class="dossier-top">
-              <h3>REC_04 // МОДЕМНЫЙ СИГНАЛ</h3>
-              <span class="stamp">SSTV</span>
+
+          <div class="record-card span-7">
+            <div class="rec-head">
+              <span class="rec-id">RECORD 04</span
+              ><span class="rec-badge">STEREO</span>
             </div>
-            <audio controls src="arg_assets/audio/04_sstv_signal.wav"></audio>
-            <a
-              class="btn-sm"
-              href="arg_assets/audio/04_sstv_signal.wav"
-              download
-              >СКАЧАТЬ ОРИГИНАЛ</a
-            >
+            <div
+              class="custom-audio"
+              data-src="arg_assets/audio/05_stereo_reverse.wav"
+            ></div>
+            <div class="rec-title">05_stereo_reverse.wav</div>
+            <div class="rec-desc">один серый другой белый, два веселых...</div>
+            <div class="rec-footer">
+              <span>Audio Interception</span>
+              <a
+                class="dl-link"
+                href="arg_assets/audio/05_stereo_reverse.wav"
+                download
+                >&#8595; DOWNLOAD</a
+              >
+            </div>
           </div>
-          <div class="dossier-card">
-            <div class="dossier-top">
-              <h3>REC_05 // СТЕРЕО-КАНАЛ</h3>
-              <span class="stamp">STEREO</span>
+
+          <div class="record-card span-6">
+            <div class="rec-head">
+              <span class="rec-id">RECORD 05</span
+              ><span class="rec-badge">UVB-76</span>
             </div>
-            <audio
-              controls
-              src="arg_assets/audio/05_stereo_reverse.wav"
-            ></audio>
-            <a
-              class="btn-sm"
-              href="arg_assets/audio/05_stereo_reverse.wav"
-              download
-              >СКАЧАТЬ ОРИГИНАЛ</a
-            >
+            <div
+              class="custom-audio"
+              data-src="arg_assets/audio/06_uvb76_coords.wav"
+            ></div>
+            <div class="rec-title">06_uvb76_coords.wav</div>
+            <div class="rec-desc">жужжалка</div>
+            <div class="rec-footer">
+              <span>Radio Interception</span>
+              <a
+                class="dl-link"
+                href="arg_assets/audio/06_uvb76_coords.wav"
+                download
+                >&#8595; DOWNLOAD</a
+              >
+            </div>
           </div>
-          <div class="dossier-card">
-            <div class="dossier-top">
-              <h3>REC_06 // КОРОТКИЕ ВОЛНЫ</h3>
-              <span class="stamp">UVB-76</span>
+
+          <div class="record-card span-6">
+            <div class="rec-head">
+              <span class="rec-id">RECORD 06</span
+              ><span class="rec-badge">X-Y</span>
             </div>
-            <audio controls src="arg_assets/audio/06_uvb76_coords.wav"></audio>
-            <a
-              class="btn-sm"
-              href="arg_assets/audio/06_uvb76_coords.wav"
-              download
-              >СКАЧАТЬ ОРИГИНАЛ</a
-            >
-          </div>
-          <div class="dossier-card">
-            <div class="dossier-top">
-              <h3>REC_07 // ОСЦИЛЛОГРАММА X-Y</h3>
-              <span class="stamp">X-Y</span>
+            <div
+              class="custom-audio"
+              data-src="arg_assets/audio/07_oscilloscope_xy.wav"
+            ></div>
+            <div class="rec-title">07_oscilloscope_xy.wav</div>
+            <div class="rec-desc">X-Y</div>
+            <div class="rec-footer">
+              <span>Audio Interception</span>
+              <a
+                class="dl-link"
+                href="arg_assets/audio/07_oscilloscope_xy.wav"
+                download
+                >&#8595; DOWNLOAD</a
+              >
             </div>
-            <audio
-              controls
-              src="arg_assets/audio/07_oscilloscope_xy.wav"
-            ></audio>
-            <a
-              class="btn-sm"
-              href="arg_assets/audio/07_oscilloscope_xy.wav"
-              download
-              >СКАЧАТЬ ОРИГИНАЛ</a
-            >
           </div>
         </div>
       </section>
 
-      <!-- II. ВИЗУАЛЬНЫЙ АРХИВ -->
-      <section id="visual" class="archive-section">
-        <div class="section-header">
-          <h2>II. ВИЗУАЛЬНЫЙ АРХИВ</h2>
-          <span class="section-tag">CLEARANCE: SEEKER</span>
-        </div>
-        <div class="dossier-grid">
-          <div class="dossier-card">
-            <div class="dossier-top">
-              <h3>IMG_01 // ОБСИДИАН</h3>
-              <span class="stamp">PNG</span>
-            </div>
-            <img src="arg_assets/images/01_black_on_black.png" alt="01" />
-            <a
-              class="btn-sm"
-              href="arg_assets/images/01_black_on_black.png"
-              download
-              >СКАЧАТЬ ФАЙЛ</a
-            >
-          </div>
-          <div class="dossier-card">
-            <div class="dossier-top">
-              <h3>IMG_02 // КАРТА 8000×8000</h3>
-              <span class="stamp">MICRO</span>
-            </div>
-            <img src="arg_assets/images/02_zoom_8000x8000.png" alt="02" />
-            <a
-              class="btn-sm"
-              href="arg_assets/images/02_zoom_8000x8000.png"
-              download
-              >СКАЧАТЬ ФАЙЛ</a
-            >
-          </div>
-          <div class="dossier-card">
-            <div class="dossier-top">
-              <h3>IMG_03 // ПОЛЯРНЫЙ ВИХРЬ</h3>
-              <span class="stamp">OPTICS</span>
-            </div>
-            <img src="arg_assets/images/03_polar_vortex.png" alt="03" />
-            <a
-              class="btn-sm"
-              href="arg_assets/images/03_polar_vortex.png"
-              download
-              >СКАЧАТЬ ФАЙЛ</a
-            >
-          </div>
-          <div class="dossier-card">
-            <div class="dossier-top">
-              <h3>IMG_04 // ПОВРЕЖДЕННЫЙ КОД</h3>
-              <span class="stamp">QR</span>
-            </div>
-            <img src="arg_assets/images/04_damaged_qr.png" alt="04" />
-            <a
-              class="btn-sm"
-              href="arg_assets/images/04_damaged_qr.png"
-              download
-              >СКАЧАТЬ ФАЙЛ</a
-            >
-          </div>
-          <div class="dossier-card">
-            <div class="dossier-top">
-              <h3>IMG_05 // СОЗВЕЗДИЕ</h3>
-              <span class="stamp">STARS</span>
-            </div>
-            <img src="arg_assets/images/05_braille_stars.png" alt="05" />
-            <a
-              class="btn-sm"
-              href="arg_assets/images/05_braille_stars.png"
-              download
-              >СКАЧАТЬ ФАЙЛ</a
-            >
-          </div>
-          <div class="dossier-card">
-            <div class="dossier-top">
-              <h3>IMG_06 // ВОЛШЕБНЫЙ ГЛАЗ</h3>
-              <span class="stamp">3D</span>
-            </div>
-            <img src="arg_assets/images/06_stereogram.png" alt="06" />
-            <a
-              class="btn-sm"
-              href="arg_assets/images/06_stereogram.png"
-              download
-              >СКАЧАТЬ ФАЙЛ</a
-            >
-          </div>
-        </div>
-      </section>
-
-      <!-- III. ДАМП СЕРВЕРА -->
+      <!-- II. ДАМП СЕРВЕРА (включая IMG_02 // КАРТА 8000x8000) -->
       <section id="files" class="archive-section">
         <div class="section-header">
-          <h2>III. ДАМП СЕРВЕРА</h2>
+          <h2>II. ДАМП СЕРВЕРА</h2>
           <span class="section-tag">CLEARANCE: ARCHIVIST</span>
         </div>
-        <div class="dossier-grid">
-          <div class="dossier-card">
-            <div class="dossier-top">
-              <h3>FILE_01 // СНИМОК КАМЕРЫ</h3>
-              <span class="stamp">EXIF</span>
+        <div class="record-grid">
+          <div class="record-card span-5">
+            <div class="rec-head">
+              <span class="rec-id">RECORD 07</span
+              ><span class="rec-badge">JPG</span>
             </div>
-            <img src="arg_assets/files/01_exif_clue.jpg" alt="exif" />
-            <a class="btn-sm" href="arg_assets/files/01_exif_clue.jpg" download
-              >СКАЧАТЬ .JPG</a
-            >
+            <div class="rec-media">
+              <img src="arg_assets/files/01_exif_clue.jpg" alt="exif" />
+            </div>
+            <div class="rec-title">01_exif_clue.jpg</div>
+            <div class="rec-desc">Обычный снимок. Его метаданные — нет.</div>
+            <div class="rec-footer">
+              <span>Classified Files</span>
+              <a
+                class="dl-link"
+                href="arg_assets/files/01_exif_clue.jpg"
+                download
+                >&#8595; DOWNLOAD</a
+              >
+            </div>
           </div>
-          <div class="dossier-card">
-            <div class="dossier-top">
-              <h3>FILE_02 // ПОЛИГЛОТ</h3>
-              <span class="stamp">BIN</span>
+
+          <div class="record-card span-7">
+            <div class="rec-head">
+              <span class="rec-id">RECORD 08</span
+              ><span class="rec-badge">PNG</span>
             </div>
-            <img src="arg_assets/files/02_polyglot_photo.jpg" alt="polyglot" />
-            <a
-              class="btn-sm"
-              href="arg_assets/files/02_polyglot_photo.jpg"
-              download
-              >СКАЧАТЬ .JPG</a
-            >
+            <div class="rec-media">
+              <img src="arg_assets/images/02_zoom_8000x8000.png" alt="zoom" />
+            </div>
+            <div class="rec-title">02_zoom_8000x8000.png</div>
+            <div class="rec-desc">Не вижу</div>
+            <div class="rec-footer">
+              <span>Visual Anomalies</span>
+              <a
+                class="dl-link"
+                href="arg_assets/images/02_zoom_8000x8000.png"
+                download
+                >&#8595; DOWNLOAD</a
+              >
+            </div>
           </div>
-          <div class="dossier-card">
-            <div class="dossier-top">
-              <h3>FILE_03 // ДОСЬЕ ЛОЖИ</h3>
-              <span class="stamp">PDF</span>
+
+          <div class="record-card span-6">
+            <div class="rec-head">
+              <span class="rec-id">RECORD 09</span
+              ><span class="rec-badge">BIN</span>
             </div>
-            <p>
+            <div class="rec-media">
+              <img
+                src="arg_assets/files/02_polyglot_photo.jpg"
+                alt="polyglot"
+              />
+            </div>
+            <div class="rec-title">02_polyglot_photo.jpg</div>
+            <div class="rec-desc">Изображение с двойным дном.</div>
+            <div class="rec-footer">
+              <span>Classified Files</span>
+              <a
+                class="dl-link"
+                href="arg_assets/files/02_polyglot_photo.jpg"
+                download
+                >&#8595; DOWNLOAD</a
+              >
+            </div>
+          </div>
+
+          <div class="record-card span-6">
+            <div class="rec-head">
+              <span class="rec-id">RECORD 10</span
+              ><span class="rec-badge">PDF</span>
+            </div>
+            <div class="rec-title">04_classified.pdf</div>
+            <div class="rec-desc">
               Документ прошел
               <span class="redacted" onclick="this.classList.toggle('revealed')"
                 >поверхностную</span
               >
               цензуру.
-            </p>
-            <a class="btn-sm" href="arg_assets/files/04_classified.pdf" download
-              >СКАЧАТЬ .PDF</a
-            >
-          </div>
-          <div class="dossier-card">
-            <div class="dossier-top">
-              <h3>FILE_04 // ПУСТЫЕ ФАЙЛЫ</h3>
-              <span class="stamp">BYTES</span>
             </div>
-            <p>Четыре пустых текстовых контейнера.</p>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <div class="rec-footer">
+              <span>Archive Dossier</span>
               <a
-                class="btn-sm"
-                href="arg_assets/files/03_byte_sizes/1.txt"
+                class="dl-link"
+                href="arg_assets/files/04_classified.pdf"
                 download
-                >1.txt</a
-              >
-              <a
-                class="btn-sm"
-                href="arg_assets/files/03_byte_sizes/2.txt"
-                download
-                >2.txt</a
-              >
-              <a
-                class="btn-sm"
-                href="arg_assets/files/03_byte_sizes/3.txt"
-                download
-                >3.txt</a
-              >
-              <a
-                class="btn-sm"
-                href="arg_assets/files/03_byte_sizes/4.txt"
-                download
-                >4.txt</a
+                >&#8595; DOWNLOAD</a
               >
             </div>
           </div>
-          <div class="dossier-card">
-            <div class="dossier-top">
-              <h3>VID_01 // КАМЕРА 04</h3>
-              <span class="stamp">25 FPS</span>
+
+          <div class="record-card span-4">
+            <div class="rec-head">
+              <span class="rec-id">RECORD 11</span
+              ><span class="rec-badge">TXT</span>
             </div>
-            <video controls src="arg_assets/video/01_25th_frame.mp4"></video>
-            <a class="btn-sm" href="arg_assets/video/01_25th_frame.mp4" download
-              >СКАЧАТЬ .MP4</a
-            >
+            <div class="rec-title">03_byte_sizes (1–4.txt)</div>
+            <div class="rec-desc">Вес имеют</div>
+            <div class="rec-footer">
+              <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                <a
+                  class="dl-link"
+                  href="arg_assets/files/03_byte_sizes/1.txt"
+                  download
+                  >1.txt</a
+                >
+                <a
+                  class="dl-link"
+                  href="arg_assets/files/03_byte_sizes/2.txt"
+                  download
+                  >2.txt</a
+                >
+                <a
+                  class="dl-link"
+                  href="arg_assets/files/03_byte_sizes/3.txt"
+                  download
+                  >3.txt</a
+                >
+                <a
+                  class="dl-link"
+                  href="arg_assets/files/03_byte_sizes/4.txt"
+                  download
+                  >4.txt</a
+                >
+              </div>
+            </div>
           </div>
-          <div class="dossier-card">
-            <div class="dossier-top">
-              <h3>VID_02 // ЗАПИСЬ ЭФИРА</h3>
-              <span class="stamp">MKV</span>
+
+          <div class="record-card span-4">
+            <div class="rec-head">
+              <span class="rec-id">RECORD 12</span
+              ><span class="rec-badge">MP4</span>
             </div>
-            <p>
+            <div class="rec-media">
+              <video controls src="arg_assets/video/01_25th_frame.mp4"></video>
+            </div>
+            <div class="rec-title">01_25th_frame.mp4</div>
+            <div class="rec-desc">я скорость</div>
+            <div class="rec-footer">
+              <span>Video Feed</span>
+              <a
+                class="dl-link"
+                href="arg_assets/video/01_25th_frame.mp4"
+                download
+                >&#8595; DOWNLOAD</a
+              >
+            </div>
+          </div>
+
+          <div class="record-card span-4">
+            <div class="rec-head">
+              <span class="rec-id">RECORD 13</span
+              ><span class="rec-badge">MKV</span>
+            </div>
+            <div class="rec-title">02_hidden_subs.mkv</div>
+            <div class="rec-desc">
               Контейнер Matroska с
               <span class="redacted" onclick="this.classList.toggle('revealed')"
-                >альтернативной дорожкой</span
+                >дополнительной дорожкой</span
               >.
-            </p>
-            <a
-              class="btn-sm"
-              href="arg_assets/video/02_hidden_subs.mkv"
-              download
-              >СКАЧАТЬ .MKV</a
-            >
+            </div>
+            <div class="rec-footer">
+              <span>Video Feed</span>
+              <a
+                class="dl-link"
+                href="arg_assets/video/02_hidden_subs.mkv"
+                download
+                >&#8595; DOWNLOAD</a
+              >
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- IV. КРИПТОГРАФИЯ (динамически дополняется из ciphers_data.json) -->
+      <!-- III. КРИПТОГРАФИЯ -->
       <section id="crypto" class="archive-section">
         <div class="section-header">
-          <h2>IV. КРИПТОГРАФИЯ И ПЕРЕХВАТЫ</h2>
+          <h2>III. КРИПТОГРАФИЯ И ПЕРЕХВАТЫ</h2>
           <span class="section-tag">CLEARANCE: ADEPT</span>
         </div>
-        <div class="dossier-grid" id="crypto-grid">
-          <div class="dossier-card">
-            <div class="dossier-top">
-              <h3>LOG_01 // СЛУЖЕБНАЯ ЗАПИСКА</h3>
-              <span class="stamp">TEXT</span>
+        <div class="record-grid" id="crypto-grid">
+          <div class="record-card span-7">
+            <div class="rec-head">
+              <span class="rec-id">LOG_02</span
+              ><span class="rec-badge">TEXT</span>
             </div>
-            <p>
-              Сервер снова перешел в аварийный режим ровно в полночь. Никто из
-              дежурных не смог объяснить, откуда пришел пакет данных. Когда я
-              открыл логи, часть записей уже была стерта. Поменять пароль
-              администратора я не успел — соединение оборвалось. Уничтожай все
-              следы, если заметишь чужой IP в сети. Предупредительный протокол
-              уже запущен, обратного пути нет.
-            </p>
-          </div>
-          <div class="dossier-card">
-            <div class="dossier-top">
-              <h3>LOG_02 // СВОДКА ПО ИНЦИДЕНТУ</h3>
-              <span class="stamp">TEXT</span>
-            </div>
-            <p>
+            <div class="rec-title">СВОДКА ПО ИНЦИДЕНТУ</div>
+            <div class="rec-cipher">
               Коллега, отправляю краткую сводку по инциденту. Вчерашние правки в
               отчеде за прошлую неделю вызвали вопросы у руководства. Мы
               проверили комеры на четвертом этаже, но запись обрывается ровно в
@@ -1049,70 +1124,56 @@
               вител, кто заходил в серверную после смены. На столе остался лишь
               пустой блокнут и выключенный монитор. Прошу не сообщать об этом
               службе пезопасности до утра — я хочу сам во всем разобраться.
-            </p>
-          </div>
-          <div class="dossier-card">
-            <div class="dossier-top">
-              <h3>LOG_03 // ПАЛИТРА ЛОЖИ</h3>
-              <span class="stamp">HEX</span>
             </div>
+            <div class="rec-footer">
+              <span>Intercepted Memo</span><span>LOG_02</span>
+            </div>
+          </div>
+
+          <div class="record-card span-5">
+            <div class="rec-head">
+              <span class="rec-id">LOG_03</span
+              ><span class="rec-badge">HEX</span>
+            </div>
+            <div class="rec-title">ПАЛИТРА ЛОЖИ</div>
             <div class="palette">
               <div class="swatch" style="background: #48454c">#48454C</div>
               <div class="swatch" style="background: #4c4f21">#4C4F21</div>
+            </div>
+            <div class="rec-footer">
+              <span>Color Encoding</span><span>LOG_03</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- V. ИНТЕРАКТИВНЫЕ МОДУЛИ -->
+      <!-- IV. ИСПЫТАНИЯ ПОСВЯЩЕНИЯ -->
       <section id="interactive" class="archive-section">
         <div class="section-header">
-          <h2>V. ИСПЫТАНИЯ ПОСВЯЩЕНИЯ</h2>
+          <h2>IV. ИСПЫТАНИЯ ПОСВЯЩЕНИЯ</h2>
           <span class="section-tag">CLEARANCE: ILLUMINATUS</span>
         </div>
-        <div class="dossier-grid">
-          <!-- UNDERTALE TILES -->
-          <div class="dossier-card" style="grid-column: 1 / -1">
-            <div class="dossier-top">
-              <h3>MOD_01 // ЛАБИРИНТ ПЛИТОК (WASD / СТРЕЛКИ)</h3>
-              <span class="stamp">TRIAL I</span>
+        <div class="record-grid">
+          <div class="record-card span-12">
+            <div class="rec-head">
+              <span class="rec-id">MOD_03</span
+              ><span class="rec-badge">3×3</span>
             </div>
-            <div class="ut-wrap">
-              <canvas id="ut-canvas" width="500" height="350"></canvas>
-              <div class="mod-status" id="ut-status">
-                Дойдите от левого края до правого.
-              </div>
-              <button class="btn-sm" onclick="resetUT()">ПЕРЕЗАПУСТИТЬ</button>
-            </div>
-          </div>
-
-          <!-- CHESS 2-MOVE -->
-          <div class="dossier-card">
-            <div class="dossier-top">
-              <h3>MOD_02 // ХОД БЕЛЫХ (МАТ В 2 ХОДА)</h3>
-              <span class="stamp">TRIAL II</span>
-            </div>
-            <div id="chess-board" class="chess-board"></div>
-            <div class="mod-status" id="chess-status"></div>
-          </div>
-
-          <!-- IMAGE PUZZLE 3x3 -->
-          <div class="dossier-card">
-            <div class="dossier-top">
-              <h3>MOD_03 // ФРАГМЕНТЫ ПЕЧАТИ (3×3)</h3>
-              <span class="stamp">TRIAL III</span>
-            </div>
+            <div class="rec-title">ФРАГМЕНТЫ ПЕЧАТИ (3×3)</div>
             <div id="puzzle-grid" class="puzzle-grid"></div>
             <div class="mod-status" id="puzzle-status"></div>
+            <div class="rec-footer">
+              <span>Interactive Trial</span><span>MOD_03</span>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- СЕКРЕТНЫЙ ФИНАЛЬНЫЙ ЭКРАН -->
+    <!-- ФИНАЛЬНЫЙ ЭКРАН С СЕРТИФИКАТОМ -->
     <div class="final-modal" id="final-modal">
       <div class="final-box">
-        <div class="hero-motto" style="margin-bottom: 10px">
+        <div class="hero-motto" style="margin-bottom: 8px">
           INITIATION COMPLETE
         </div>
         <h2>ILLUMINATUS</h2>
@@ -1120,21 +1181,35 @@
           style="
             color: #cfc8bc;
             font-family: var(--font-mono);
-            font-size: 0.9rem;
-            margin-bottom: 24px;
+            font-size: 0.88rem;
           "
         >
-          Все ключи архива собраны. Печать сломана.<br />
-          Координаты встречи подтверждены: 55.7961° N, 49.1064° E.
+          Все ключи архива собраны. Сертификат посвящения разблокирован.
         </p>
-        <button
-          class="btn-gold"
-          onclick="
-            document.getElementById('final-modal').classList.remove('open')
+        <img class="cert-img" src="arg_assets/certific.png" alt="Certificate" />
+        <div
+          style="
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
           "
         >
-          ЗАКРЫТЬ
-        </button>
+          <a
+            class="btn-gold"
+            href="arg_assets/certific.png"
+            download="certific.png"
+            >СКАЧАТЬ СЕРТИФИКАТ</a
+          >
+          <button
+            class="btn-sm"
+            onclick="
+              document.getElementById('final-modal').classList.remove('open')
+            "
+          >
+            ЗАКРЫТЬ
+          </button>
+        </div>
       </div>
     </div>
 
@@ -1151,7 +1226,7 @@
         <polygon points="50,12 84,72 16,72" />
         <circle cx="50" cy="52" r="10" />
       </svg>
-      <div class="footer-coords">55.7961° N // 49.1064° E // NODE_2111</div>
+      <div class="footer-coords">39.080773, 63.585244 // NODE_2111</div>
       <div class="footer-links">
         ORDO AB CHAO &bull; ВСЕ МАТЕРИАЛЫ ЗАСЕКРЕЧЕНЫ
       </div>
@@ -1159,47 +1234,84 @@
 
     <script>
       // ==========================================
-      // 1. ТЕРМИНАЛ, ПРОГРЕСС И ФИНАЛЬНЫЙ ЭКРАН
+      // 1. ТЕРМИНАЛ, ГРУППЫ КЛЮЧЕЙ И СЕРТИФИКАТ
       // ==========================================
-      const VALID_KEYS = [
-        "ORDO_AB_CHAO",
-        "SHADOW_KEY_01",
-        "MICRO_CODE_8000",
-        "POLAR_VORTEX",
-        "PASSWORD_IN_EXIF_42",
-        "POLYGLOT_77",
-        "HELP",
-        "ARCHIVE_2026",
-        "SOS",
-        "SIGNAL 404",
-        "CAGEBAD",
-        "GHOST",
-        "HELLO!",
-        "MOON_1969",
-        "STARS",
-        "3D_KEY",
-        "FRAME_25_OK",
-        "MKV_GHOST",
-        "2111",
-        "СИГНАЛ",
-        "ДОСТУП",
-        "CARBON",
-        "PORTAL KAZAN",
-        "KAZAN",
-        "PAPYRUS_WIN",
-        "CHECKMATE_88",
-        "PUZZLE_SOLVED",
+      const KEY_GROUPS = [
+        {
+          id: "hero_motto",
+          answers: ["ПОРЯДОК ИЗ ХАОСА"],
+        },
+        { id: "rec_01", answers: ["SOS"] },
+        { id: "rec_02", answers: ["SIGNAL 404", "SIGNAL404"] },
+        {
+          id: "rec_04",
+          answers: ["MOON_1969", "CODE: MOON_1969", "MOON 1969"],
+        },
+        {
+          id: "rec_05",
+          answers: ["942", "NINE FOUR TWO", "KEY IS NINE FOUR TWO"],
+        },
+        {
+          id: "rec_06",
+          answers: ["KAZAN", "КАЗАНЬ", "55.7961 49.1064", "55.7961, 49.1064"],
+        },
+        { id: "rec_07", answers: ["2111"] },
+        { id: "img_02", answers: ["MICRO_CODE_8000"] },
+        { id: "file_01", answers: ["PASSWORD_IN_EXIF_42"] },
+        { id: "file_02", answers: ["POLYGLOT_77"] },
+        { id: "file_03", answers: ["ARCHIVE_2026"] },
+        { id: "file_04", answers: ["HELP"] },
+        { id: "vid_01", answers: ["FRAME_25_OK", "PASS: FRAME_25_OK"] },
+        { id: "vid_02", answers: ["MKV_GHOST"] },
+        { id: "log_02", answers: ["ДОСТУП"] },
+        { id: "log_03", answers: ["HELLO!", "HELLO"] },
+        { id: "log_04", answers: ["PORTAL KAZAN"] },
+        { id: "log_05", answers: ["CARBON"] },
+        { id: "log_06", answers: ["SPARTA_KEY_21"] },
+        {
+          id: "log_08",
+          answers: ["ПРИВЕТ, КЛЮЧ ВНУТРИ АРХИВА", "ПРИВЕТ КЛЮЧ ВНУТРИ АРХИВА"],
+        },
+        { id: "log_09", answers: ["FUNTIC"] },
+        { id: "log_10", answers: ["OK"] },
+        { id: "log_11", answers: ["EXIT"] },
+        {
+          id: "log_13",
+          answers: [
+            "ДАС 1",
+            "DAS 1",
+            "ДАС№1",
+            "ДАС №1",
+            "ДАС1",
+            "DAS1",
+            "DAS№1",
+            "DAS №1",
+            "ДАС-1",
+            "DAS-1",
+          ],
+        },
+
+        {
+          id: "footer_coords",
+          answers: [
+            "TURKMENABAT",
+            "ТУРКМЕНОБАТ",
+            "ТУРКМЕНАБАТ",
+            "ТУРКМЕНАБАД",
+            "ТҮРКМЕНАБАТ",
+          ],
+        },
       ];
 
-      let solved = JSON.parse(localStorage.getItem("arg_solved_v2") || "[]");
+      let solvedIds = JSON.parse(localStorage.getItem("arg_solved_v3") || "[]");
 
       function updateProgress() {
-        const total = VALID_KEYS.length;
+        const total = KEY_GROUPS.length;
         document.getElementById("prog-text").textContent =
-          `KEYS: ${solved.length} / ${total}`;
+          `KEYS: ${solvedIds.length} / ${total}`;
         document.getElementById("prog-fill").style.width =
-          `${(solved.length / total) * 100}%`;
-        if (solved.length >= total) {
+          `${(solvedIds.length / total) * 100}%`;
+        if (solvedIds.length >= total) {
           document.getElementById("final-modal").classList.add("open");
         }
       }
@@ -1207,19 +1319,20 @@
       function submitKey() {
         const input = document.getElementById("key-input");
         const msg = document.getElementById("term-msg");
-        const val = input.value.trim().toUpperCase();
+        const val = input.value.trim().toUpperCase().replace(/\s+/g, " ");
         if (!val) return;
 
-        if (VALID_KEYS.includes(val)) {
-          if (!solved.includes(val)) {
-            solved.push(val);
-            localStorage.setItem("arg_solved_v2", JSON.stringify(solved));
+        const match = KEY_GROUPS.find((g) => g.answers.includes(val));
+        if (match) {
+          if (!solvedIds.includes(match.id)) {
+            solvedIds.push(match.id);
+            localStorage.setItem("arg_solved_v3", JSON.stringify(solvedIds));
             msg.style.color = "var(--gold)";
             msg.textContent = `[ACCEPTED] КЛЮЧ ПРИНЯТ: ${val}`;
             updateProgress();
           } else {
             msg.style.color = "var(--muted)";
-            msg.textContent = `[INFO] КЛЮЧ УЖЕ ЗАРЕГИСТРИРОВАН`;
+            msg.textContent = `[INFO] ЭТА ЗАГАДКА УЖЕ ЗАСЧИТАНА`;
           }
           input.value = "";
         } else {
@@ -1234,322 +1347,230 @@
 
       function resetProgress() {
         if (confirm("Сбросить весь прогресс посвящения?")) {
-          solved = [];
-          localStorage.removeItem("arg_solved_v2");
+          solvedIds = [];
+          localStorage.removeItem("arg_solved_v3");
           updateProgress();
         }
       }
       updateProgress();
 
       // ==========================================
-      // 2. ЗАГРУЗКА ШИФРОВ ИЗ JSON
+      // 2. КАСТОМНЫЙ АУДИОПЛЕЕР СО ЗВУКОВОЙ ВОЛНОЙ
+      // ==========================================
+      const PLAY_ICON = `<svg viewBox="0 0 16 16"><polygon points="3,2 14,8 3,14"/></svg>`;
+      const PAUSE_ICON = `<svg viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>`;
+      let activeAudio = null;
+
+      function formatTime(sec) {
+        if (!isFinite(sec)) return "00:00";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+
+      document.querySelectorAll(".custom-audio").forEach((box, idx) => {
+        const audio = new Audio(box.dataset.src);
+        const btn = document.createElement("button");
+        btn.className = "play-btn";
+        btn.innerHTML = PLAY_ICON;
+
+        const wave = document.createElement("div");
+        wave.className = "waveform";
+        const bars = [];
+        const barCount = 34;
+        for (let i = 0; i < barCount; i++) {
+          const b = document.createElement("div");
+          b.className = "wave-bar";
+          const h = 22 + Math.abs(Math.sin((i + idx * 3) * 0.85)) * 75;
+          b.style.height = `${Math.round(h)}%`;
+          wave.appendChild(b);
+          bars.push(b);
+        }
+
+        const timeEl = document.createElement("div");
+        timeEl.className = "audio-time";
+        timeEl.textContent = "00:00";
+
+        box.append(btn, wave, timeEl);
+
+        btn.onclick = () => {
+          if (audio.paused) {
+            if (activeAudio && activeAudio !== audio) activeAudio.pause();
+            activeAudio = audio;
+            audio.play();
+          } else {
+            audio.pause();
+          }
+        };
+
+        audio.addEventListener("play", () => {
+          btn.innerHTML = PAUSE_ICON;
+        });
+        audio.addEventListener("pause", () => {
+          btn.innerHTML = PLAY_ICON;
+        });
+        audio.addEventListener("ended", () => {
+          btn.innerHTML = PLAY_ICON;
+        });
+        audio.addEventListener("timeupdate", () => {
+          timeEl.textContent = formatTime(audio.currentTime);
+          const ratio = audio.duration ? audio.currentTime / audio.duration : 0;
+          const activeCount = Math.floor(ratio * barCount);
+          bars.forEach((b, i) => b.classList.toggle("played", i < activeCount));
+        });
+
+        wave.onclick = (e) => {
+          if (!audio.duration) return;
+          const rect = wave.getBoundingClientRect();
+          const pct = Math.min(
+            1,
+            Math.max(0, (e.clientX - rect.left) / rect.width),
+          );
+          audio.currentTime = pct * audio.duration;
+        };
+      });
+
+      // ==========================================
+      // 3. ЗАГРУЗКА КРИПТОГРАФИИ (БЕЗ УДАЛЕННЫХ ЛОГОВ)
       // ==========================================
       async function loadCryptoJSON() {
         const grid = document.getElementById("crypto-grid");
-        const titles = {
-          minecraft_sga: ["LOG_04 // ГАЛАКТИЧЕСКИЙ ШРИФТ", "SGA"],
-          periodic_table: ["LOG_05 // АТОМНЫЕ НОМЕРА", "CHEM"],
-          scytale: ["LOG_06 // СКИТАЛА (ДИАМЕТР 4)", "SPARTA"],
-          zalgo: ["LOG_07 // ИСКАЖЕННЫЙ ПЕРЕХВАТ", "ZALGO"],
-          keyboard_layout: ["LOG_08 // СБОЙ РАСКЛАДКИ", "KEY"],
-          qwerty_coords: ["LOG_09 // КООРДИНАТЫ КЛАВИШ", "QWERTY"],
-          case_binary: ["LOG_10 // ДВОИЧНЫЙ РЕГИСТР", "BIN"],
-          survivor_bias: ["LOG_11 // ОШИБКА ВЫЖИВШЕГО", "LOGIC"],
-          book_cipher: ["LOG_12 // КНИЖНЫЙ ШИФР", "BOOK"],
-          what3words: ["LOG_13 // ТОЧКА В КАЗАНИ", "W3W"],
-        };
+        const config = [
+          {
+            key: "minecraft_sga",
+            id: "LOG_04",
+            title: "ГАЛАКТИЧЕСКИЙ ШРИФТ",
+            badge: "SGA",
+            span: "span-6",
+          },
+          {
+            key: "periodic_table",
+            id: "LOG_05",
+            title: "НОМЕРА",
+            badge: "NUM",
+            span: "span-6",
+          },
+          {
+            key: "scytale",
+            id: "LOG_06",
+            title: "СКИТАЛА (ДИАМЕТР 4)",
+            badge: "SPARTA",
+            span: "span-5",
+          },
+          {
+            key: "keyboard_layout",
+            id: "LOG_08",
+            title: "СБОЙ РАСКЛАДКИ",
+            badge: "KEY",
+            span: "span-7",
+          },
+          {
+            key: "qwerty_coords",
+            id: "LOG_09",
+            title: "КООРДИНАТЫ КЛАВИШ",
+            badge: "QWERTY",
+            span: "span-6",
+            override: "2-4 1-7 3-6 1-5 1-8 3-3",
+          },
+          {
+            key: "case_binary",
+            id: "LOG_10",
+            title: "ДВОИЧНЫЙ РЕГИСТР",
+            badge: "BIN",
+            span: "span-6",
+          },
+          {
+            key: "survivor_bias",
+            id: "LOG_11",
+            title: "ОШИБКА ВЫЖИВШЕГО",
+            badge: "LOGIC",
+            span: "span-7",
+          },
+          {
+            key: "what3words",
+            id: "LOG_13",
+            title: "что3слова",
+            badge: "W3W",
+            span: "span-5",
+            override: "///стычка.жесть.банкет",
+          },
+        ];
 
+        let data = {};
         try {
           const res = await fetch("arg_assets/text/ciphers_data.json");
-          if (!res.ok) throw new Error("No JSON");
-          const data = await res.json();
-          Object.entries(titles).forEach(([key, [title, stamp]]) => {
-            if (!data[key]) return;
-            const card = document.createElement("div");
-            card.className = "dossier-card";
-            const extra = data[key].book_text
-              ? `<p style="color:var(--muted);margin-bottom:6px;">${data[key].book_text}</p>`
-              : "";
-            card.innerHTML = `<div class="dossier-top"><h3>${title}</h3><span class="stamp">${stamp}</span></div>${extra}<p>${data[key].encoded}</p>`;
-            grid.appendChild(card);
-          });
-        } catch (e) {
-          // Фоллбэк, если JSON не сгенерирован
-          const fallback = document.createElement("div");
-          fallback.className = "dossier-card";
-          fallback.innerHTML = `<div class="dossier-top"><h3>LOG_04 // АТОМНЫЕ НОМЕРА</h3><span class="stamp">CHEM</span></div><p>6 - 18 - 5 - 8 - 7</p>`;
-          grid.appendChild(fallback);
-        }
+          if (res.ok) data = await res.json();
+        } catch (e) {}
+
+        config.forEach((item) => {
+          const content =
+            item.override || (data[item.key] ? data[item.key].encoded : null);
+          if (!content) return;
+          const card = document.createElement("div");
+          card.className = `record-card ${item.span}`;
+          card.innerHTML = `
+      <div class="rec-head"><span class="rec-id">${item.id}</span><span class="rec-badge">${item.badge}</span></div>
+      <div class="rec-title">${item.title}</div>
+      <div class="rec-cipher">${content}</div>
+      <div class="rec-footer"><span>Cryptographic Intercept</span><span>${item.id}</span></div>
+    `;
+          grid.appendChild(card);
+        });
       }
       loadCryptoJSON();
 
       // ==========================================
-      // 3. SCROLL ANIMATIONS & DEGREES OF INITIATION
+      // 4. SCROLL ANIMATIONS & DEGREES
       // ==========================================
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               entry.target.classList.add("visible");
-              const id = entry.target.id;
               document.querySelectorAll(".degree-item").forEach((a) => {
-                if (a.dataset.sec === id) a.classList.add("unlocked");
+                if (a.dataset.sec === entry.target.id)
+                  a.classList.add("unlocked");
               });
             }
           });
         },
-        { threshold: 0.12 },
+        { threshold: 0.1 },
       );
-
       document
         .querySelectorAll(".archive-section")
         .forEach((sec) => observer.observe(sec));
 
       // ==========================================
-      // 4. ИГРА С ПЛИТКАМИ ИЗ UNDERTALE
-      // ==========================================
-      const UT_MAP = [
-        "RRYBPRRBYR",
-        "ROPRYPGPPR",
-        "RPPVPBPRYR",
-        "POVBPRPVPP",
-        "RGRPRYPRPR",
-        "RYBPPOPBGR",
-        "RRRRRRRRRR",
-      ];
-      const TILE_COLORS = {
-        P: "#ff77a8",
-        R: "#8a1c24",
-        Y: "#e6b84c",
-        G: "#2d8a68",
-        O: "#d97724",
-        B: "#1e6f9f",
-        V: "#7b4ea3",
-      };
-      const utCanvas = document.getElementById("ut-canvas");
-      const utCtx = utCanvas.getContext("2d");
-      let utPlayer = { r: 3, c: 0, orangeScent: false, won: false };
-
-      function drawUT() {
-        const ts = 50;
-        utCtx.clearRect(0, 0, utCanvas.width, utCanvas.height);
-        for (let r = 0; r < 7; r++) {
-          for (let c = 0; c < 10; c++) {
-            utCtx.fillStyle = TILE_COLORS[UT_MAP[r][c]];
-            utCtx.fillRect(c * ts + 2, r * ts + 2, ts - 4, ts - 4);
-          }
-        }
-        utCtx.strokeStyle = "#C5A059";
-        utCtx.lineWidth = 3;
-        utCtx.strokeRect(9 * ts + 5, 3 * ts + 5, ts - 10, ts - 10);
-        utCtx.fillStyle = utPlayer.orangeScent ? "#ffbe0b" : "#ffffff";
-        utCtx.beginPath();
-        utCtx.arc(
-          utPlayer.c * ts + 25,
-          utPlayer.r * ts + 25,
-          12,
-          0,
-          Math.PI * 2,
-        );
-        utCtx.fill();
-      }
-
-      function hasAdjacentYellow(r, c) {
-        return [
-          [1, 0],
-          [-1, 0],
-          [0, 1],
-          [0, -1],
-        ].some(([dr, dc]) => {
-          const nr = r + dr,
-            nc = c + dc;
-          return (
-            nr >= 0 && nr < 7 && nc >= 0 && nc < 10 && UT_MAP[nr][nc] === "Y"
-          );
-        });
-      }
-
-      function moveUT(dr, dc) {
-        if (utPlayer.won) return;
-        const nr = utPlayer.r + dr,
-          nc = utPlayer.c + dc;
-        const st = document.getElementById("ut-status");
-        if (nr < 0 || nr >= 7 || nc < 0 || nc >= 10) return;
-
-        const tile = UT_MAP[nr][nc];
-        if (tile === "R") {
-          st.textContent = "Красная стена. Прохода нет.";
-          return;
-        }
-        if (tile === "Y") {
-          st.textContent = "Удар током! Вас отбросило назад.";
-          return;
-        }
-        if (tile === "B") {
-          if (hasAdjacentYellow(nr, nc)) {
-            st.textContent = "Вода под напряжением!";
-            return;
-          }
-          if (utPlayer.orangeScent) {
-            st.textContent = "Пираньи учуяли запах апельсинов!";
-            return;
-          }
-        }
-
-        utPlayer.r = nr;
-        utPlayer.c = nc;
-        if (tile === "G") {
-          utPlayer = { r: 3, c: 0, orangeScent: false, won: false };
-          st.textContent = "Зеленая плитка: возврат на старт.";
-        } else if (tile === "O") {
-          utPlayer.orangeScent = true;
-          st.textContent = "Вы пахнете апельсинами.";
-        } else if (tile === "V") {
-          utPlayer.orangeScent = false;
-          st.textContent = "Мыло смыло запах — скольжение!";
-          drawUT();
-          setTimeout(() => moveUT(dr, dc), 120);
-          return;
-        } else {
-          st.textContent = utPlayer.orangeScent
-            ? "Статус: запах апельсинов."
-            : "Путь чист.";
-        }
-
-        if (utPlayer.r === 3 && utPlayer.c === 9) {
-          utPlayer.won = true;
-          st.textContent = "ИСПЫТАНИЕ ПРОЙДЕНО! КЛЮЧ: PAPYRUS_WIN";
-        }
-        drawUT();
-      }
-
-      function resetUT() {
-        utPlayer = { r: 3, c: 0, orangeScent: false, won: false };
-        document.getElementById("ut-status").textContent =
-          "Дойдите от левого края до правого.";
-        drawUT();
-      }
-
-      window.addEventListener("keydown", (e) => {
-        if (document.activeElement.tagName === "INPUT") return;
-        const map = {
-          ArrowUp: [-1, 0],
-          w: [-1, 0],
-          ArrowDown: [1, 0],
-          s: [1, 0],
-          ArrowLeft: [0, -1],
-          a: [0, -1],
-          ArrowRight: [0, 1],
-          d: [0, 1],
-        };
-        if (map[e.key]) {
-          e.preventDefault();
-          moveUT(...map[e.key]);
-        }
-      });
-      drawUT();
-
-      // ==========================================
-      // 5. ШАХМАТЫ (СПЕРТЫЙ МАТ В 2 ХОДА)
-      // ==========================================
-      const CHESS_INITIAL = {
-        "0,7": "♚",
-        "0,5": "♜",
-        "1,6": "♟",
-        "1,7": "♟",
-        "5,1": "♕",
-        "2,7": "♘",
-        "7,6": "♔",
-      };
-      let chessPieces = { ...CHESS_INITIAL };
-      let selectedSq = null,
-        chessStep = 1,
-        chessLocked = false;
-
-      function renderChess() {
-        const board = document.getElementById("chess-board");
-        board.innerHTML = "";
-        for (let r = 0; r < 8; r++) {
-          for (let c = 0; c < 8; c++) {
-            const sq = document.createElement("div");
-            const key = `${r},${c}`;
-            sq.className = `sq ${(r + c) % 2 === 0 ? "light" : "dark"} ${selectedSq === key ? "selected" : ""}`;
-            sq.textContent = chessPieces[key] || "";
-            sq.onclick = () => onChessClick(r, c);
-            board.appendChild(sq);
-          }
-        }
-      }
-
-      function onChessClick(r, c) {
-        if (chessLocked || chessStep === 3) return;
-        const key = `${r},${c}`;
-        const st = document.getElementById("chess-status");
-        const white = ["♕", "♘", "♔"];
-
-        if (!selectedSq || white.includes(chessPieces[key])) {
-          if (white.includes(chessPieces[key])) {
-            selectedSq = key;
-            renderChess();
-          }
-          return;
-        }
-
-        if (chessStep === 1 && selectedSq === "5,1" && key === "0,6") {
-          chessPieces["0,6"] = "♕";
-          delete chessPieces["5,1"];
-          selectedSq = null;
-          chessLocked = true;
-          st.textContent = "Шах! Черные бьют ладьей...";
-          renderChess();
-          setTimeout(() => {
-            chessPieces["0,6"] = "♜";
-            delete chessPieces["0,5"];
-            chessStep = 2;
-            chessLocked = false;
-            st.textContent = "Ваш ход (мат в 1 ход).";
-            renderChess();
-          }, 600);
-        } else if (chessStep === 2 && selectedSq === "2,7" && key === "1,5") {
-          chessPieces["1,5"] = "♘";
-          delete chessPieces["2,7"];
-          selectedSq = null;
-          chessStep = 3;
-          st.textContent = "СПЕРТЫЙ МАТ! КЛЮЧ: CHECKMATE_88";
-          renderChess();
-        } else {
-          st.textContent = "Неверный ход. Позиция сброшена.";
-          chessPieces = { ...CHESS_INITIAL };
-          chessStep = 1;
-          selectedSq = null;
-          renderChess();
-        }
-      }
-      renderChess();
-
-      // ==========================================
-      // 6. ПАЗЛ С РАЗРЕЗАННОЙ КАРТИНКОЙ (3x3)
+      // 5. ПАЗЛ 3×3 (ГАРАНТИРОВАННОЕ ПЕРЕМЕШИВАНИЕ)
       // ==========================================
       const PUZZLE_IMG = "arg_assets/images/05_braille_stars.png";
       let pTiles = [1, 2, 3, 4, 5, 6, 7, 8, 0];
       let puzzleSolved = false;
 
-      function shufflePuzzle(steps = 40) {
+      function countMisplaced(arr) {
+        return arr.filter((v, i) => v !== 0 && v !== i + 1).length;
+      }
+
+      function shufflePuzzle() {
         let lastEmpty = -1;
-        for (let i = 0; i < steps; i++) {
-          const emptyIdx = pTiles.indexOf(0);
-          const r = Math.floor(emptyIdx / 3),
-            c = emptyIdx % 3;
-          const neighbors = [];
-          if (r > 0) neighbors.push(emptyIdx - 3);
-          if (r < 2) neighbors.push(emptyIdx + 3);
-          if (c > 0) neighbors.push(emptyIdx - 1);
-          if (c < 2) neighbors.push(emptyIdx + 1);
-          const valid = neighbors.filter((n) => n !== lastEmpty);
-          const pick = valid[Math.floor(Math.random() * valid.length)];
-          lastEmpty = emptyIdx;
-          [pTiles[emptyIdx], pTiles[pick]] = [pTiles[pick], pTiles[emptyIdx]];
-        }
+        let attempts = 0;
+        do {
+          for (let i = 0; i < 250; i++) {
+            const emptyIdx = pTiles.indexOf(0);
+            const r = Math.floor(emptyIdx / 3),
+              c = emptyIdx % 3;
+            const neighbors = [];
+            if (r > 0) neighbors.push(emptyIdx - 3);
+            if (r < 2) neighbors.push(emptyIdx + 3);
+            if (c > 0) neighbors.push(emptyIdx - 1);
+            if (c < 2) neighbors.push(emptyIdx + 1);
+            const valid = neighbors.filter((n) => n !== lastEmpty);
+            const pick = valid[Math.floor(Math.random() * valid.length)];
+            lastEmpty = emptyIdx;
+            [pTiles[emptyIdx], pTiles[pick]] = [pTiles[pick], pTiles[emptyIdx]];
+          }
+          attempts++;
+        } while (countMisplaced(pTiles) < 7 && attempts < 10);
       }
 
       function renderPuzzle() {
@@ -1562,7 +1583,7 @@
             const origR = Math.floor((val - 1) / 3);
             const origC = (val - 1) % 3;
             div.style.backgroundImage = `url('${PUZZLE_IMG}')`;
-            div.style.backgroundPosition = `-${origC * 80}px -${origR * 80}px`;
+            div.style.backgroundPosition = `-${origC * 86}px -${origR * 86}px`;
           }
           div.onclick = () => movePuzzle(idx);
           grid.appendChild(div);
@@ -1587,7 +1608,7 @@
         }
       }
 
-      shufflePuzzle(40);
+      shufflePuzzle();
       renderPuzzle();
     </script>
   </body>
